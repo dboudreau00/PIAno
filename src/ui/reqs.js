@@ -13,10 +13,17 @@ function refreshRiskAction(f, it) {
   if (el) put(el, riskAction(f, it));
 }
 
+function keybar(f, pg) {
+  return h('div', { class: 'keybar', id: 'kb-' + f.id, 'aria-hidden': 'true' },
+    Array.from({ length: pg.total }, (_, i) => h('span', { class: 'k' + (i < pg.answered ? ' on' : '') })));
+}
+
 function refreshProgress(f) {
   const el = document.getElementById('pg-' + f.id);
   const pg = P.progress(A)[f.id];
   if (el && pg) el.textContent = t('answered', { a: pg.answered, t: pg.total });
+  const bar = document.getElementById('kb-' + f.id);
+  if (bar && pg) bar.replaceWith(keybar(f, pg));
 }
 
 function requirementItem(f, it) {
@@ -46,6 +53,7 @@ function requirementsView() {
       h('div', { class: 'card-head' },
         h('h2', null, tx(f.data.title)),
         h('span', { class: 'chips' }, chip(lbl('obligation', f.data.obligation), 'ob ' + f.data.obligation), appliesChip(A, f.id), h('span', { class: 'chip', id: 'pg-' + f.id }, t('answered', { a: prog[f.id].answered, t: prog[f.id].total })))),
+      keybar(f, prog[f.id]),
       h('p', { class: 'muted small' }, tx(f.data.law)),
       P.applicability(A, f.id) === 'unknown' ? h('p', { class: 'note' }, t('screeningOpen')) : null,
       f.data.sections.map((s) => h('div', { class: 'section' }, h('h3', null, tx(s.title)), h('div', { class: 'reqs' }, s.items.map((it) => requirementItem(f, it))))))),

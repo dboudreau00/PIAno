@@ -59,7 +59,7 @@ function inAssessment() {
 function renderHeader() {
   const inside = inAssessment();
   put($header,
-    h('button', { type: 'button', class: 'brand', onclick: toHome, 'aria-label': t('home') }, h('span', { class: 'logo' }, icon('logo', 20)), h('span', null, 'PIAno')),
+    h('button', { type: 'button', class: 'brand', onclick: toHome, 'aria-label': t('home') }, h('span', { class: 'logo' }, icon('logo', 22)), h('span', null, 'PIA', h('i', null, 'no'))),
     inside ? h('div', { class: 'ex' }, h('span', { class: 'ex-name' }, A.project.name || t('untitled')), statusChip(P.status(A))) : null,
     h('span', { class: 'spacer' }),
     btn(t('langButton'), { icon: 'globe', kind: 'ghost', label: t('langLabel'), onclick: toggleLang }),
@@ -142,7 +142,11 @@ function init() {
   $header = h('header', { class: 'top' });
   $tabs = h('nav', { class: 'tabs', role: 'tablist', 'aria-label': t('tabsLabel') });
   $main = h('main', { id: 'main', tabindex: '-1' });
-  $app.append($header, $tabs, $main, h('div', { id: 'toasts', 'aria-live': 'polite' }));
+  const chrome = h('div', { class: 'chrome' }, $header, $tabs, h('div', { class: 'keys', 'aria-hidden': 'true' }));
+  $app.append(chrome, $main, h('div', { id: 'toasts', 'aria-live': 'polite' }));
+  const fit = () => document.documentElement.style.setProperty('--chrome', chrome.offsetHeight + 'px');
+  if (window.ResizeObserver) new ResizeObserver(fit).observe(chrome);
+  else window.addEventListener('resize', fit);
   window.addEventListener('beforeunload', saveNow);
   const failed = (msg) => {
     try { saveNow(); } catch (err) { /* the message below still matters */ }

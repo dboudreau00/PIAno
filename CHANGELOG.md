@@ -1,5 +1,19 @@
 # Changelog
 
+## Unreleased
+
+- A piano look: a black lacquer header with a keyboard along its edge, the
+  open tab drawn as a lit key, a serif wordmark and headings, and ivory and
+  ebony themes in place of the teal ones.
+- Pressed answers and decisions invert like keys, with a small dot for Yes,
+  Partly or No; status chips carry the same dots.
+- Framework packs are drawn as keys, each framework on the Requirements tab
+  fills a row of small keys as its questions are answered, and the risk
+  matrices are shaded in grays with cells shaped like keys.
+- The report uses the same serif headings and ivory table heads.
+- New favicon and logo in black and ivory. Text contrast stays at 4.5 to 1 or
+  more in both themes.
+
 ## 0.4.4 - 2026-11-29
 
 First public release.

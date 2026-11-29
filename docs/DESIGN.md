@@ -110,6 +110,18 @@ a carriage return are prefixed with an apostrophe. The bundle is a stored zip
 written by the core, with a CRC32 for each file, so no compression library is
 needed.
 
+## The look
+
+The interface is drawn as a piano, in black and white. The header is black
+lacquer in both themes, with a keyboard along its lower edge drawn by one
+inline SVG pattern, and the open tab is the lit key above it. The themes are
+ivory and ebony. No meaning rests on hue alone: a pressed answer
+inverts like a key and keeps a small dot for Yes, Partly or No, status chips
+use the same dots next to their words, and the risk matrices are shaded in
+grays from ivory to ebony. Headings use the system's serif (Palatino on
+Windows, Iowan Old Style on macOS) because the page loads no fonts. Every text
+pair holds at least 4.5 to 1 in both themes.
+
 ## Storage
 
 Assessments are saved to `localStorage` under `piano.a.<id>`, with an index
