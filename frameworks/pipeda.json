@@ -1,0 +1,115 @@
+{
+  "schema": "piano.framework/1",
+  "id": "pipeda",
+  "version": "1.0.0",
+  "title": { "en": "PIPEDA: federal private sector", "fr": "LPRPDE : secteur privé fédéral" },
+  "law": { "en": "Personal Information Protection and Electronic Documents Act (SC 2000, c 5)", "fr": "Loi sur la protection des renseignements personnels et les documents électroniques (LC 2000, ch. 5)" },
+  "obligation": "recommended",
+  "rule": "any",
+  "summary": {
+    "en": "PIPEDA does not require private organizations to conduct a privacy impact assessment, but an assessment is the usual way to show that a new use of personal information meets the ten fair information principles of Schedule 1, and that its purposes are ones a reasonable person would consider appropriate (s. 5(3)).",
+    "fr": "La LPRPDE n'oblige pas les organisations privées à faire une évaluation des facteurs relatifs à la vie privée, mais une telle évaluation est le moyen habituel de démontrer qu'une nouvelle utilisation de renseignements personnels respecte les dix principes de l'annexe 1 et que ses fins sont celles qu'une personne raisonnable estimerait acceptables (par. 5(3))."
+  },
+  "screening": [
+    { "id": "commercial", "q": { "en": "Does the project collect, use or disclose personal information in the course of commercial activity, either in a province without its own substantially similar private sector law or across provincial or national borders?", "fr": "Le projet comporte-t-il la collecte, l'utilisation ou la communication de renseignements personnels dans le cadre d'activités commerciales, soit dans une province qui n'a pas sa propre loi essentiellement similaire pour le secteur privé, soit au-delà des frontières provinciales ou nationales?" }, "help": { "en": "Quebec, British Columbia and Alberta have their own private sector laws for activity within the province. PIPEDA still applies to information that crosses borders.", "fr": "Le Québec, la Colombie-Britannique et l'Alberta ont leur propre loi sur le secteur privé pour les activités dans la province. La LPRPDE s'applique toujours aux renseignements qui franchissent les frontières." } },
+    { "id": "federal", "q": { "en": "Is your organization a federal work, undertaking or business, such as a bank, an airline or a telecommunications company?", "fr": "Votre organisation est-elle une entreprise fédérale, comme une banque, une compagnie aérienne ou une entreprise de télécommunications?" } }
+  ],
+  "sections": [
+    {
+      "id": "purposes",
+      "title": { "en": "Appropriate purposes", "fr": "Fins acceptables" },
+      "items": [
+        {
+          "id": "reasonable",
+          "ref": { "en": "s. 5(3)", "fr": "par. 5(3)" },
+          "q": { "en": "Would a reasonable person consider the purposes appropriate in the circumstances?", "fr": "Une personne raisonnable estimerait-elle les fins acceptables dans les circonstances?" },
+          "help": { "en": "Weigh the sensitivity of the information, whether there is a legitimate need, whether the collection is likely to be effective, whether a less invasive way would do, and whether the loss of privacy is proportionate to the benefits.", "fr": "Évaluez la sensibilité des renseignements, l'existence d'un besoin légitime, l'efficacité probable de la collecte, l'existence d'un moyen moins envahissant et la proportionnalité entre l'atteinte à la vie privée et les avantages." },
+          "risk": { "en": "The purpose itself may be inappropriate, whatever consent is obtained.", "fr": "La fin elle-même pourrait être inacceptable, quel que soit le consentement obtenu." }
+        }
+      ]
+    },
+    {
+      "id": "principles",
+      "title": { "en": "The ten principles", "fr": "Les dix principes" },
+      "items": [
+        {
+          "id": "accountability",
+          "ref": { "en": "Sch. 1, 4.1", "fr": "ann. 1, 4.1" },
+          "q": { "en": "Is someone accountable for compliance, and do contracts provide comparable protection when a third party processes the information?", "fr": "Une personne répond-elle de la conformité, et les contrats assurent-ils une protection comparable lorsqu'un tiers traite les renseignements?" },
+          "risk": { "en": "Accountability may be unclear, or a processor may protect the information less well.", "fr": "La responsabilité pourrait être floue, ou un sous-traitant pourrait offrir une protection moindre." }
+        },
+        {
+          "id": "identifying",
+          "ref": { "en": "Sch. 1, 4.2", "fr": "ann. 1, 4.2" },
+          "q": { "en": "Are the purposes identified and documented at or before the time of collection?", "fr": "Les fins sont-elles déterminées et documentées au moment de la collecte ou avant?" },
+          "risk": { "en": "Information may be collected without a defined purpose.", "fr": "Des renseignements pourraient être recueillis sans fin déterminée." }
+        },
+        {
+          "id": "consent",
+          "ref": { "en": "Sch. 1, 4.3; s. 6.1", "fr": "ann. 1, 4.3; art. 6.1" },
+          "q": { "en": "Is meaningful consent obtained, express where the information is sensitive, and can people withdraw it?", "fr": "Obtient-on un consentement valable, exprès lorsque les renseignements sont sensibles, et les personnes peuvent-elles le retirer?" },
+          "help": { "en": "Consent is valid only if people would understand the nature, purpose and consequences of what they agree to.", "fr": "Le consentement n'est valable que si la personne peut comprendre la nature, les fins et les conséquences de ce à quoi elle consent." },
+          "risk": { "en": "Consent may not be meaningful.", "fr": "Le consentement pourrait ne pas être valable." }
+        },
+        {
+          "id": "collection",
+          "ref": { "en": "Sch. 1, 4.4", "fr": "ann. 1, 4.4" },
+          "q": { "en": "Is collection limited to what is necessary for the identified purposes, by fair and lawful means?", "fr": "La collecte est-elle limitée à ce qui est nécessaire aux fins déterminées, et faite par des moyens honnêtes et licites?" },
+          "risk": { "en": "More information than necessary may be collected.", "fr": "Plus de renseignements que nécessaire pourraient être recueillis." }
+        },
+        {
+          "id": "use",
+          "ref": { "en": "Sch. 1, 4.5", "fr": "ann. 1, 4.5" },
+          "q": { "en": "Is information used and disclosed only for the identified purposes, kept only as long as needed, then destroyed or made anonymous?", "fr": "Les renseignements sont-ils utilisés et communiqués uniquement aux fins déterminées, conservés seulement le temps nécessaire, puis détruits ou rendus anonymes?" },
+          "risk": { "en": "Information may be reused, disclosed or kept beyond its purposes.", "fr": "Des renseignements pourraient être réutilisés, communiqués ou conservés au-delà de leurs fins." }
+        },
+        {
+          "id": "accuracy",
+          "ref": { "en": "Sch. 1, 4.6", "fr": "ann. 1, 4.6" },
+          "q": { "en": "Is the information as accurate, complete and up to date as its purposes require?", "fr": "Les renseignements sont-ils aussi exacts, complets et à jour que l'exigent les fins?" },
+          "risk": { "en": "Decisions may rest on inaccurate information.", "fr": "Des décisions pourraient reposer sur des renseignements inexacts." }
+        },
+        {
+          "id": "safeguards",
+          "ref": { "en": "Sch. 1, 4.7", "fr": "ann. 1, 4.7" },
+          "q": { "en": "Are physical, organizational and technical safeguards appropriate to the sensitivity of the information?", "fr": "Les mesures de sécurité matérielles, administratives et techniques sont-elles adaptées à la sensibilité des renseignements?" },
+          "risk": { "en": "Safeguards may not match the sensitivity of the information.", "fr": "Les mesures de sécurité pourraient ne pas correspondre à la sensibilité des renseignements." }
+        },
+        {
+          "id": "openness",
+          "ref": { "en": "Sch. 1, 4.8", "fr": "ann. 1, 4.8" },
+          "q": { "en": "Are the policies and practices for this information available to people in a form they can understand?", "fr": "Les politiques et pratiques relatives à ces renseignements sont-elles accessibles aux personnes sous une forme compréhensible?" },
+          "risk": { "en": "People may not be able to find out how their information is handled.", "fr": "Les personnes pourraient ne pas pouvoir savoir comment leurs renseignements sont traités." }
+        },
+        {
+          "id": "access",
+          "ref": { "en": "Sch. 1, 4.9", "fr": "ann. 1, 4.9" },
+          "q": { "en": "Can people access their information and have inaccuracies corrected?", "fr": "Les personnes peuvent-elles avoir accès à leurs renseignements et en faire corriger les inexactitudes?" },
+          "risk": { "en": "Access and correction requests may not be handled.", "fr": "Les demandes d'accès et de correction pourraient ne pas être traitées." }
+        },
+        {
+          "id": "challenging",
+          "ref": { "en": "Sch. 1, 4.10", "fr": "ann. 1, 4.10" },
+          "q": { "en": "Can people challenge the organization's compliance, and are complaints investigated?", "fr": "Les personnes peuvent-elles porter plainte au sujet du non-respect des principes, et les plaintes font-elles l'objet d'une enquête?" },
+          "risk": { "en": "Complaints may go unanswered.", "fr": "Des plaintes pourraient rester sans suite." }
+        }
+      ]
+    },
+    {
+      "id": "breaches",
+      "title": { "en": "Breaches of security safeguards", "fr": "Atteintes aux mesures de sécurité" },
+      "items": [
+        {
+          "id": "breach",
+          "ref": { "en": "s. 10.1 and 10.3", "fr": "art. 10.1 et 10.3" },
+          "q": { "en": "Is there a process to assess a breach of security safeguards for a real risk of significant harm, report it to the Privacy Commissioner and notify individuals as soon as feasible, and keep a record of every breach?", "fr": "Existe-t-il un processus pour évaluer si une atteinte aux mesures de sécurité présente un risque réel de préjudice grave, la déclarer au Commissaire à la protection de la vie privée et en aviser les personnes dès que possible, et consigner chaque atteinte?" },
+          "risk": { "en": "A breach may not be reported or recorded as required.", "fr": "Une atteinte pourrait ne pas être déclarée ou consignée comme l'exige la loi." }
+        }
+      ]
+    }
+  ],
+  "disclaimer": {
+    "en": "The questions paraphrase the Act in plain words and cite the sections. They are not legal advice. Check the current text of the Act and your obligations with counsel.",
+    "fr": "Les questions résument la loi dans nos propres mots et citent les articles. Elles ne constituent pas un avis juridique. Vérifiez le texte en vigueur de la loi et vos obligations auprès d'un conseiller juridique."
+  }
+}

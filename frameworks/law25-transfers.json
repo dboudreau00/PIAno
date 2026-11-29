@@ -1,0 +1,86 @@
+{
+  "schema": "piano.framework/1",
+  "id": "law25-transfers",
+  "version": "1.0.0",
+  "title": { "en": "Quebec Law 25: communications outside Quebec", "fr": "Loi 25 (Québec) : communications à l'extérieur du Québec" },
+  "law": { "en": "Act respecting the protection of personal information in the private sector (CQLR c P-39.1)", "fr": "Loi sur la protection des renseignements personnels dans le secteur privé (RLRQ, c. P-39.1)" },
+  "obligation": "required",
+  "rule": "any",
+  "summary": {
+    "en": "Before communicating personal information outside Quebec, or entrusting someone outside Quebec with collecting, using, communicating or keeping it, an enterprise must assess the communication. The assessment weighs the sensitivity of the information, its purposes, the protection measures including contractual ones, and the legal framework of the destination. The information may go only if it would receive adequate protection, and the communication must be covered by a written agreement (s. 17).",
+    "fr": "Avant de communiquer un renseignement personnel à l'extérieur du Québec, ou de confier à une personne à l'extérieur du Québec la tâche de le recueillir, de l'utiliser, de le communiquer ou de le conserver, une entreprise doit évaluer cette communication. L'évaluation tient compte de la sensibilité du renseignement, de sa finalité, des mesures de protection, y compris contractuelles, et du régime juridique de l'État de destination. La communication n'est permise que si le renseignement bénéficierait d'une protection adéquate, et elle doit faire l'objet d'une entente écrite (art. 17)."
+  },
+  "screening": [
+    { "id": "send", "q": { "en": "Will personal information be communicated to a person or body outside Quebec, including in another Canadian province?", "fr": "Des renseignements personnels seront-ils communiqués à une personne ou à un organisme à l'extérieur du Québec, y compris dans une autre province canadienne?" } },
+    { "id": "entrust", "q": { "en": "Will a person or body outside Quebec collect, use, communicate or keep personal information on your behalf, such as a cloud or software provider?", "fr": "Une personne ou un organisme à l'extérieur du Québec recueillera-t-il, utilisera-t-il, communiquera-t-il ou conservera-t-il des renseignements personnels pour votre compte, par exemple un fournisseur infonuagique ou de logiciels?" } }
+  ],
+  "sections": [
+    {
+      "id": "factors",
+      "title": { "en": "The four factors", "fr": "Les quatre éléments" },
+      "items": [
+        {
+          "id": "sensitivity",
+          "ref": { "en": "s. 17, para. 1 (1)", "fr": "art. 17, al. 1, par. 1" },
+          "q": { "en": "Has the sensitivity of the information been assessed for each destination?", "fr": "La sensibilité des renseignements a-t-elle été évaluée pour chaque destination?" },
+          "help": { "en": "Record each destination on the Transfers page.", "fr": "Inscrivez chaque destination à la page Communications." },
+          "risk": { "en": "Highly sensitive information may be sent without matching protection.", "fr": "Des renseignements très sensibles pourraient être communiqués sans protection correspondante." }
+        },
+        {
+          "id": "purposes",
+          "ref": { "en": "s. 17, para. 1 (2)", "fr": "art. 17, al. 1, par. 2" },
+          "q": { "en": "Are the purposes for which the recipient will use the information identified and limited?", "fr": "Les fins auxquelles le destinataire utilisera les renseignements sont-elles déterminées et limitées?" },
+          "risk": { "en": "The recipient may use the information for other purposes.", "fr": "Le destinataire pourrait utiliser les renseignements à d'autres fins." }
+        },
+        {
+          "id": "measures",
+          "ref": { "en": "s. 17, para. 1 (3)", "fr": "art. 17, al. 1, par. 3" },
+          "q": { "en": "Have the protection measures that would apply, including contractual ones, been identified and judged sufficient?", "fr": "Les mesures de protection dont bénéficieraient les renseignements, y compris contractuelles, ont-elles été déterminées et jugées suffisantes?" },
+          "risk": { "en": "Protection at the destination may depend on measures that are not in place.", "fr": "La protection à destination pourrait reposer sur des mesures qui ne sont pas en place." }
+        },
+        {
+          "id": "framework",
+          "ref": { "en": "s. 17, para. 1 (4)", "fr": "art. 17, al. 1, par. 4" },
+          "q": { "en": "Has the legal framework that applies at the destination, including its personal information protection principles, been considered?", "fr": "Le régime juridique applicable à destination, notamment ses principes de protection des renseignements personnels, a-t-il été examiné?" },
+          "help": { "en": "Consider, for example, whether local laws let authorities obtain the information and what recourse people would have.", "fr": "Tenez compte, par exemple, de la possibilité pour les autorités locales d'obtenir les renseignements et des recours dont disposeraient les personnes." },
+          "risk": { "en": "Local laws may allow uses or access the people concerned would not expect.", "fr": "Les lois locales pourraient permettre des utilisations ou des accès auxquels les personnes ne s'attendent pas." }
+        }
+      ]
+    },
+    {
+      "id": "agreement",
+      "title": { "en": "Conclusion and agreement", "fr": "Conclusion et entente" },
+      "items": [
+        {
+          "id": "adequate",
+          "ref": { "en": "s. 17, para. 2", "fr": "art. 17, al. 2" },
+          "q": { "en": "Does the assessment establish that the information would receive adequate protection, in light of generally recognized privacy principles?", "fr": "L'évaluation démontre-t-elle que les renseignements bénéficieraient d'une protection adéquate, au regard des principes de protection généralement reconnus?" },
+          "risk": { "en": "The information may be sent although adequate protection has not been shown.", "fr": "Les renseignements pourraient être communiqués sans que leur protection adéquate ait été démontrée." }
+        },
+        {
+          "id": "written",
+          "ref": { "en": "s. 17, para. 2", "fr": "art. 17, al. 2" },
+          "q": { "en": "Is the communication covered by a written agreement that reflects the results of this assessment and any terms agreed to reduce the risks it found?", "fr": "La communication fait-elle l'objet d'une entente écrite qui tient compte des résultats de l'évaluation et des modalités convenues pour atténuer les risques relevés?" },
+          "risk": { "en": "No written agreement binds the recipient to the protections the assessment relies on.", "fr": "Aucune entente écrite n'oblige le destinataire à respecter les protections sur lesquelles repose l'évaluation." }
+        },
+        {
+          "id": "provider",
+          "ref": { "en": "s. 17 and 18.3", "fr": "art. 17 et 18.3" },
+          "q": { "en": "If the recipient is a service provider, does the contract also include the terms required of service providers: confidentiality measures, use limited to the contract, no keeping afterwards, notice of breaches and verification?", "fr": "Si le destinataire est un fournisseur de services, le contrat prévoit-il aussi les conditions exigées des fournisseurs : mesures de confidentialité, utilisation limitée au contrat, aucune conservation par la suite, avis des violations et vérification?" },
+          "help": { "en": "Mark N.A. if no recipient acts as a service provider.", "fr": "Indiquez S. O. si aucun destinataire n'agit comme fournisseur de services." },
+          "risk": { "en": "The provider contract may lack the terms the Act requires.", "fr": "Le contrat du fournisseur pourrait ne pas contenir les conditions exigées par la loi." }
+        },
+        {
+          "id": "notice",
+          "ref": { "en": "s. 8", "fr": "art. 8" },
+          "q": { "en": "Are people told, when their information is collected, that it may be communicated outside Quebec?", "fr": "Informe-t-on les personnes, lors de la collecte, que leurs renseignements pourraient être communiqués à l'extérieur du Québec?" },
+          "risk": { "en": "People may not know their information leaves Quebec.", "fr": "Les personnes pourraient ignorer que leurs renseignements quittent le Québec." }
+        }
+      ]
+    }
+  ],
+  "disclaimer": {
+    "en": "The questions paraphrase the Act in plain words and cite the sections. They are not legal advice. Check the current text of the Act and your obligations with counsel.",
+    "fr": "Les questions résument la loi dans nos propres mots et citent les articles. Elles ne constituent pas un avis juridique. Vérifiez le texte en vigueur de la loi et vos obligations auprès d'un conseiller juridique."
+  }
+}

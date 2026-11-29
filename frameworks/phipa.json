@@ -1,0 +1,109 @@
+{
+  "schema": "piano.framework/1",
+  "id": "phipa",
+  "version": "1.0.0",
+  "title": { "en": "Ontario PHIPA: personal health information", "fr": "LPRPS de l'Ontario : renseignements personnels sur la santé" },
+  "law": { "en": "Personal Health Information Protection Act, 2004 (SO 2004, c 3, Sched A) and O. Reg. 329/04", "fr": "Loi de 2004 sur la protection des renseignements personnels sur la santé (LO 2004, chap. 3, annexe A) et Règl. de l'Ont. 329/04" },
+  "obligation": "recommended",
+  "rule": "any",
+  "summary": {
+    "en": "PHIPA governs how health information custodians in Ontario, their agents and their electronic service providers handle personal health information. It does not require a privacy impact assessment for every project, but the Information and Privacy Commissioner of Ontario has published guidance on doing one, and a health information network provider must give custodians a written assessment of the threats, vulnerabilities and privacy effects of its services (O. Reg. 329/04, s. 6(3)).",
+    "fr": "La LPRPS encadre la façon dont les dépositaires de renseignements sur la santé de l'Ontario, leurs mandataires et leurs fournisseurs de services électroniques traitent les renseignements personnels sur la santé. Elle n'exige pas une évaluation des facteurs relatifs à la vie privée pour chaque projet, mais le Commissaire à l'information et à la protection de la vie privée de l'Ontario a publié des lignes directrices à ce sujet, et un fournisseur de réseau d'information sur la santé doit remettre aux dépositaires une évaluation écrite des menaces, des vulnérabilités et des effets de ses services sur la vie privée (Règl. de l'Ont. 329/04, par. 6(3))."
+  },
+  "screening": [
+    { "id": "custodian", "q": { "en": "Is your organization a health information custodian in Ontario, or an agent of one, and will the project handle personal health information?", "fr": "Votre organisation est-elle un dépositaire de renseignements sur la santé en Ontario, ou le mandataire d'un dépositaire, et le projet traitera-t-il des renseignements personnels sur la santé?" } },
+    { "id": "provider", "q": { "en": "Will you supply electronic services that let custodians collect, use, disclose, keep or dispose of personal health information, including as a health information network provider?", "fr": "Fournirez-vous des services électroniques permettant à des dépositaires de recueillir, d'utiliser, de divulguer, de conserver ou d'éliminer des renseignements personnels sur la santé, y compris à titre de fournisseur de réseau d'information sur la santé?" } }
+  ],
+  "sections": [
+    {
+      "id": "practices",
+      "title": { "en": "Information practices and consent", "fr": "Pratiques relatives aux renseignements et consentement" },
+      "items": [
+        {
+          "id": "practices",
+          "ref": { "en": "s. 10", "fr": "art. 10" },
+          "q": { "en": "Are information practices that comply with the Act in place for this project, and will they be followed?", "fr": "Des pratiques relatives aux renseignements conformes à la loi sont-elles en place pour ce projet, et seront-elles respectées?" },
+          "risk": { "en": "The project may run outside the custodian's information practices.", "fr": "Le projet pourrait déroger aux pratiques relatives aux renseignements du dépositaire." }
+        },
+        {
+          "id": "authority",
+          "ref": { "en": "s. 18 and 29", "fr": "art. 18 et 29" },
+          "q": { "en": "Is each collection, use and disclosure based on the individual's knowledgeable consent, or permitted or required by the Act?", "fr": "Chaque collecte, utilisation et divulgation repose-t-elle sur le consentement éclairé de la personne, ou est-elle permise ou exigée par la loi?" },
+          "risk": { "en": "Health information may be collected, used or disclosed without authority.", "fr": "Des renseignements sur la santé pourraient être recueillis, utilisés ou divulgués sans autorisation." }
+        },
+        {
+          "id": "minimum",
+          "ref": { "en": "s. 30", "fr": "art. 30" },
+          "q": { "en": "Is no more personal health information collected, used or disclosed than is reasonably necessary, and is other information used where it would serve the purpose?", "fr": "Recueille-t-on, utilise-t-on ou divulgue-t-on seulement les renseignements personnels sur la santé raisonnablement nécessaires, et utilise-t-on d'autres renseignements lorsqu'ils suffisent?" },
+          "risk": { "en": "More health information than necessary may be handled.", "fr": "Plus de renseignements sur la santé que nécessaire pourraient être traités." }
+        },
+        {
+          "id": "agents",
+          "ref": { "en": "s. 17", "fr": "art. 17" },
+          "q": { "en": "Do agents handle personal health information only as the custodian permits and their duties require, under the conditions the custodian sets?", "fr": "Les mandataires ne traitent-ils les renseignements personnels sur la santé que dans la mesure permise par le dépositaire et nécessaire à leurs fonctions, selon les conditions qu'il fixe?" },
+          "risk": { "en": "Agents may access or use information beyond their role.", "fr": "Des mandataires pourraient consulter ou utiliser des renseignements au-delà de leur rôle." }
+        },
+        {
+          "id": "statement",
+          "ref": { "en": "s. 16", "fr": "art. 16" },
+          "q": { "en": "Does the custodian's public written statement describe these practices, how to reach the contact person, how to access or correct records and how to complain?", "fr": "La déclaration écrite publique du dépositaire décrit-elle ces pratiques, la façon de joindre la personne-ressource, la façon d'accéder aux dossiers ou d'en demander la rectification et la façon de porter plainte?" },
+          "risk": { "en": "The public statement may not reflect this project.", "fr": "La déclaration publique pourrait ne pas refléter ce projet." }
+        }
+      ]
+    },
+    {
+      "id": "security",
+      "title": { "en": "Security and breaches", "fr": "Sécurité et atteintes" },
+      "items": [
+        {
+          "id": "safeguards",
+          "ref": { "en": "s. 12(1)", "fr": "par. 12(1)" },
+          "q": { "en": "Are reasonable steps taken to protect the information against theft, loss and unauthorized use or disclosure, and the records against unauthorized copying, modification or disposal?", "fr": "Prend-on des mesures raisonnables pour protéger les renseignements contre le vol, la perte et l'utilisation ou la divulgation non autorisées, et les dossiers contre la reproduction, la modification ou l'élimination non autorisées?" },
+          "risk": { "en": "Health information may be stolen, lost or misused.", "fr": "Des renseignements sur la santé pourraient être volés, perdus ou mal utilisés." }
+        },
+        {
+          "id": "notify",
+          "ref": { "en": "s. 12(2) and 12(3)", "fr": "par. 12(2) et 12(3)" },
+          "q": { "en": "Is there a process to notify individuals at the first reasonable opportunity of a theft, loss or unauthorized use or disclosure, telling them they may complain to the Commissioner, and to notify the Commissioner when the regulations require it?", "fr": "Existe-t-il un processus pour aviser les personnes à la première occasion raisonnable d'un vol, d'une perte ou d'une utilisation ou divulgation non autorisée, en leur indiquant qu'elles peuvent porter plainte au commissaire, et pour aviser le commissaire lorsque les règlements l'exigent?" },
+          "risk": { "en": "Individuals or the Commissioner may not be notified when required.", "fr": "Les personnes ou le commissaire pourraient ne pas être avisés lorsque c'est requis." }
+        },
+        {
+          "id": "retention",
+          "ref": { "en": "s. 13", "fr": "art. 13" },
+          "q": { "en": "Are records kept, transferred and disposed of securely?", "fr": "Les dossiers sont-ils conservés, transférés et éliminés de façon sécuritaire?" },
+          "risk": { "en": "Records may be kept or disposed of insecurely.", "fr": "Des dossiers pourraient être conservés ou éliminés de façon non sécuritaire." }
+        },
+        {
+          "id": "access",
+          "ref": { "en": "Part V", "fr": "partie V" },
+          "q": { "en": "Can individuals obtain access to their records and request corrections as the Act provides?", "fr": "Les personnes peuvent-elles accéder à leurs dossiers et en demander la rectification comme le prévoit la loi?" },
+          "risk": { "en": "Access or correction requests may not be met.", "fr": "Des demandes d'accès ou de rectification pourraient ne pas être satisfaites." }
+        }
+      ]
+    },
+    {
+      "id": "providers",
+      "title": { "en": "Electronic service providers", "fr": "Fournisseurs de services électroniques" },
+      "items": [
+        {
+          "id": "esp",
+          "ref": { "en": "O. Reg. 329/04, s. 6(1)", "fr": "Règl. de l'Ont. 329/04, par. 6(1)" },
+          "q": { "en": "If a provider that is not an agent supplies electronic services, does it use the information only as needed for those services, never disclose it, and bind its staff to the same limits?", "fr": "Si un fournisseur de services électroniques qui n'est pas un mandataire intervient, utilise-t-il les renseignements seulement dans la mesure nécessaire à ces services, s'abstient-il de les divulguer et impose-t-il les mêmes limites à son personnel?" },
+          "help": { "en": "Mark N.A. if no outside provider supplies electronic services.", "fr": "Indiquez S. O. si aucun fournisseur externe ne fournit de services électroniques." },
+          "risk": { "en": "A service provider may use or disclose health information beyond the services.", "fr": "Un fournisseur pourrait utiliser ou divulguer des renseignements sur la santé au-delà des services." }
+        },
+        {
+          "id": "hinp",
+          "ref": { "en": "O. Reg. 329/04, s. 6(3)", "fr": "Règl. de l'Ont. 329/04, par. 6(3)" },
+          "q": { "en": "If a health information network provider is involved, has it given each custodian a written assessment of the threats, vulnerabilities and risks to the information and of the privacy effects of its services, a plain language description of its services and safeguards, access and transfer logs on request, and a written agreement?", "fr": "Si un fournisseur de réseau d'information sur la santé intervient, a-t-il remis à chaque dépositaire une évaluation écrite des menaces, des vulnérabilités et des risques pour les renseignements et des effets de ses services sur la vie privée, une description en langage clair de ses services et de ses mesures de protection, les registres d'accès et de transfert sur demande, et une entente écrite?" },
+          "help": { "en": "Mark N.A. if no health information network provider is involved.", "fr": "Indiquez S. O. si aucun fournisseur de réseau d'information sur la santé n'intervient." },
+          "risk": { "en": "The network provider's assessment, logs or agreement may be missing.", "fr": "L'évaluation, les registres ou l'entente du fournisseur de réseau pourraient manquer." }
+        }
+      ]
+    }
+  ],
+  "disclaimer": {
+    "en": "The questions paraphrase the Act and its regulation in plain words and cite the sections. They are not legal advice. Check the current text and your obligations with counsel.",
+    "fr": "Les questions résument la loi et son règlement dans nos propres mots et citent les dispositions. Elles ne constituent pas un avis juridique. Vérifiez le texte en vigueur et vos obligations auprès d'un conseiller juridique."
+  }
+}

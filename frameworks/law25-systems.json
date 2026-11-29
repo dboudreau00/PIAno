@@ -1,0 +1,195 @@
+{
+  "schema": "piano.framework/1",
+  "id": "law25-systems",
+  "version": "1.0.0",
+  "title": { "en": "Quebec Law 25: new or changed systems", "fr": "Loi 25 (Québec) : systèmes nouveaux ou modifiés" },
+  "law": { "en": "Act respecting the protection of personal information in the private sector (CQLR c P-39.1)", "fr": "Loi sur la protection des renseignements personnels dans le secteur privé (RLRQ, c. P-39.1)" },
+  "obligation": "required",
+  "rule": "all",
+  "summary": {
+    "en": "Under Quebec's private sector act, an enterprise must assess the privacy-related factors of any project to acquire, develop or overhaul an information system or an electronic service delivery system that involves personal information. The person in charge of the protection of personal information must be consulted from the start, and the depth of the assessment must match the sensitivity, purposes, quantity, distribution and medium of the information (s. 3.3).",
+    "fr": "Selon la loi québécoise sur le secteur privé, une entreprise doit évaluer les facteurs relatifs à la vie privée de tout projet d'acquisition, de développement ou de refonte d'un système d'information ou de prestation électronique de services impliquant des renseignements personnels. Le responsable de la protection des renseignements personnels doit être consulté dès le début, et l'évaluation doit être proportionnée à la sensibilité, à la finalité, à la quantité, à la répartition et au support des renseignements (art. 3.3)."
+  },
+  "screening": [
+    { "id": "quebec", "q": { "en": "Does your enterprise handle personal information about people in Quebec, so that Quebec's private sector act applies?", "fr": "Votre entreprise traite-t-elle des renseignements personnels de personnes au Québec, de sorte que la loi québécoise sur le secteur privé s'applique?" } },
+    { "id": "system", "q": { "en": "Does the project acquire, develop or overhaul an information system or an electronic service delivery system?", "fr": "Le projet vise-t-il l'acquisition, le développement ou la refonte d'un système d'information ou d'un système de prestation électronique de services?" } },
+    { "id": "personal", "q": { "en": "Will that system collect, use, communicate, keep or destroy personal information?", "fr": "Ce système servira-t-il à recueillir, à utiliser, à communiquer, à conserver ou à détruire des renseignements personnels?" } }
+  ],
+  "sections": [
+    {
+      "id": "governance",
+      "title": { "en": "Governance and approach", "fr": "Gouvernance et démarche" },
+      "items": [
+        {
+          "id": "consult",
+          "ref": { "en": "s. 3.3", "fr": "art. 3.3" },
+          "q": { "en": "Was the person in charge of the protection of personal information consulted from the start of the project?", "fr": "Le responsable de la protection des renseignements personnels a-t-il été consulté dès le début du projet?" },
+          "help": { "en": "The Act requires this consultation for the assessment. Note when and how it happened.", "fr": "La loi exige cette consultation aux fins de l'évaluation. Notez quand et comment elle a eu lieu." },
+          "risk": { "en": "Privacy requirements may be missed in the design because the person in charge of privacy was not involved early.", "fr": "Des exigences de protection pourraient être oubliées dans la conception, faute d'avoir consulté tôt le responsable de la protection des renseignements personnels." }
+        },
+        {
+          "id": "proportion",
+          "ref": { "en": "s. 3.3", "fr": "art. 3.3" },
+          "q": { "en": "Is the depth of this assessment proportionate to the sensitivity of the information, its purposes, its quantity, its distribution and the medium it is stored on?", "fr": "La profondeur de cette évaluation est-elle proportionnée à la sensibilité des renseignements, à leur finalité, à leur quantité, à leur répartition et à leur support?" },
+          "risk": { "en": "The assessment may be too light for the sensitivity or volume of the information involved.", "fr": "L'évaluation pourrait être trop sommaire compte tenu de la sensibilité ou du volume des renseignements en cause." }
+        },
+        {
+          "id": "policies",
+          "ref": { "en": "s. 3.2", "fr": "art. 3.2" },
+          "q": { "en": "Do the enterprise's governance policies cover this project, including roles, retention and destruction, and complaint handling?", "fr": "Les politiques de gouvernance de l'entreprise couvrent-elles ce projet, y compris les rôles, la conservation et la destruction, et le traitement des plaintes?" },
+          "risk": { "en": "Staff may handle the information without clear roles, retention rules or a complaints process.", "fr": "Le personnel pourrait traiter les renseignements sans rôles clairs, sans règles de conservation ou sans processus de traitement des plaintes." }
+        }
+      ]
+    },
+    {
+      "id": "collection",
+      "title": { "en": "Collection", "fr": "Collecte" },
+      "items": [
+        {
+          "id": "necessity",
+          "ref": { "en": "s. 4 and 5", "fr": "art. 4 et 5" },
+          "q": { "en": "Are the purposes set before collection, and is each data element necessary for those purposes and collected by lawful means?", "fr": "Les finalités sont-elles déterminées avant la collecte, et chaque renseignement est-il nécessaire à ces finalités et recueilli par des moyens licites?" },
+          "help": { "en": "Check every element in the data inventory against a stated purpose.", "fr": "Vérifiez chaque élément de l'inventaire des renseignements par rapport à une finalité déclarée." },
+          "risk": { "en": "More information than needed may be collected, which increases exposure if there is an incident.", "fr": "Des renseignements non nécessaires pourraient être recueillis, ce qui accroît l'exposition en cas d'incident." }
+        },
+        {
+          "id": "inform",
+          "ref": { "en": "s. 8", "fr": "art. 8" },
+          "q": { "en": "At collection, are people told the purposes, the means of collection, their rights of access and correction, their right to withdraw consent and, where relevant, the third parties involved and that information may be communicated outside Quebec?", "fr": "Au moment de la collecte, informe-t-on les personnes des finalités, des moyens de collecte, de leurs droits d'accès et de rectification, de leur droit de retirer leur consentement et, s'il y a lieu, des tiers concernés et de la possibilité que les renseignements soient communiqués à l'extérieur du Québec?" },
+          "help": { "en": "The notice must be in clear and simple language, whatever the means of collection.", "fr": "L'information doit être donnée en termes simples et clairs, quel que soit le moyen de collecte." },
+          "risk": { "en": "People may not know how their information is used or what their rights are.", "fr": "Les personnes pourraient ignorer comment leurs renseignements sont utilisés ou quels sont leurs droits." }
+        },
+        {
+          "id": "profiling",
+          "ref": { "en": "s. 8.1", "fr": "art. 8.1" },
+          "q": { "en": "If the technology can identify, locate or profile people, are they told beforehand and given a way to activate those functions?", "fr": "Si la technologie permet d'identifier, de localiser ou de profiler les personnes, en sont-elles informées au préalable et disposent-elles d'un moyen d'activer ces fonctions?" },
+          "help": { "en": "Mark N.A. if the system has no such functions.", "fr": "Indiquez S. O. si le système n'a pas de telles fonctions." },
+          "risk": { "en": "People may be identified, located or profiled without knowing it.", "fr": "Des personnes pourraient être identifiées, localisées ou profilées à leur insu." }
+        },
+        {
+          "id": "policy",
+          "ref": { "en": "s. 8.2", "fr": "art. 8.2" },
+          "q": { "en": "If information is collected through technological means, is a confidentiality policy in clear and simple terms published and brought to people's attention?", "fr": "Si des renseignements sont recueillis par un moyen technologique, une politique de confidentialité rédigée en termes simples et clairs est-elle publiée et portée à l'attention des personnes?" },
+          "risk": { "en": "The public confidentiality policy may not describe this collection.", "fr": "La politique de confidentialité publique pourrait ne pas décrire cette collecte." }
+        },
+        {
+          "id": "default",
+          "ref": { "en": "s. 9.1", "fr": "art. 9.1" },
+          "q": { "en": "If a technological product or service offered to the public has privacy settings, do they give the highest level of confidentiality by default, without the person having to act?", "fr": "Si un produit ou un service technologique offert au public comporte des paramètres de confidentialité, ceux-ci assurent-ils par défaut le plus haut niveau de confidentialité, sans intervention de la personne?" },
+          "help": { "en": "Browser cookie settings are excluded. Mark N.A. if the product has no privacy settings.", "fr": "Les paramètres des témoins de navigation sont exclus. Indiquez S. O. si le produit n'a pas de paramètres de confidentialité." },
+          "risk": { "en": "Settings may expose more information than people expect unless they change them.", "fr": "Les paramètres pourraient exposer plus de renseignements que prévu tant que la personne ne les modifie pas." }
+        }
+      ]
+    },
+    {
+      "id": "use",
+      "title": { "en": "Consent and use", "fr": "Consentement et utilisation" },
+      "items": [
+        {
+          "id": "purpose",
+          "ref": { "en": "s. 12", "fr": "art. 12" },
+          "q": { "en": "Is information used only for the purposes it was collected for, or for a secondary use the Act allows without consent, with express consent for sensitive information?", "fr": "Les renseignements sont-ils utilisés uniquement aux fins pour lesquelles ils ont été recueillis, ou pour une utilisation secondaire que la loi permet sans consentement, avec un consentement exprès pour les renseignements sensibles?" },
+          "help": { "en": "Sensitive information is information that, by its nature or context, carries a high reasonable expectation of privacy, such as medical or biometric information.", "fr": "Un renseignement sensible est celui qui, par sa nature ou son contexte, suscite un haut degré d'attente raisonnable en matière de vie privée, comme un renseignement médical ou biométrique." },
+          "risk": { "en": "Information may be reused for new purposes without valid consent.", "fr": "Des renseignements pourraient être réutilisés à de nouvelles fins sans consentement valable." }
+        },
+        {
+          "id": "consent",
+          "ref": { "en": "s. 14", "fr": "art. 14" },
+          "q": { "en": "Is consent manifest, free and informed, given for specific purposes, and requested separately for each purpose in clear and simple terms?", "fr": "Le consentement est-il manifeste, libre et éclairé, donné à des fins spécifiques et demandé distinctement pour chacune de ces fins, en termes simples et clairs?" },
+          "risk": { "en": "Consent may not be valid, for example if it is bundled into general terms.", "fr": "Le consentement pourrait ne pas être valide, par exemple s'il est noyé dans des conditions générales." }
+        },
+        {
+          "id": "minors",
+          "ref": { "en": "s. 4.1", "fr": "art. 4.1" },
+          "q": { "en": "If information about children under 14 is collected from them, is consent obtained from the person with parental authority or the tutor?", "fr": "Si des renseignements sur des enfants de moins de 14 ans sont recueillis auprès d'eux, le consentement est-il obtenu du titulaire de l'autorité parentale ou du tuteur?" },
+          "help": { "en": "Mark N.A. if the project does not involve children.", "fr": "Indiquez S. O. si le projet ne concerne pas d'enfants." },
+          "risk": { "en": "Information about young children may be collected without the required consent.", "fr": "Des renseignements sur de jeunes enfants pourraient être recueillis sans le consentement requis." }
+        },
+        {
+          "id": "automated",
+          "ref": { "en": "s. 12.1", "fr": "art. 12.1" },
+          "q": { "en": "If a decision is based exclusively on automated processing, are people told, can they learn the information, reasons and main factors used, and can they submit observations to someone who can review the decision?", "fr": "Si une décision est fondée exclusivement sur un traitement automatisé, la personne en est-elle informée, peut-elle connaître les renseignements, les raisons et les principaux facteurs utilisés, et peut-elle présenter ses observations à une personne en mesure de réviser la décision?" },
+          "help": { "en": "Mark N.A. if no decision is made by automated processing alone.", "fr": "Indiquez S. O. si aucune décision n'est prise uniquement par traitement automatisé." },
+          "risk": { "en": "People may be affected by automated decisions they cannot understand or contest.", "fr": "Des personnes pourraient subir des décisions automatisées qu'elles ne peuvent ni comprendre ni contester." }
+        },
+        {
+          "id": "deidentified",
+          "ref": { "en": "s. 12", "fr": "art. 12" },
+          "q": { "en": "Where de-identified information is used, are reasonable measures in place to limit the risk of re-identification?", "fr": "Lorsque des renseignements dépersonnalisés sont utilisés, des mesures raisonnables limitent-elles le risque de réidentification?" },
+          "risk": { "en": "De-identified information may be linked back to individuals.", "fr": "Des renseignements dépersonnalisés pourraient être rattachés de nouveau à des personnes." }
+        }
+      ]
+    },
+    {
+      "id": "sharing",
+      "title": { "en": "Sharing and service providers", "fr": "Communication et fournisseurs" },
+      "items": [
+        {
+          "id": "providers",
+          "ref": { "en": "s. 18.3", "fr": "art. 18.3" },
+          "q": { "en": "If a service provider handles the information, is the mandate or contract in writing, and does it set confidentiality measures, limit use to the contract, forbid keeping the information afterwards, require prompt notice of any breach of confidentiality and allow verification?", "fr": "Si un fournisseur de services traite les renseignements, le mandat ou le contrat est-il écrit, et prévoit-il les mesures de confidentialité, une utilisation limitée au contrat, l'interdiction de conserver les renseignements par la suite, un avis sans délai de toute violation de la confidentialité et la possibilité de vérification?" },
+          "risk": { "en": "A provider may use, keep or lose the information without contractual safeguards.", "fr": "Un fournisseur pourrait utiliser, conserver ou perdre les renseignements sans garanties contractuelles." }
+        },
+        {
+          "id": "outside",
+          "ref": { "en": "s. 17", "fr": "art. 17" },
+          "q": { "en": "If information will be communicated outside Quebec, or handled for you by someone outside Quebec, has that communication been assessed?", "fr": "Si des renseignements seront communiqués à l'extérieur du Québec, ou traités pour votre compte par une personne à l'extérieur du Québec, cette communication a-t-elle été évaluée?" },
+          "help": { "en": "Other Canadian provinces count as outside Quebec. Add the Law 25 communications framework to this assessment to do it here.", "fr": "Les autres provinces canadiennes sont à l'extérieur du Québec. Ajoutez le cadre de la Loi 25 sur les communications hors Québec à cette évaluation pour la faire ici." },
+          "risk": { "en": "Information may leave Quebec without the assessment and written agreement the Act requires.", "fr": "Des renseignements pourraient quitter le Québec sans l'évaluation et l'entente écrite exigées par la loi." }
+        }
+      ]
+    },
+    {
+      "id": "security",
+      "title": { "en": "Security and incidents", "fr": "Sécurité et incidents" },
+      "items": [
+        {
+          "id": "safeguards",
+          "ref": { "en": "s. 10", "fr": "art. 10" },
+          "q": { "en": "Are security measures reasonable given the sensitivity of the information, its purposes, its quantity, its distribution and its medium?", "fr": "Les mesures de sécurité sont-elles raisonnables compte tenu de la sensibilité des renseignements, de leur finalité, de leur quantité, de leur répartition et de leur support?" },
+          "risk": { "en": "Security may be weaker than the information requires.", "fr": "La sécurité pourrait être insuffisante pour les renseignements en cause." }
+        },
+        {
+          "id": "access",
+          "ref": { "en": "s. 20", "fr": "art. 20" },
+          "q": { "en": "Is access within the enterprise limited to people who need the information to perform their duties?", "fr": "L'accès au sein de l'entreprise est-il limité aux personnes qui ont besoin des renseignements pour exercer leurs fonctions?" },
+          "risk": { "en": "Staff may see information they do not need.", "fr": "Des membres du personnel pourraient consulter des renseignements dont ils n'ont pas besoin." }
+        },
+        {
+          "id": "incidents",
+          "ref": { "en": "s. 3.5 to 3.8", "fr": "art. 3.5 à 3.8" },
+          "q": { "en": "Can the project detect confidentiality incidents, and is there a process to reduce the risk, assess the risk of serious injury, notify the Commission d'accès à l'information and the people concerned, and record every incident in the register?", "fr": "Le projet permet-il de détecter les incidents de confidentialité, et existe-t-il un processus pour réduire le risque, évaluer le risque de préjudice sérieux, aviser la Commission d'accès à l'information et les personnes concernées et inscrire chaque incident au registre?" },
+          "risk": { "en": "An incident may go undetected, unreported or unrecorded.", "fr": "Un incident pourrait ne pas être détecté, déclaré ou consigné." }
+        }
+      ]
+    },
+    {
+      "id": "retention",
+      "title": { "en": "Retention and rights", "fr": "Conservation et droits" },
+      "items": [
+        {
+          "id": "destroy",
+          "ref": { "en": "s. 23", "fr": "art. 23" },
+          "q": { "en": "Is information destroyed, or anonymized as the regulation requires, once its purposes are achieved, subject to any preservation period set by law?", "fr": "Les renseignements sont-ils détruits, ou anonymisés selon les exigences du règlement, une fois leurs fins accomplies, sous réserve d'un délai de conservation prévu par une loi?" },
+          "risk": { "en": "Information may be kept longer than needed.", "fr": "Des renseignements pourraient être conservés plus longtemps que nécessaire." }
+        },
+        {
+          "id": "portability",
+          "ref": { "en": "s. 3.3 and 27", "fr": "art. 3.3 et 27" },
+          "q": { "en": "Can computerized information collected from a person be given back to them, on request, in a structured and commonly used technological format?", "fr": "Un renseignement informatisé recueilli auprès d'une personne peut-il lui être remis, à sa demande, dans un format technologique structuré et couramment utilisé?" },
+          "risk": { "en": "The system may not be able to return people's information in a usable format.", "fr": "Le système pourrait ne pas pouvoir remettre aux personnes leurs renseignements dans un format utilisable." }
+        },
+        {
+          "id": "rights",
+          "ref": { "en": "s. 27 to 32", "fr": "art. 27 à 32" },
+          "q": { "en": "Can the system support requests to access and correct personal information within the time limits in the Act?", "fr": "Le système permet-il de répondre aux demandes d'accès et de rectification dans les délais prévus par la loi?" },
+          "risk": { "en": "Access or correction requests may not be answered in time.", "fr": "Des demandes d'accès ou de rectification pourraient rester sans réponse dans les délais." }
+        }
+      ]
+    }
+  ],
+  "disclaimer": {
+    "en": "The questions paraphrase the Act in plain words and cite the sections. They are not legal advice. Check the current text of the Act and your obligations with counsel.",
+    "fr": "Les questions résument la loi dans nos propres mots et citent les articles. Elles ne constituent pas un avis juridique. Vérifiez le texte en vigueur de la loi et vos obligations auprès d'un conseiller juridique."
+  }
+}
