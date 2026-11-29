@@ -1,0 +1,14 @@
+{
+  "name": "piano",
+  "version": "0.4.4",
+  "private": true,
+  "description": "Privacy impact assessments for Quebec Law 25, PIPEDA and Ontario PHIPA, in English and French, from one offline HTML file.",
+  "license": "MIT",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "build": "node build.mjs",
+    "check": "node build.mjs --check",
+    "test": "node --test \"test/*.test.mjs\"",
+    "e2e": "node test/e2e.mjs"
+  }
+}
