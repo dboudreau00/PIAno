@@ -15,11 +15,11 @@
   <a href="LICENSE"><img src="https://img.shields.io/github/license/dboudreau00/PIAno" alt="license"></a>
   <img src="https://img.shields.io/badge/dependencies-none-22c55e" alt="no dependencies">
   <img src="https://img.shields.io/badge/network-none-22c55e" alt="no network">
-  <img src="https://img.shields.io/badge/langues-EN%20%7C%20FR-0a6b61" alt="English and French">
+  <img src="https://img.shields.io/badge/langues-EN%20%7C%20FR-121213" alt="English and French">
 </p>
 
 <p align="center">
-  <img src="docs/screenshots/05-requirements.png" width="900" alt="The PIAno Requirements tab: the Quebec Law 25 questions with their section references, Yes, Partly, No and N.A. answers, notes, and a button that turns a gap into a risk">
+  <img src="docs/screenshots/05-requirements.png" width="900" alt="The PIAno Requirements tab under its black header and keyboard edge: the Quebec Law 25 questions with their section references, a row of small keys that fills as questions are answered, Yes, Partly, No and N.A. answers, notes, and a button that turns a gap into a risk">
 </p>
 
 <p align="center"><a href="README.fr.md">Lire en français</a></p>
@@ -121,6 +121,14 @@ page or the Report tab to keep it or move it to another machine.
 
 ## A tour
 
+The interface is built like a piano. A black lacquer header carries a keyboard
+along its lower edge, and the open tab is the key that is lit. Pressed answers
+invert like keys, with a small dot for Yes, Partly or No. Framework packs are
+drawn as keys, each framework fills a row of small keys as its questions are
+answered, and the risk matrices are shaded from ivory to ebony. There are two
+themes, ivory and ebony, and apart from those dots the page is black and
+white.
+
 <table>
   <tr>
     <td width="50%"><img src="docs/screenshots/01-home.png" width="430" alt="Home"><br>Home: the frameworks to include, framework import, and the assessments saved on this device</td>
@@ -135,7 +143,7 @@ page or the Report tab to keep it or move it to another machine.
     <td><img src="docs/screenshots/06-transfers.png" width="430" alt="Transfers"><br>Transfers: each destination outside Quebec with the four factors and a conclusion</td>
   </tr>
   <tr>
-    <td><img src="docs/screenshots/07-risks.png" width="430" alt="Risks"><br>Risks: matrices before and after measures, and each risk with its owner and due date</td>
+    <td><img src="docs/screenshots/07-risks.png" width="430" alt="Risks"><br>Risks: matrices before and after measures, cells shaped like keys, and each risk with its owner and due date</td>
     <td><img src="docs/screenshots/08-conclusion.png" width="430" alt="Conclusion"><br>Conclusion: decision, conditions, approvals, readiness and the approved versions</td>
   </tr>
   <tr>
@@ -144,7 +152,7 @@ page or the Report tab to keep it or move it to another machine.
   </tr>
   <tr>
     <td><img src="docs/screenshots/11-verify.png" width="430" alt="Verify"><br>Verify: every check passes, including a hash recorded elsewhere</td>
-    <td><img src="docs/screenshots/12-risks-light.png" width="430" alt="Light theme"><br>Light theme, which follows the operating system until you choose</td>
+    <td><img src="docs/screenshots/12-risks-light.png" width="430" alt="Ivory theme"><br>The ivory theme, with the risk matrices shaded in grays. The theme follows the operating system until you choose</td>
   </tr>
 </table>
 
