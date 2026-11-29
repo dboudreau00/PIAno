@@ -1,0 +1,2490 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; frame-src about:; base-uri 'none'; form-action 'none'">
+<title>PIAno</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3 5h18v14H3zM7.5 5v14M12 5v14M16.5 5v14' fill='none' stroke='%2334c3b0' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M6 5h3v8H6zM10.5 5h3v8h-3zM15 5h3v8h-3z' fill='%2334c3b0'/%3E%3C/svg%3E">
+<style id="app-css">
+:root{color-scheme:dark;--bg:#0e1116;--panel:#151a21;--panel2:#1b212a;--line:#2a313b;--text:#e7eaee;--muted:#8e99a8;--accent:#34c3b0;--accent-ink:#03231f;--ok:#4cc38a;--ok-ink:#06130d;--warn:#f2a93b;--warn-ink:#1a1204;--bad:#ef6b6b;--bad-ink:#190606;--focus:#8fbaff;--mx-low:#1f4a35;--mx-med:#5a4320;--mx-high:#5c2a2a;--r:6px;--mono:ui-monospace,"Cascadia Mono",Consolas,Menlo,monospace;--sans:ui-sans-serif,system-ui,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+:root[data-theme=light]{color-scheme:light;--bg:#f3f4f6;--panel:#fff;--panel2:#eef0f3;--line:#d6dae0;--text:#14181d;--muted:#5b6574;--accent:#0a6b61;--accent-ink:#fff;--ok:#1b7a50;--ok-ink:#fff;--warn:#a05306;--warn-ink:#fff;--bad:#bd3636;--bad-ink:#fff;--focus:#1d5cb8;--mx-low:#d3efdf;--mx-med:#fbe6c2;--mx-high:#f8d4d4}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:14px/1.5 var(--sans)}
+button,input,select,textarea{font:inherit;color:inherit}
+input,select,textarea{width:100%;background:var(--panel2);border:1px solid var(--line);border-radius:var(--r);padding:7px 9px}
+input[type=checkbox]{width:auto;accent-color:var(--accent)}
+textarea{resize:vertical}
+:focus-visible{outline:2px solid var(--focus);outline-offset:1px}
+h1,h2,h3{line-height:1.25}
+p{margin:0 0 .6em}
+ul{margin:0 0 .6em}
+code{font:12px var(--mono);word-break:break-all}
+.muted{color:var(--muted)}
+.small{font-size:12px}
+.strong{font-weight:600}
+.nowrap{white-space:nowrap}
+.right{text-align:right}
+.spacer{flex:1}
+.grow{flex:1;min-width:160px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.warn{color:var(--warn)}
+.gap-top{margin-top:12px}
+
+.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:10px;padding:8px 20px;background:var(--panel);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:8px;border:0;background:none;font-weight:700;font-size:16px;cursor:pointer;padding:4px 6px;border-radius:var(--r)}
+.logo{display:inline-flex;color:var(--accent)}
+.ex{display:flex;gap:10px;align-items:center;min-width:0;margin-left:10px;padding-left:14px;border-left:1px solid var(--line)}
+.ex-name{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:40vw}
+.tabs{display:flex;gap:2px;padding:0 20px;background:var(--panel);border-bottom:1px solid var(--line);overflow-x:auto}
+.tabs[hidden]{display:none}
+.tab{display:inline-flex;align-items:center;gap:6px;border:0;background:none;padding:10px 12px;color:var(--muted);border-bottom:2px solid transparent;cursor:pointer;white-space:nowrap}
+.tab.on{color:var(--text);border-bottom-color:var(--accent)}
+.badge{font-size:11px;padding:0 6px;border-radius:999px;background:var(--panel2);border:1px solid var(--line);color:var(--muted)}
+#main{max-width:1400px;margin:0 auto;padding:20px;outline:none}
+
+.stack{display:flex;flex-direction:column;gap:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:16px}
+.card.sub{padding:14px}
+.card h2{margin:0 0 10px;font-size:15px}
+.card h3{margin:14px 0 8px;font-size:13px}
+.card-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px;flex-wrap:wrap}
+.card-head h2,.card-head h3{margin:0}
+.grid2,.grid3,.grid4{display:grid;gap:12px;margin-bottom:10px}
+.grid2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.tight{gap:8px}
+.rowline{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.rowline.end{justify-content:flex-end}
+.sub-row{margin-top:12px}
+.rows{display:flex;flex-direction:column;gap:8px;margin-bottom:10px}
+.field{display:flex;flex-direction:column;gap:4px;min-width:0}
+.lbl{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.hint{font-size:12px;color:var(--muted)}
+.chips{display:inline-flex;gap:6px;flex-wrap:wrap;align-items:center}
+.check{display:inline-flex;gap:6px;align-items:center}
+.field-check{align-self:end;padding-bottom:8px}
+.addform{margin-top:14px;padding-top:14px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:4px}
+.foot{text-align:center;margin-top:6px}
+.empty{text-align:center;padding:30px 16px}
+.note{padding:8px 10px;border-left:3px solid var(--warn);background:var(--panel2);border-radius:var(--r);font-size:13px}
+.rule{color:var(--muted)}
+
+.btn{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border:1px solid var(--line);background:var(--panel2);border-radius:var(--r);cursor:pointer;white-space:nowrap;transition:background-color .12s,border-color .12s}
+.btn:hover:not(:disabled){border-color:var(--muted)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:600}
+.btn.danger{border-color:var(--bad);color:var(--bad)}
+.btn.ghost{background:none;border-color:transparent}
+.btn.ghost:hover:not(:disabled){background:var(--panel2)}
+.btn.sm{padding:3px 8px;font-size:12px}
+.btn:disabled{opacity:.45;cursor:default}
+.i{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+.chip{display:inline-flex;align-items:center;gap:4px;padding:1px 8px;border:1px solid var(--line);border-radius:999px;font-size:12px;color:var(--muted);background:var(--panel2);white-space:nowrap}
+.chip.plain{border:0;background:none;padding:0}
+.chip.ref{color:var(--text);font-family:var(--mono);font-size:11px;border-radius:4px}
+.chip.state.approved,.chip.ap.applies,.chip.lvl.low{color:var(--ok);border-color:var(--ok)}
+.chip.state.changed,.chip.ap.unknown,.chip.lvl.medium{color:var(--warn);border-color:var(--warn)}
+.chip.lvl.high{color:var(--bad);border-color:var(--bad)}
+.chip.ob.required{color:var(--accent);border-color:var(--accent)}
+
+.tbl{width:100%;border-collapse:collapse}
+.tbl th,.tbl td{padding:8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+.tbl th{font-size:11px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.06em}
+.tblwrap{overflow-x:auto}
+
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;flex:none;flex-wrap:wrap;max-width:100%}
+.seg-b{border:0;border-right:1px solid var(--line);background:var(--panel2);padding:5px 11px;cursor:pointer}
+.seg-b:last-child{border-right:0}
+.seg-b:disabled{opacity:.5;cursor:default}
+.seg-b[aria-pressed=true]{background:var(--accent);color:var(--accent-ink)}
+.seg-b[aria-pressed=true].s-yes,.seg-b[aria-pressed=true].s-proceed{background:var(--ok);color:var(--ok-ink)}
+.seg-b[aria-pressed=true].s-partly,.seg-b[aria-pressed=true].s-unsure,.seg-b[aria-pressed=true].s-conditions{background:var(--warn);color:var(--warn-ink)}
+.seg-b[aria-pressed=true].s-no,.seg-b[aria-pressed=true].s-stop{background:var(--bad);color:var(--bad-ink)}
+.seg-b[aria-pressed=true].s-na{background:var(--muted);color:var(--bg)}
+
+.packs{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:10px;margin-bottom:14px}
+.pack{display:flex;gap:10px;align-items:flex-start;padding:12px;border:1px solid var(--line);border-radius:var(--r);background:var(--panel2);cursor:pointer}
+.pack:has(input:checked){border-color:var(--accent)}
+.pack input{margin-top:3px}
+.pack-main{display:flex;flex-direction:column;gap:4px;min-width:0}
+.pack-title{font-weight:600}
+.fwrow{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line)}
+.fwrow .chips{margin-top:6px}
+
+.reqs{display:flex;flex-direction:column}
+.req{padding:12px 0;border-bottom:1px solid var(--line)}
+.req:last-child{border-bottom:0}
+.req-q{margin:0 0 8px;line-height:1.5}
+.req .rowline{margin-top:6px}
+details.help{margin:0 0 6px;font-size:13px;color:var(--muted)}
+details.help summary{cursor:pointer;width:max-content}
+details.help p{margin:6px 0 0}
+.section{margin-top:6px}
+
+.matrices{display:flex;gap:24px;flex-wrap:wrap}
+.matrix-wrap h3{margin-top:0}
+.matrix{display:grid;grid-template-columns:auto repeat(3,64px);gap:4px;align-items:center}
+.mx-corner{font-size:11px;color:var(--muted);max-width:120px}
+.mx-head{font-size:12px;color:var(--muted);text-align:center}
+.mx-cell{height:40px;display:flex;align-items:center;justify-content:center;border-radius:4px;font-weight:600}
+.mx-cell.low{background:var(--mx-low)}
+.mx-cell.medium{background:var(--mx-med)}
+.mx-cell.high{background:var(--mx-high)}
+.risk .card-head{margin-bottom:12px}
+
+.conclusion{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:16px;align-items:start}
+.side{position:sticky;top:112px}
+.ready{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.ready li{display:flex;align-items:flex-start;gap:8px}
+.ready li .i{margin-top:3px}
+.ready .ok{color:var(--ok)}
+.ready .todo{color:var(--muted)}
+
+.report{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:16px;align-items:start}
+.report-frame{width:100%;height:calc(100vh - 150px);min-height:480px;border:1px solid var(--line);border-radius:var(--r);background:#fff}
+.report-side{position:sticky;top:110px}
+.exports{display:flex;flex-direction:column;gap:8px}
+.exports .btn{justify-content:flex-start}
+.hashrow{display:flex;flex-direction:column;gap:3px;margin:10px 0}
+.hashval{display:flex;gap:6px;align-items:flex-start}
+.hashrow code{flex:1;min-width:0;background:var(--panel2);padding:6px 8px;border-radius:var(--r);border:1px solid var(--line)}
+.checks{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.ck{display:flex;gap:10px;align-items:flex-start}
+.ck.ok .i{color:var(--ok)}
+.ck.bad .i{color:var(--bad)}
+h2.okh,h2.badh{display:flex;gap:8px;align-items:center}
+h2.okh{color:var(--ok)}
+h2.badh{color:var(--bad)}
+.drop{border-style:dashed}
+.hashin{max-width:640px;margin:0 0 12px}
+.hashin input{font-family:var(--mono)}
+
+.dlg{border:1px solid var(--line);border-radius:var(--r);background:var(--panel);color:var(--text);padding:20px;max-width:540px;width:calc(100% - 32px)}
+.dlg::backdrop{background:rgba(0,0,0,.6)}
+.dlg h2{margin:0 0 10px;font-size:17px}
+.dlg-actions{display:flex;gap:8px;justify-content:flex-end;margin-top:16px}
+.errs{margin:0;padding-left:18px}
+#toasts{position:fixed;right:16px;bottom:16px;z-index:200;display:flex;flex-direction:column;gap:8px}
+.toast{max-width:380px;padding:9px 14px;background:var(--panel2);border:1px solid var(--line);border-radius:var(--r);box-shadow:0 4px 18px rgba(0,0,0,.35)}
+.toast.error{border-color:var(--bad)}
+
+@media (max-width:980px){
+  .conclusion,.report{grid-template-columns:1fr}
+  .side,.report-side{position:static}
+  .report-frame{height:70vh}
+}
+@media (max-width:860px){
+  .grid2,.grid3,.grid4{grid-template-columns:1fr}
+  .ex{display:none}
+  #main{padding:12px}
+  .top{padding:6px 12px;gap:6px}
+  .tabs{padding:0 8px}
+  .packs{grid-template-columns:1fr}
+}
+@media (max-width:560px){
+  .top .btn>span{display:none}
+  .matrix{grid-template-columns:auto repeat(3,48px)}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script id="builtin-frameworks" type="application/json">[{"schema":"piano.framework/1","id":"law25-systems","version":"1.0.0","title":{"en":"Quebec Law 25: new or changed systems","fr":"Loi 25 (Québec) : systèmes nouveaux ou modifiés"},"law":{"en":"Act respecting the protection of personal information in the private sector (CQLR c P-39.1)","fr":"Loi sur la protection des renseignements personnels dans le secteur privé (RLRQ, c. P-39.1)"},"obligation":"required","rule":"all","summary":{"en":"Under Quebec's private sector act, an enterprise must assess the privacy-related factors of any project to acquire, develop or overhaul an information system or an electronic service delivery system that involves personal information. The person in charge of the protection of personal information must be consulted from the start, and the depth of the assessment must match the sensitivity, purposes, quantity, distribution and medium of the information (s. 3.3).","fr":"Selon la loi québécoise sur le secteur privé, une entreprise doit évaluer les facteurs relatifs à la vie privée de tout projet d'acquisition, de développement ou de refonte d'un système d'information ou de prestation électronique de services impliquant des renseignements personnels. Le responsable de la protection des renseignements personnels doit être consulté dès le début, et l'évaluation doit être proportionnée à la sensibilité, à la finalité, à la quantité, à la répartition et au support des renseignements (art. 3.3)."},"screening":[{"id":"quebec","q":{"en":"Does your enterprise handle personal information about people in Quebec, so that Quebec's private sector act applies?","fr":"Votre entreprise traite-t-elle des renseignements personnels de personnes au Québec, de sorte que la loi québécoise sur le secteur privé s'applique?"}},{"id":"system","q":{"en":"Does the project acquire, develop or overhaul an information system or an electronic service delivery system?","fr":"Le projet vise-t-il l'acquisition, le développement ou la refonte d'un système d'information ou d'un système de prestation électronique de services?"}},{"id":"personal","q":{"en":"Will that system collect, use, communicate, keep or destroy personal information?","fr":"Ce système servira-t-il à recueillir, à utiliser, à communiquer, à conserver ou à détruire des renseignements personnels?"}}],"sections":[{"id":"governance","title":{"en":"Governance and approach","fr":"Gouvernance et démarche"},"items":[{"id":"consult","ref":{"en":"s. 3.3","fr":"art. 3.3"},"q":{"en":"Was the person in charge of the protection of personal information consulted from the start of the project?","fr":"Le responsable de la protection des renseignements personnels a-t-il été consulté dès le début du projet?"},"help":{"en":"The Act requires this consultation for the assessment. Note when and how it happened.","fr":"La loi exige cette consultation aux fins de l'évaluation. Notez quand et comment elle a eu lieu."},"risk":{"en":"Privacy requirements may be missed in the design because the person in charge of privacy was not involved early.","fr":"Des exigences de protection pourraient être oubliées dans la conception, faute d'avoir consulté tôt le responsable de la protection des renseignements personnels."}},{"id":"proportion","ref":{"en":"s. 3.3","fr":"art. 3.3"},"q":{"en":"Is the depth of this assessment proportionate to the sensitivity of the information, its purposes, its quantity, its distribution and the medium it is stored on?","fr":"La profondeur de cette évaluation est-elle proportionnée à la sensibilité des renseignements, à leur finalité, à leur quantité, à leur répartition et à leur support?"},"risk":{"en":"The assessment may be too light for the sensitivity or volume of the information involved.","fr":"L'évaluation pourrait être trop sommaire compte tenu de la sensibilité ou du volume des renseignements en cause."}},{"id":"policies","ref":{"en":"s. 3.2","fr":"art. 3.2"},"q":{"en":"Do the enterprise's governance policies cover this project, including roles, retention and destruction, and complaint handling?","fr":"Les politiques de gouvernance de l'entreprise couvrent-elles ce projet, y compris les rôles, la conservation et la destruction, et le traitement des plaintes?"},"risk":{"en":"Staff may handle the information without clear roles, retention rules or a complaints process.","fr":"Le personnel pourrait traiter les renseignements sans rôles clairs, sans règles de conservation ou sans processus de traitement des plaintes."}}]},{"id":"collection","title":{"en":"Collection","fr":"Collecte"},"items":[{"id":"necessity","ref":{"en":"s. 4 and 5","fr":"art. 4 et 5"},"q":{"en":"Are the purposes set before collection, and is each data element necessary for those purposes and collected by lawful means?","fr":"Les finalités sont-elles déterminées avant la collecte, et chaque renseignement est-il nécessaire à ces finalités et recueilli par des moyens licites?"},"help":{"en":"Check every element in the data inventory against a stated purpose.","fr":"Vérifiez chaque élément de l'inventaire des renseignements par rapport à une finalité déclarée."},"risk":{"en":"More information than needed may be collected, which increases exposure if there is an incident.","fr":"Des renseignements non nécessaires pourraient être recueillis, ce qui accroît l'exposition en cas d'incident."}},{"id":"inform","ref":{"en":"s. 8","fr":"art. 8"},"q":{"en":"At collection, are people told the purposes, the means of collection, their rights of access and correction, their right to withdraw consent and, where relevant, the third parties involved and that information may be communicated outside Quebec?","fr":"Au moment de la collecte, informe-t-on les personnes des finalités, des moyens de collecte, de leurs droits d'accès et de rectification, de leur droit de retirer leur consentement et, s'il y a lieu, des tiers concernés et de la possibilité que les renseignements soient communiqués à l'extérieur du Québec?"},"help":{"en":"The notice must be in clear and simple language, whatever the means of collection.","fr":"L'information doit être donnée en termes simples et clairs, quel que soit le moyen de collecte."},"risk":{"en":"People may not know how their information is used or what their rights are.","fr":"Les personnes pourraient ignorer comment leurs renseignements sont utilisés ou quels sont leurs droits."}},{"id":"profiling","ref":{"en":"s. 8.1","fr":"art. 8.1"},"q":{"en":"If the technology can identify, locate or profile people, are they told beforehand and given a way to activate those functions?","fr":"Si la technologie permet d'identifier, de localiser ou de profiler les personnes, en sont-elles informées au préalable et disposent-elles d'un moyen d'activer ces fonctions?"},"help":{"en":"Mark N.A. if the system has no such functions.","fr":"Indiquez S. O. si le système n'a pas de telles fonctions."},"risk":{"en":"People may be identified, located or profiled without knowing it.","fr":"Des personnes pourraient être identifiées, localisées ou profilées à leur insu."}},{"id":"policy","ref":{"en":"s. 8.2","fr":"art. 8.2"},"q":{"en":"If information is collected through technological means, is a confidentiality policy in clear and simple terms published and brought to people's attention?","fr":"Si des renseignements sont recueillis par un moyen technologique, une politique de confidentialité rédigée en termes simples et clairs est-elle publiée et portée à l'attention des personnes?"},"risk":{"en":"The public confidentiality policy may not describe this collection.","fr":"La politique de confidentialité publique pourrait ne pas décrire cette collecte."}},{"id":"default","ref":{"en":"s. 9.1","fr":"art. 9.1"},"q":{"en":"If a technological product or service offered to the public has privacy settings, do they give the highest level of confidentiality by default, without the person having to act?","fr":"Si un produit ou un service technologique offert au public comporte des paramètres de confidentialité, ceux-ci assurent-ils par défaut le plus haut niveau de confidentialité, sans intervention de la personne?"},"help":{"en":"Browser cookie settings are excluded. Mark N.A. if the product has no privacy settings.","fr":"Les paramètres des témoins de navigation sont exclus. Indiquez S. O. si le produit n'a pas de paramètres de confidentialité."},"risk":{"en":"Settings may expose more information than people expect unless they change them.","fr":"Les paramètres pourraient exposer plus de renseignements que prévu tant que la personne ne les modifie pas."}}]},{"id":"use","title":{"en":"Consent and use","fr":"Consentement et utilisation"},"items":[{"id":"purpose","ref":{"en":"s. 12","fr":"art. 12"},"q":{"en":"Is information used only for the purposes it was collected for, or for a secondary use the Act allows without consent, with express consent for sensitive information?","fr":"Les renseignements sont-ils utilisés uniquement aux fins pour lesquelles ils ont été recueillis, ou pour une utilisation secondaire que la loi permet sans consentement, avec un consentement exprès pour les renseignements sensibles?"},"help":{"en":"Sensitive information is information that, by its nature or context, carries a high reasonable expectation of privacy, such as medical or biometric information.","fr":"Un renseignement sensible est celui qui, par sa nature ou son contexte, suscite un haut degré d'attente raisonnable en matière de vie privée, comme un renseignement médical ou biométrique."},"risk":{"en":"Information may be reused for new purposes without valid consent.","fr":"Des renseignements pourraient être réutilisés à de nouvelles fins sans consentement valable."}},{"id":"consent","ref":{"en":"s. 14","fr":"art. 14"},"q":{"en":"Is consent manifest, free and informed, given for specific purposes, and requested separately for each purpose in clear and simple terms?","fr":"Le consentement est-il manifeste, libre et éclairé, donné à des fins spécifiques et demandé distinctement pour chacune de ces fins, en termes simples et clairs?"},"risk":{"en":"Consent may not be valid, for example if it is bundled into general terms.","fr":"Le consentement pourrait ne pas être valide, par exemple s'il est noyé dans des conditions générales."}},{"id":"minors","ref":{"en":"s. 4.1","fr":"art. 4.1"},"q":{"en":"If information about children under 14 is collected from them, is consent obtained from the person with parental authority or the tutor?","fr":"Si des renseignements sur des enfants de moins de 14 ans sont recueillis auprès d'eux, le consentement est-il obtenu du titulaire de l'autorité parentale ou du tuteur?"},"help":{"en":"Mark N.A. if the project does not involve children.","fr":"Indiquez S. O. si le projet ne concerne pas d'enfants."},"risk":{"en":"Information about young children may be collected without the required consent.","fr":"Des renseignements sur de jeunes enfants pourraient être recueillis sans le consentement requis."}},{"id":"automated","ref":{"en":"s. 12.1","fr":"art. 12.1"},"q":{"en":"If a decision is based exclusively on automated processing, are people told, can they learn the information, reasons and main factors used, and can they submit observations to someone who can review the decision?","fr":"Si une décision est fondée exclusivement sur un traitement automatisé, la personne en est-elle informée, peut-elle connaître les renseignements, les raisons et les principaux facteurs utilisés, et peut-elle présenter ses observations à une personne en mesure de réviser la décision?"},"help":{"en":"Mark N.A. if no decision is made by automated processing alone.","fr":"Indiquez S. O. si aucune décision n'est prise uniquement par traitement automatisé."},"risk":{"en":"People may be affected by automated decisions they cannot understand or contest.","fr":"Des personnes pourraient subir des décisions automatisées qu'elles ne peuvent ni comprendre ni contester."}},{"id":"deidentified","ref":{"en":"s. 12","fr":"art. 12"},"q":{"en":"Where de-identified information is used, are reasonable measures in place to limit the risk of re-identification?","fr":"Lorsque des renseignements dépersonnalisés sont utilisés, des mesures raisonnables limitent-elles le risque de réidentification?"},"risk":{"en":"De-identified information may be linked back to individuals.","fr":"Des renseignements dépersonnalisés pourraient être rattachés de nouveau à des personnes."}}]},{"id":"sharing","title":{"en":"Sharing and service providers","fr":"Communication et fournisseurs"},"items":[{"id":"providers","ref":{"en":"s. 18.3","fr":"art. 18.3"},"q":{"en":"If a service provider handles the information, is the mandate or contract in writing, and does it set confidentiality measures, limit use to the contract, forbid keeping the information afterwards, require prompt notice of any breach of confidentiality and allow verification?","fr":"Si un fournisseur de services traite les renseignements, le mandat ou le contrat est-il écrit, et prévoit-il les mesures de confidentialité, une utilisation limitée au contrat, l'interdiction de conserver les renseignements par la suite, un avis sans délai de toute violation de la confidentialité et la possibilité de vérification?"},"risk":{"en":"A provider may use, keep or lose the information without contractual safeguards.","fr":"Un fournisseur pourrait utiliser, conserver ou perdre les renseignements sans garanties contractuelles."}},{"id":"outside","ref":{"en":"s. 17","fr":"art. 17"},"q":{"en":"If information will be communicated outside Quebec, or handled for you by someone outside Quebec, has that communication been assessed?","fr":"Si des renseignements seront communiqués à l'extérieur du Québec, ou traités pour votre compte par une personne à l'extérieur du Québec, cette communication a-t-elle été évaluée?"},"help":{"en":"Other Canadian provinces count as outside Quebec. Add the Law 25 communications framework to this assessment to do it here.","fr":"Les autres provinces canadiennes sont à l'extérieur du Québec. Ajoutez le cadre de la Loi 25 sur les communications hors Québec à cette évaluation pour la faire ici."},"risk":{"en":"Information may leave Quebec without the assessment and written agreement the Act requires.","fr":"Des renseignements pourraient quitter le Québec sans l'évaluation et l'entente écrite exigées par la loi."}}]},{"id":"security","title":{"en":"Security and incidents","fr":"Sécurité et incidents"},"items":[{"id":"safeguards","ref":{"en":"s. 10","fr":"art. 10"},"q":{"en":"Are security measures reasonable given the sensitivity of the information, its purposes, its quantity, its distribution and its medium?","fr":"Les mesures de sécurité sont-elles raisonnables compte tenu de la sensibilité des renseignements, de leur finalité, de leur quantité, de leur répartition et de leur support?"},"risk":{"en":"Security may be weaker than the information requires.","fr":"La sécurité pourrait être insuffisante pour les renseignements en cause."}},{"id":"access","ref":{"en":"s. 20","fr":"art. 20"},"q":{"en":"Is access within the enterprise limited to people who need the information to perform their duties?","fr":"L'accès au sein de l'entreprise est-il limité aux personnes qui ont besoin des renseignements pour exercer leurs fonctions?"},"risk":{"en":"Staff may see information they do not need.","fr":"Des membres du personnel pourraient consulter des renseignements dont ils n'ont pas besoin."}},{"id":"incidents","ref":{"en":"s. 3.5 to 3.8","fr":"art. 3.5 à 3.8"},"q":{"en":"Can the project detect confidentiality incidents, and is there a process to reduce the risk, assess the risk of serious injury, notify the Commission d'accès à l'information and the people concerned, and record every incident in the register?","fr":"Le projet permet-il de détecter les incidents de confidentialité, et existe-t-il un processus pour réduire le risque, évaluer le risque de préjudice sérieux, aviser la Commission d'accès à l'information et les personnes concernées et inscrire chaque incident au registre?"},"risk":{"en":"An incident may go undetected, unreported or unrecorded.","fr":"Un incident pourrait ne pas être détecté, déclaré ou consigné."}}]},{"id":"retention","title":{"en":"Retention and rights","fr":"Conservation et droits"},"items":[{"id":"destroy","ref":{"en":"s. 23","fr":"art. 23"},"q":{"en":"Is information destroyed, or anonymized as the regulation requires, once its purposes are achieved, subject to any preservation period set by law?","fr":"Les renseignements sont-ils détruits, ou anonymisés selon les exigences du règlement, une fois leurs fins accomplies, sous réserve d'un délai de conservation prévu par une loi?"},"risk":{"en":"Information may be kept longer than needed.","fr":"Des renseignements pourraient être conservés plus longtemps que nécessaire."}},{"id":"portability","ref":{"en":"s. 3.3 and 27","fr":"art. 3.3 et 27"},"q":{"en":"Can computerized information collected from a person be given back to them, on request, in a structured and commonly used technological format?","fr":"Un renseignement informatisé recueilli auprès d'une personne peut-il lui être remis, à sa demande, dans un format technologique structuré et couramment utilisé?"},"risk":{"en":"The system may not be able to return people's information in a usable format.","fr":"Le système pourrait ne pas pouvoir remettre aux personnes leurs renseignements dans un format utilisable."}},{"id":"rights","ref":{"en":"s. 27 to 32","fr":"art. 27 à 32"},"q":{"en":"Can the system support requests to access and correct personal information within the time limits in the Act?","fr":"Le système permet-il de répondre aux demandes d'accès et de rectification dans les délais prévus par la loi?"},"risk":{"en":"Access or correction requests may not be answered in time.","fr":"Des demandes d'accès ou de rectification pourraient rester sans réponse dans les délais."}}]}],"disclaimer":{"en":"The questions paraphrase the Act in plain words and cite the sections. They are not legal advice. Check the current text of the Act and your obligations with counsel.","fr":"Les questions résument la loi dans nos propres mots et citent les articles. Elles ne constituent pas un avis juridique. Vérifiez le texte en vigueur de la loi et vos obligations auprès d'un conseiller juridique."}},{"schema":"piano.framework/1","id":"law25-transfers","version":"1.0.0","title":{"en":"Quebec Law 25: communications outside Quebec","fr":"Loi 25 (Québec) : communications à l'extérieur du Québec"},"law":{"en":"Act respecting the protection of personal information in the private sector (CQLR c P-39.1)","fr":"Loi sur la protection des renseignements personnels dans le secteur privé (RLRQ, c. P-39.1)"},"obligation":"required","rule":"any","summary":{"en":"Before communicating personal information outside Quebec, or entrusting someone outside Quebec with collecting, using, communicating or keeping it, an enterprise must assess the communication. The assessment weighs the sensitivity of the information, its purposes, the protection measures including contractual ones, and the legal framework of the destination. The information may go only if it would receive adequate protection, and the communication must be covered by a written agreement (s. 17).","fr":"Avant de communiquer un renseignement personnel à l'extérieur du Québec, ou de confier à une personne à l'extérieur du Québec la tâche de le recueillir, de l'utiliser, de le communiquer ou de le conserver, une entreprise doit évaluer cette communication. L'évaluation tient compte de la sensibilité du renseignement, de sa finalité, des mesures de protection, y compris contractuelles, et du régime juridique de l'État de destination. La communication n'est permise que si le renseignement bénéficierait d'une protection adéquate, et elle doit faire l'objet d'une entente écrite (art. 17)."},"screening":[{"id":"send","q":{"en":"Will personal information be communicated to a person or body outside Quebec, including in another Canadian province?","fr":"Des renseignements personnels seront-ils communiqués à une personne ou à un organisme à l'extérieur du Québec, y compris dans une autre province canadienne?"}},{"id":"entrust","q":{"en":"Will a person or body outside Quebec collect, use, communicate or keep personal information on your behalf, such as a cloud or software provider?","fr":"Une personne ou un organisme à l'extérieur du Québec recueillera-t-il, utilisera-t-il, communiquera-t-il ou conservera-t-il des renseignements personnels pour votre compte, par exemple un fournisseur infonuagique ou de logiciels?"}}],"sections":[{"id":"factors","title":{"en":"The four factors","fr":"Les quatre éléments"},"items":[{"id":"sensitivity","ref":{"en":"s. 17, para. 1 (1)","fr":"art. 17, al. 1, par. 1"},"q":{"en":"Has the sensitivity of the information been assessed for each destination?","fr":"La sensibilité des renseignements a-t-elle été évaluée pour chaque destination?"},"help":{"en":"Record each destination on the Transfers page.","fr":"Inscrivez chaque destination à la page Communications."},"risk":{"en":"Highly sensitive information may be sent without matching protection.","fr":"Des renseignements très sensibles pourraient être communiqués sans protection correspondante."}},{"id":"purposes","ref":{"en":"s. 17, para. 1 (2)","fr":"art. 17, al. 1, par. 2"},"q":{"en":"Are the purposes for which the recipient will use the information identified and limited?","fr":"Les fins auxquelles le destinataire utilisera les renseignements sont-elles déterminées et limitées?"},"risk":{"en":"The recipient may use the information for other purposes.","fr":"Le destinataire pourrait utiliser les renseignements à d'autres fins."}},{"id":"measures","ref":{"en":"s. 17, para. 1 (3)","fr":"art. 17, al. 1, par. 3"},"q":{"en":"Have the protection measures that would apply, including contractual ones, been identified and judged sufficient?","fr":"Les mesures de protection dont bénéficieraient les renseignements, y compris contractuelles, ont-elles été déterminées et jugées suffisantes?"},"risk":{"en":"Protection at the destination may depend on measures that are not in place.","fr":"La protection à destination pourrait reposer sur des mesures qui ne sont pas en place."}},{"id":"framework","ref":{"en":"s. 17, para. 1 (4)","fr":"art. 17, al. 1, par. 4"},"q":{"en":"Has the legal framework that applies at the destination, including its personal information protection principles, been considered?","fr":"Le régime juridique applicable à destination, notamment ses principes de protection des renseignements personnels, a-t-il été examiné?"},"help":{"en":"Consider, for example, whether local laws let authorities obtain the information and what recourse people would have.","fr":"Tenez compte, par exemple, de la possibilité pour les autorités locales d'obtenir les renseignements et des recours dont disposeraient les personnes."},"risk":{"en":"Local laws may allow uses or access the people concerned would not expect.","fr":"Les lois locales pourraient permettre des utilisations ou des accès auxquels les personnes ne s'attendent pas."}}]},{"id":"agreement","title":{"en":"Conclusion and agreement","fr":"Conclusion et entente"},"items":[{"id":"adequate","ref":{"en":"s. 17, para. 2","fr":"art. 17, al. 2"},"q":{"en":"Does the assessment establish that the information would receive adequate protection, in light of generally recognized privacy principles?","fr":"L'évaluation démontre-t-elle que les renseignements bénéficieraient d'une protection adéquate, au regard des principes de protection généralement reconnus?"},"risk":{"en":"The information may be sent although adequate protection has not been shown.","fr":"Les renseignements pourraient être communiqués sans que leur protection adéquate ait été démontrée."}},{"id":"written","ref":{"en":"s. 17, para. 2","fr":"art. 17, al. 2"},"q":{"en":"Is the communication covered by a written agreement that reflects the results of this assessment and any terms agreed to reduce the risks it found?","fr":"La communication fait-elle l'objet d'une entente écrite qui tient compte des résultats de l'évaluation et des modalités convenues pour atténuer les risques relevés?"},"risk":{"en":"No written agreement binds the recipient to the protections the assessment relies on.","fr":"Aucune entente écrite n'oblige le destinataire à respecter les protections sur lesquelles repose l'évaluation."}},{"id":"provider","ref":{"en":"s. 17 and 18.3","fr":"art. 17 et 18.3"},"q":{"en":"If the recipient is a service provider, does the contract also include the terms required of service providers: confidentiality measures, use limited to the contract, no keeping afterwards, notice of breaches and verification?","fr":"Si le destinataire est un fournisseur de services, le contrat prévoit-il aussi les conditions exigées des fournisseurs : mesures de confidentialité, utilisation limitée au contrat, aucune conservation par la suite, avis des violations et vérification?"},"help":{"en":"Mark N.A. if no recipient acts as a service provider.","fr":"Indiquez S. O. si aucun destinataire n'agit comme fournisseur de services."},"risk":{"en":"The provider contract may lack the terms the Act requires.","fr":"Le contrat du fournisseur pourrait ne pas contenir les conditions exigées par la loi."}},{"id":"notice","ref":{"en":"s. 8","fr":"art. 8"},"q":{"en":"Are people told, when their information is collected, that it may be communicated outside Quebec?","fr":"Informe-t-on les personnes, lors de la collecte, que leurs renseignements pourraient être communiqués à l'extérieur du Québec?"},"risk":{"en":"People may not know their information leaves Quebec.","fr":"Les personnes pourraient ignorer que leurs renseignements quittent le Québec."}}]}],"disclaimer":{"en":"The questions paraphrase the Act in plain words and cite the sections. They are not legal advice. Check the current text of the Act and your obligations with counsel.","fr":"Les questions résument la loi dans nos propres mots et citent les articles. Elles ne constituent pas un avis juridique. Vérifiez le texte en vigueur de la loi et vos obligations auprès d'un conseiller juridique."}},{"schema":"piano.framework/1","id":"phipa","version":"1.0.0","title":{"en":"Ontario PHIPA: personal health information","fr":"LPRPS de l'Ontario : renseignements personnels sur la santé"},"law":{"en":"Personal Health Information Protection Act, 2004 (SO 2004, c 3, Sched A) and O. Reg. 329/04","fr":"Loi de 2004 sur la protection des renseignements personnels sur la santé (LO 2004, chap. 3, annexe A) et Règl. de l'Ont. 329/04"},"obligation":"recommended","rule":"any","summary":{"en":"PHIPA governs how health information custodians in Ontario, their agents and their electronic service providers handle personal health information. It does not require a privacy impact assessment for every project, but the Information and Privacy Commissioner of Ontario has published guidance on doing one, and a health information network provider must give custodians a written assessment of the threats, vulnerabilities and privacy effects of its services (O. Reg. 329/04, s. 6(3)).","fr":"La LPRPS encadre la façon dont les dépositaires de renseignements sur la santé de l'Ontario, leurs mandataires et leurs fournisseurs de services électroniques traitent les renseignements personnels sur la santé. Elle n'exige pas une évaluation des facteurs relatifs à la vie privée pour chaque projet, mais le Commissaire à l'information et à la protection de la vie privée de l'Ontario a publié des lignes directrices à ce sujet, et un fournisseur de réseau d'information sur la santé doit remettre aux dépositaires une évaluation écrite des menaces, des vulnérabilités et des effets de ses services sur la vie privée (Règl. de l'Ont. 329/04, par. 6(3))."},"screening":[{"id":"custodian","q":{"en":"Is your organization a health information custodian in Ontario, or an agent of one, and will the project handle personal health information?","fr":"Votre organisation est-elle un dépositaire de renseignements sur la santé en Ontario, ou le mandataire d'un dépositaire, et le projet traitera-t-il des renseignements personnels sur la santé?"}},{"id":"provider","q":{"en":"Will you supply electronic services that let custodians collect, use, disclose, keep or dispose of personal health information, including as a health information network provider?","fr":"Fournirez-vous des services électroniques permettant à des dépositaires de recueillir, d'utiliser, de divulguer, de conserver ou d'éliminer des renseignements personnels sur la santé, y compris à titre de fournisseur de réseau d'information sur la santé?"}}],"sections":[{"id":"practices","title":{"en":"Information practices and consent","fr":"Pratiques relatives aux renseignements et consentement"},"items":[{"id":"practices","ref":{"en":"s. 10","fr":"art. 10"},"q":{"en":"Are information practices that comply with the Act in place for this project, and will they be followed?","fr":"Des pratiques relatives aux renseignements conformes à la loi sont-elles en place pour ce projet, et seront-elles respectées?"},"risk":{"en":"The project may run outside the custodian's information practices.","fr":"Le projet pourrait déroger aux pratiques relatives aux renseignements du dépositaire."}},{"id":"authority","ref":{"en":"s. 18 and 29","fr":"art. 18 et 29"},"q":{"en":"Is each collection, use and disclosure based on the individual's knowledgeable consent, or permitted or required by the Act?","fr":"Chaque collecte, utilisation et divulgation repose-t-elle sur le consentement éclairé de la personne, ou est-elle permise ou exigée par la loi?"},"risk":{"en":"Health information may be collected, used or disclosed without authority.","fr":"Des renseignements sur la santé pourraient être recueillis, utilisés ou divulgués sans autorisation."}},{"id":"minimum","ref":{"en":"s. 30","fr":"art. 30"},"q":{"en":"Is no more personal health information collected, used or disclosed than is reasonably necessary, and is other information used where it would serve the purpose?","fr":"Recueille-t-on, utilise-t-on ou divulgue-t-on seulement les renseignements personnels sur la santé raisonnablement nécessaires, et utilise-t-on d'autres renseignements lorsqu'ils suffisent?"},"risk":{"en":"More health information than necessary may be handled.","fr":"Plus de renseignements sur la santé que nécessaire pourraient être traités."}},{"id":"agents","ref":{"en":"s. 17","fr":"art. 17"},"q":{"en":"Do agents handle personal health information only as the custodian permits and their duties require, under the conditions the custodian sets?","fr":"Les mandataires ne traitent-ils les renseignements personnels sur la santé que dans la mesure permise par le dépositaire et nécessaire à leurs fonctions, selon les conditions qu'il fixe?"},"risk":{"en":"Agents may access or use information beyond their role.","fr":"Des mandataires pourraient consulter ou utiliser des renseignements au-delà de leur rôle."}},{"id":"statement","ref":{"en":"s. 16","fr":"art. 16"},"q":{"en":"Does the custodian's public written statement describe these practices, how to reach the contact person, how to access or correct records and how to complain?","fr":"La déclaration écrite publique du dépositaire décrit-elle ces pratiques, la façon de joindre la personne-ressource, la façon d'accéder aux dossiers ou d'en demander la rectification et la façon de porter plainte?"},"risk":{"en":"The public statement may not reflect this project.","fr":"La déclaration publique pourrait ne pas refléter ce projet."}}]},{"id":"security","title":{"en":"Security and breaches","fr":"Sécurité et atteintes"},"items":[{"id":"safeguards","ref":{"en":"s. 12(1)","fr":"par. 12(1)"},"q":{"en":"Are reasonable steps taken to protect the information against theft, loss and unauthorized use or disclosure, and the records against unauthorized copying, modification or disposal?","fr":"Prend-on des mesures raisonnables pour protéger les renseignements contre le vol, la perte et l'utilisation ou la divulgation non autorisées, et les dossiers contre la reproduction, la modification ou l'élimination non autorisées?"},"risk":{"en":"Health information may be stolen, lost or misused.","fr":"Des renseignements sur la santé pourraient être volés, perdus ou mal utilisés."}},{"id":"notify","ref":{"en":"s. 12(2) and 12(3)","fr":"par. 12(2) et 12(3)"},"q":{"en":"Is there a process to notify individuals at the first reasonable opportunity of a theft, loss or unauthorized use or disclosure, telling them they may complain to the Commissioner, and to notify the Commissioner when the regulations require it?","fr":"Existe-t-il un processus pour aviser les personnes à la première occasion raisonnable d'un vol, d'une perte ou d'une utilisation ou divulgation non autorisée, en leur indiquant qu'elles peuvent porter plainte au commissaire, et pour aviser le commissaire lorsque les règlements l'exigent?"},"risk":{"en":"Individuals or the Commissioner may not be notified when required.","fr":"Les personnes ou le commissaire pourraient ne pas être avisés lorsque c'est requis."}},{"id":"retention","ref":{"en":"s. 13","fr":"art. 13"},"q":{"en":"Are records kept, transferred and disposed of securely?","fr":"Les dossiers sont-ils conservés, transférés et éliminés de façon sécuritaire?"},"risk":{"en":"Records may be kept or disposed of insecurely.","fr":"Des dossiers pourraient être conservés ou éliminés de façon non sécuritaire."}},{"id":"access","ref":{"en":"Part V","fr":"partie V"},"q":{"en":"Can individuals obtain access to their records and request corrections as the Act provides?","fr":"Les personnes peuvent-elles accéder à leurs dossiers et en demander la rectification comme le prévoit la loi?"},"risk":{"en":"Access or correction requests may not be met.","fr":"Des demandes d'accès ou de rectification pourraient ne pas être satisfaites."}}]},{"id":"providers","title":{"en":"Electronic service providers","fr":"Fournisseurs de services électroniques"},"items":[{"id":"esp","ref":{"en":"O. Reg. 329/04, s. 6(1)","fr":"Règl. de l'Ont. 329/04, par. 6(1)"},"q":{"en":"If a provider that is not an agent supplies electronic services, does it use the information only as needed for those services, never disclose it, and bind its staff to the same limits?","fr":"Si un fournisseur de services électroniques qui n'est pas un mandataire intervient, utilise-t-il les renseignements seulement dans la mesure nécessaire à ces services, s'abstient-il de les divulguer et impose-t-il les mêmes limites à son personnel?"},"help":{"en":"Mark N.A. if no outside provider supplies electronic services.","fr":"Indiquez S. O. si aucun fournisseur externe ne fournit de services électroniques."},"risk":{"en":"A service provider may use or disclose health information beyond the services.","fr":"Un fournisseur pourrait utiliser ou divulguer des renseignements sur la santé au-delà des services."}},{"id":"hinp","ref":{"en":"O. Reg. 329/04, s. 6(3)","fr":"Règl. de l'Ont. 329/04, par. 6(3)"},"q":{"en":"If a health information network provider is involved, has it given each custodian a written assessment of the threats, vulnerabilities and risks to the information and of the privacy effects of its services, a plain language description of its services and safeguards, access and transfer logs on request, and a written agreement?","fr":"Si un fournisseur de réseau d'information sur la santé intervient, a-t-il remis à chaque dépositaire une évaluation écrite des menaces, des vulnérabilités et des risques pour les renseignements et des effets de ses services sur la vie privée, une description en langage clair de ses services et de ses mesures de protection, les registres d'accès et de transfert sur demande, et une entente écrite?"},"help":{"en":"Mark N.A. if no health information network provider is involved.","fr":"Indiquez S. O. si aucun fournisseur de réseau d'information sur la santé n'intervient."},"risk":{"en":"The network provider's assessment, logs or agreement may be missing.","fr":"L'évaluation, les registres ou l'entente du fournisseur de réseau pourraient manquer."}}]}],"disclaimer":{"en":"The questions paraphrase the Act and its regulation in plain words and cite the sections. They are not legal advice. Check the current text and your obligations with counsel.","fr":"Les questions résument la loi et son règlement dans nos propres mots et citent les dispositions. Elles ne constituent pas un avis juridique. Vérifiez le texte en vigueur et vos obligations auprès d'un conseiller juridique."}},{"schema":"piano.framework/1","id":"pipeda","version":"1.0.0","title":{"en":"PIPEDA: federal private sector","fr":"LPRPDE : secteur privé fédéral"},"law":{"en":"Personal Information Protection and Electronic Documents Act (SC 2000, c 5)","fr":"Loi sur la protection des renseignements personnels et les documents électroniques (LC 2000, ch. 5)"},"obligation":"recommended","rule":"any","summary":{"en":"PIPEDA does not require private organizations to conduct a privacy impact assessment, but an assessment is the usual way to show that a new use of personal information meets the ten fair information principles of Schedule 1, and that its purposes are ones a reasonable person would consider appropriate (s. 5(3)).","fr":"La LPRPDE n'oblige pas les organisations privées à faire une évaluation des facteurs relatifs à la vie privée, mais une telle évaluation est le moyen habituel de démontrer qu'une nouvelle utilisation de renseignements personnels respecte les dix principes de l'annexe 1 et que ses fins sont celles qu'une personne raisonnable estimerait acceptables (par. 5(3))."},"screening":[{"id":"commercial","q":{"en":"Does the project collect, use or disclose personal information in the course of commercial activity, either in a province without its own substantially similar private sector law or across provincial or national borders?","fr":"Le projet comporte-t-il la collecte, l'utilisation ou la communication de renseignements personnels dans le cadre d'activités commerciales, soit dans une province qui n'a pas sa propre loi essentiellement similaire pour le secteur privé, soit au-delà des frontières provinciales ou nationales?"},"help":{"en":"Quebec, British Columbia and Alberta have their own private sector laws for activity within the province. PIPEDA still applies to information that crosses borders.","fr":"Le Québec, la Colombie-Britannique et l'Alberta ont leur propre loi sur le secteur privé pour les activités dans la province. La LPRPDE s'applique toujours aux renseignements qui franchissent les frontières."}},{"id":"federal","q":{"en":"Is your organization a federal work, undertaking or business, such as a bank, an airline or a telecommunications company?","fr":"Votre organisation est-elle une entreprise fédérale, comme une banque, une compagnie aérienne ou une entreprise de télécommunications?"}}],"sections":[{"id":"purposes","title":{"en":"Appropriate purposes","fr":"Fins acceptables"},"items":[{"id":"reasonable","ref":{"en":"s. 5(3)","fr":"par. 5(3)"},"q":{"en":"Would a reasonable person consider the purposes appropriate in the circumstances?","fr":"Une personne raisonnable estimerait-elle les fins acceptables dans les circonstances?"},"help":{"en":"Weigh the sensitivity of the information, whether there is a legitimate need, whether the collection is likely to be effective, whether a less invasive way would do, and whether the loss of privacy is proportionate to the benefits.","fr":"Évaluez la sensibilité des renseignements, l'existence d'un besoin légitime, l'efficacité probable de la collecte, l'existence d'un moyen moins envahissant et la proportionnalité entre l'atteinte à la vie privée et les avantages."},"risk":{"en":"The purpose itself may be inappropriate, whatever consent is obtained.","fr":"La fin elle-même pourrait être inacceptable, quel que soit le consentement obtenu."}}]},{"id":"principles","title":{"en":"The ten principles","fr":"Les dix principes"},"items":[{"id":"accountability","ref":{"en":"Sch. 1, 4.1","fr":"ann. 1, 4.1"},"q":{"en":"Is someone accountable for compliance, and do contracts provide comparable protection when a third party processes the information?","fr":"Une personne répond-elle de la conformité, et les contrats assurent-ils une protection comparable lorsqu'un tiers traite les renseignements?"},"risk":{"en":"Accountability may be unclear, or a processor may protect the information less well.","fr":"La responsabilité pourrait être floue, ou un sous-traitant pourrait offrir une protection moindre."}},{"id":"identifying","ref":{"en":"Sch. 1, 4.2","fr":"ann. 1, 4.2"},"q":{"en":"Are the purposes identified and documented at or before the time of collection?","fr":"Les fins sont-elles déterminées et documentées au moment de la collecte ou avant?"},"risk":{"en":"Information may be collected without a defined purpose.","fr":"Des renseignements pourraient être recueillis sans fin déterminée."}},{"id":"consent","ref":{"en":"Sch. 1, 4.3; s. 6.1","fr":"ann. 1, 4.3; art. 6.1"},"q":{"en":"Is meaningful consent obtained, express where the information is sensitive, and can people withdraw it?","fr":"Obtient-on un consentement valable, exprès lorsque les renseignements sont sensibles, et les personnes peuvent-elles le retirer?"},"help":{"en":"Consent is valid only if people would understand the nature, purpose and consequences of what they agree to.","fr":"Le consentement n'est valable que si la personne peut comprendre la nature, les fins et les conséquences de ce à quoi elle consent."},"risk":{"en":"Consent may not be meaningful.","fr":"Le consentement pourrait ne pas être valable."}},{"id":"collection","ref":{"en":"Sch. 1, 4.4","fr":"ann. 1, 4.4"},"q":{"en":"Is collection limited to what is necessary for the identified purposes, by fair and lawful means?","fr":"La collecte est-elle limitée à ce qui est nécessaire aux fins déterminées, et faite par des moyens honnêtes et licites?"},"risk":{"en":"More information than necessary may be collected.","fr":"Plus de renseignements que nécessaire pourraient être recueillis."}},{"id":"use","ref":{"en":"Sch. 1, 4.5","fr":"ann. 1, 4.5"},"q":{"en":"Is information used and disclosed only for the identified purposes, kept only as long as needed, then destroyed or made anonymous?","fr":"Les renseignements sont-ils utilisés et communiqués uniquement aux fins déterminées, conservés seulement le temps nécessaire, puis détruits ou rendus anonymes?"},"risk":{"en":"Information may be reused, disclosed or kept beyond its purposes.","fr":"Des renseignements pourraient être réutilisés, communiqués ou conservés au-delà de leurs fins."}},{"id":"accuracy","ref":{"en":"Sch. 1, 4.6","fr":"ann. 1, 4.6"},"q":{"en":"Is the information as accurate, complete and up to date as its purposes require?","fr":"Les renseignements sont-ils aussi exacts, complets et à jour que l'exigent les fins?"},"risk":{"en":"Decisions may rest on inaccurate information.","fr":"Des décisions pourraient reposer sur des renseignements inexacts."}},{"id":"safeguards","ref":{"en":"Sch. 1, 4.7","fr":"ann. 1, 4.7"},"q":{"en":"Are physical, organizational and technical safeguards appropriate to the sensitivity of the information?","fr":"Les mesures de sécurité matérielles, administratives et techniques sont-elles adaptées à la sensibilité des renseignements?"},"risk":{"en":"Safeguards may not match the sensitivity of the information.","fr":"Les mesures de sécurité pourraient ne pas correspondre à la sensibilité des renseignements."}},{"id":"openness","ref":{"en":"Sch. 1, 4.8","fr":"ann. 1, 4.8"},"q":{"en":"Are the policies and practices for this information available to people in a form they can understand?","fr":"Les politiques et pratiques relatives à ces renseignements sont-elles accessibles aux personnes sous une forme compréhensible?"},"risk":{"en":"People may not be able to find out how their information is handled.","fr":"Les personnes pourraient ne pas pouvoir savoir comment leurs renseignements sont traités."}},{"id":"access","ref":{"en":"Sch. 1, 4.9","fr":"ann. 1, 4.9"},"q":{"en":"Can people access their information and have inaccuracies corrected?","fr":"Les personnes peuvent-elles avoir accès à leurs renseignements et en faire corriger les inexactitudes?"},"risk":{"en":"Access and correction requests may not be handled.","fr":"Les demandes d'accès et de correction pourraient ne pas être traitées."}},{"id":"challenging","ref":{"en":"Sch. 1, 4.10","fr":"ann. 1, 4.10"},"q":{"en":"Can people challenge the organization's compliance, and are complaints investigated?","fr":"Les personnes peuvent-elles porter plainte au sujet du non-respect des principes, et les plaintes font-elles l'objet d'une enquête?"},"risk":{"en":"Complaints may go unanswered.","fr":"Des plaintes pourraient rester sans suite."}}]},{"id":"breaches","title":{"en":"Breaches of security safeguards","fr":"Atteintes aux mesures de sécurité"},"items":[{"id":"breach","ref":{"en":"s. 10.1 and 10.3","fr":"art. 10.1 et 10.3"},"q":{"en":"Is there a process to assess a breach of security safeguards for a real risk of significant harm, report it to the Privacy Commissioner and notify individuals as soon as feasible, and keep a record of every breach?","fr":"Existe-t-il un processus pour évaluer si une atteinte aux mesures de sécurité présente un risque réel de préjudice grave, la déclarer au Commissaire à la protection de la vie privée et en aviser les personnes dès que possible, et consigner chaque atteinte?"},"risk":{"en":"A breach may not be reported or recorded as required.","fr":"Une atteinte pourrait ne pas être déclarée ou consignée comme l'exige la loi."}}]}],"disclaimer":{"en":"The questions paraphrase the Act in plain words and cite the sections. They are not legal advice. Check the current text of the Act and your obligations with counsel.","fr":"Les questions résument la loi dans nos propres mots et citent les articles. Elles ne constituent pas un avis juridique. Vérifiez le texte en vigueur de la loi et vos obligations auprès d'un conseiller juridique."}}]</script>
+<script>
+(function (root, factory) {
+  const api = factory();
+  if (typeof module === 'object' && module.exports) module.exports = api;
+  else root.PIAno = api;
+})(typeof self !== 'undefined' ? self : this, function () {
+  'use strict';
+
+  const VERSION = '0.4.4';
+  const FRAMEWORK_SCHEMA = 'piano.framework/1';
+  const ASSESSMENT_SCHEMA = 'piano.assessment/1';
+  const RECORD_SCHEMA = 'piano.record/1';
+  const LANGS = ['en', 'fr'];
+  const ANSWERS = ['yes', 'partly', 'no', 'na'];
+  const SCREEN = ['yes', 'no', 'unsure'];
+  const DECISIONS = ['proceed', 'conditions', 'stop'];
+  const CATEGORIES = ['identity', 'contact', 'government-id', 'financial', 'health', 'biometric', 'location', 'online', 'employment', 'education', 'children', 'other'];
+  const SENSITIVITY = ['low', 'medium', 'high'];
+  const RISK_STATUS = ['open', 'treated', 'accepted'];
+  const MEDIUM = ['electronic', 'paper', 'both'];
+  const LIMITS = { short: 200, text: 4000, note: 2000, long: 20000, list: 200, frameworks: 12 };
+
+  const LABELS = {
+    answer: { yes: ['Yes', 'Oui'], partly: ['Partly', 'En partie'], no: ['No', 'Non'], na: ['N.A.', 'S. O.'], '': ['Not answered', 'Sans réponse'] },
+    screen: { yes: ['Yes', 'Oui'], no: ['No', 'Non'], unsure: ['Not sure', 'Incertain'], '': ['Not answered', 'Sans réponse'] },
+    applies: { applies: ['Applies', "S'applique"], 'not-applicable': ['Does not apply', "Ne s'applique pas"], unknown: ['Not determined yet', 'À déterminer'] },
+    obligation: { required: ['Required by law', 'Exigée par la loi'], recommended: ['Recommended', 'Recommandée'] },
+    likelihood: { 1: ['Low', 'Faible'], 2: ['Medium', 'Moyenne'], 3: ['High', 'Élevée'] },
+    impact: { 1: ['Low', 'Faible'], 2: ['Medium', 'Moyen'], 3: ['High', 'Élevé'] },
+    level: { low: ['Low', 'Faible'], medium: ['Medium', 'Moyen'], high: ['High', 'Élevé'] },
+    decision: { proceed: ['Proceed', "Aller de l'avant"], conditions: ['Proceed with conditions', "Aller de l'avant sous conditions"], stop: ['Do not proceed', "Ne pas aller de l'avant"], '': ['No decision yet', 'Aucune décision'] },
+    category: {
+      identity: ['Identity', 'Identité'], contact: ['Contact details', 'Coordonnées'], 'government-id': ['Government identifiers', 'Identifiants gouvernementaux'],
+      financial: ['Financial', 'Financiers'], health: ['Health', 'Santé'], biometric: ['Biometric', 'Biométriques'], location: ['Location', 'Localisation'],
+      online: ['Online identifiers', 'Identifiants en ligne'], employment: ['Employment', 'Emploi'], education: ['Education', 'Éducation'],
+      children: ["Children's information", 'Renseignements sur des enfants'], other: ['Other', 'Autres']
+    },
+    sensitivity: { low: ['Low', 'Faible'], medium: ['Medium', 'Moyenne'], high: ['High', 'Élevée'] },
+    riskStatus: { open: ['Open', 'Ouvert'], treated: ['Treated', 'Traité'], accepted: ['Accepted', 'Accepté'] },
+    status: { draft: ['Draft', 'Ébauche'], approved: ['Approved', 'Approuvée'], changed: ['Changed since approval', "Modifiée depuis l'approbation"] },
+    role: { owner: ['Project owner', 'Responsable du projet'], privacy: ['Privacy officer', 'Responsable de la protection des renseignements personnels'] },
+    medium: { electronic: ['Electronic', 'Électronique'], paper: ['Paper', 'Papier'], both: ['Electronic and paper', 'Électronique et papier'], '': ['', ''] },
+    adequate: { yes: ['Adequate', 'Adéquate'], no: ['Not adequate', 'Non adéquate'], '': ['Not concluded', 'Non conclue'] },
+    yesno: { true: ['Yes', 'Oui'], false: ['No', 'Non'] }
+  };
+
+  const RT = {
+    kicker: ['Privacy impact assessment', 'Évaluation des facteurs relatifs à la vie privée'],
+    draft: ['Draft, not approved', 'Ébauche, non approuvée'],
+    approvedV: ['Approved, version {n}, {date}', 'Approuvée, version {n}, {date}'],
+    changedV: ['Changed since version {n} was approved', "Modifiée depuis l'approbation de la version {n}"],
+    organization: ['Organization', 'Organisation'],
+    owner: ['Project owner', 'Responsable du projet'],
+    privacyOfficer: ['Privacy officer', 'Responsable de la protection des renseignements personnels'],
+    launch: ['Planned launch', 'Mise en service prévue'],
+    decision: ['Decision', 'Décision'],
+    description: ['Description', 'Description'],
+    purpose: ['Purposes', 'Finalités'],
+    proportionality: ['Proportionality', 'Proportionnalité'],
+    people: ['People concerned (approximate number)', 'Personnes concernées (nombre approximatif)'],
+    storage: ['Where the information is kept and who has it', 'Lieu de conservation et détenteurs des renseignements'],
+    medium: ['Medium', 'Support'],
+    frameworks: ['Frameworks', 'Cadres'],
+    framework: ['Framework', 'Cadre'],
+    obligation: ['Obligation', 'Obligation'],
+    applicability: ['Applies?', "S'applique?"],
+    answered: ['Answered', 'Répondues'],
+    data: ['Data inventory', 'Inventaire des renseignements'],
+    element: ['Information', 'Renseignement'],
+    category: ['Category', 'Catégorie'],
+    sensitive: ['Sensitive', 'Sensible'],
+    source: ['Source', 'Source'],
+    retention: ['Retention', 'Conservation'],
+    location: ['Location', 'Emplacement'],
+    access: ['Access', 'Accès'],
+    recipients: ['Shared with', 'Communiqué à'],
+    requirements: ['Requirements', 'Exigences'],
+    ref: ['Reference', 'Référence'],
+    question: ['Question', 'Question'],
+    answer: ['Answer', 'Réponse'],
+    note: ['Note', 'Note'],
+    transfers: ['Communications outside Quebec', "Communications à l'extérieur du Québec"],
+    recipient: ['Recipient', 'Destinataire'],
+    country: ['Destination', 'Destination'],
+    sensitivity: ['Sensitivity', 'Sensibilité'],
+    measures: ['Protection measures', 'Mesures de protection'],
+    legal: ['Legal framework at destination', 'Régime juridique à destination'],
+    agreement: ['Written agreement', 'Entente écrite'],
+    adequate: ['Conclusion', 'Conclusion'],
+    risks: ['Risks', 'Risques'],
+    risk: ['Risk', 'Risque'],
+    before: ['Before measures', 'Avant les mesures'],
+    after: ['After measures', 'Après les mesures'],
+    mitigation: ['Measures', 'Mesures'],
+    due: ['Due', 'Échéance'],
+    status: ['Status', 'État'],
+    matrix: ['Risk matrix', 'Matrice des risques'],
+    likelihood: ['Likelihood', 'Probabilité'],
+    impact: ['Impact', 'Impact'],
+    conclusion: ['Conclusion', 'Conclusion'],
+    summary: ['Summary and recommendation', 'Sommaire et recommandation'],
+    conditions: ['Conditions', 'Conditions'],
+    review: ['Next review', 'Prochaine révision'],
+    approvals: ['Approvals', 'Approbations'],
+    role: ['Role', 'Rôle'],
+    name: ['Name', 'Nom'],
+    date: ['Date', 'Date'],
+    history: ['Approved versions', 'Versions approuvées'],
+    version: ['Version', 'Version'],
+    approvedAt: ['Approved', 'Approuvée le'],
+    contentHash: ['Content SHA-256', 'SHA-256 du contenu'],
+    integrity: ['Integrity', 'Intégrité'],
+    currentHash: ['Current content SHA-256', 'SHA-256 du contenu actuel'],
+    lastHash: ['Last approved version hash', 'Empreinte de la dernière version approuvée'],
+    hashNote: ['Record the version hash outside this file, such as in a ticket or a register. A hash kept only in the file it protects shows nothing if both are rewritten.', "Consignez l'empreinte de la version ailleurs que dans ce fichier, par exemple dans un billet ou un registre. Une empreinte conservée seulement dans le fichier qu'elle protège ne prouve rien si les deux sont réécrits."],
+    checksOk: ['All integrity checks passed.', "Toutes les vérifications d'intégrité ont réussi."],
+    checksBad: ['Integrity checks failed: {list}.', "Échec des vérifications d'intégrité : {list}."],
+    notes: ['Notes on the frameworks', 'Remarques sur les cadres'],
+    generated: ['Generated by PIAno {v}.', 'Produit par PIAno {v}.'],
+    none: ['None', 'Aucun'],
+    notAnswered: ['Not answered', 'Sans réponse'],
+    noApplicable: ['No framework applies yet. Complete the screening.', "Aucun cadre ne s'applique encore. Remplissez le tri préliminaire."],
+    yes: ['Yes', 'Oui'],
+    no: ['No', 'Non']
+  };
+
+  const isObj = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
+  const has = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
+  const iso = (ms) => new Date(ms).toISOString();
+  const hex = (u8) => Array.prototype.map.call(u8, (b) => b.toString(16).padStart(2, '0')).join('');
+  const utf8 = (s) => new TextEncoder().encode(s);
+  const li = (lang) => (lang === 'fr' ? 1 : 0);
+
+  function label(kind, value, lang) {
+    const set = LABELS[kind];
+    const v = set ? set[String(value == null ? '' : value)] : null;
+    return v ? v[li(lang)] : String(value == null ? '' : value);
+  }
+
+  function rt(key, lang, vars) {
+    const v = RT[key];
+    let s = v ? v[li(lang)] : key;
+    if (vars) for (const k of Object.keys(vars)) s = s.split('{' + k + '}').join(String(vars[k]));
+    return s;
+  }
+
+  const L = (obj, lang) => (isObj(obj) ? (lang === 'fr' ? obj.fr || obj.en : obj.en || obj.fr) || '' : '');
+
+  const BAD_CHARS = (() => {
+    const ranges = [[0, 8], [11, 12], [14, 31], [127, 127], [0x202a, 0x202e], [0x2066, 0x2069]];
+    return new RegExp('[' + ranges.map((r) => String.fromCharCode(r[0]) + '-' + String.fromCharCode(r[1])).join('') + ']', 'g');
+  })();
+
+  function cleanText(v, max) {
+    if (typeof v !== 'string') return '';
+    return v.replace(BAD_CHARS, '').slice(0, max == null ? LIMITS.text : max);
+  }
+
+  const K = new Uint32Array([
+    0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1, 0x923f82a4, 0xab1c5ed5,
+    0xd807aa98, 0x12835b01, 0x243185be, 0x550c7dc3, 0x72be5d74, 0x80deb1fe, 0x9bdc06a7, 0xc19bf174,
+    0xe49b69c1, 0xefbe4786, 0x0fc19dc6, 0x240ca1cc, 0x2de92c6f, 0x4a7484aa, 0x5cb0a9dc, 0x76f988da,
+    0x983e5152, 0xa831c66d, 0xb00327c8, 0xbf597fc7, 0xc6e00bf3, 0xd5a79147, 0x06ca6351, 0x14292967,
+    0x27b70a85, 0x2e1b2138, 0x4d2c6dfc, 0x53380d13, 0x650a7354, 0x766a0abb, 0x81c2c92e, 0x92722c85,
+    0xa2bfe8a1, 0xa81a664b, 0xc24b8b70, 0xc76c51a3, 0xd192e819, 0xd6990624, 0xf40e3585, 0x106aa070,
+    0x19a4c116, 0x1e376c08, 0x2748774c, 0x34b0bcb5, 0x391c0cb3, 0x4ed8aa4a, 0x5b9cca4f, 0x682e6ff3,
+    0x748f82ee, 0x78a5636f, 0x84c87814, 0x8cc70208, 0x90befffa, 0xa4506ceb, 0xbef9a3f7, 0xc67178f2
+  ]);
+
+  function sha256Bytes(bytes) {
+    const h = new Uint32Array([0x6a09e667, 0xbb67ae85, 0x3c6ef372, 0xa54ff53a, 0x510e527f, 0x9b05688c, 0x1f83d9ab, 0x5be0cd19]);
+    const len = bytes.length;
+    const padded = new Uint8Array(Math.ceil((len + 9) / 64) * 64);
+    padded.set(bytes);
+    padded[len] = 0x80;
+    const view = new DataView(padded.buffer);
+    view.setUint32(padded.length - 8, Math.floor((len * 8) / 4294967296));
+    view.setUint32(padded.length - 4, (len * 8) >>> 0);
+    const w = new Uint32Array(64);
+    for (let off = 0; off < padded.length; off += 64) {
+      for (let i = 0; i < 16; i++) w[i] = view.getUint32(off + i * 4);
+      for (let i = 16; i < 64; i++) {
+        const x = w[i - 15];
+        const y = w[i - 2];
+        const s0 = ((x >>> 7) | (x << 25)) ^ ((x >>> 18) | (x << 14)) ^ (x >>> 3);
+        const s1 = ((y >>> 17) | (y << 15)) ^ ((y >>> 19) | (y << 13)) ^ (y >>> 10);
+        w[i] = (w[i - 16] + s0 + w[i - 7] + s1) >>> 0;
+      }
+      let a = h[0], b = h[1], c = h[2], d = h[3], e = h[4], f = h[5], g = h[6], hh = h[7];
+      for (let i = 0; i < 64; i++) {
+        const S1 = ((e >>> 6) | (e << 26)) ^ ((e >>> 11) | (e << 21)) ^ ((e >>> 25) | (e << 7));
+        const ch = (e & f) ^ (~e & g);
+        const t1 = (hh + S1 + ch + K[i] + w[i]) >>> 0;
+        const S0 = ((a >>> 2) | (a << 30)) ^ ((a >>> 13) | (a << 19)) ^ ((a >>> 22) | (a << 10));
+        const maj = (a & b) ^ (a & c) ^ (b & c);
+        const t2 = (S0 + maj) >>> 0;
+        hh = g; g = f; f = e; e = (d + t1) >>> 0; d = c; c = b; b = a; a = (t1 + t2) >>> 0;
+      }
+      h[0] = (h[0] + a) >>> 0; h[1] = (h[1] + b) >>> 0; h[2] = (h[2] + c) >>> 0; h[3] = (h[3] + d) >>> 0;
+      h[4] = (h[4] + e) >>> 0; h[5] = (h[5] + f) >>> 0; h[6] = (h[6] + g) >>> 0; h[7] = (h[7] + hh) >>> 0;
+    }
+    const out = new Uint8Array(32);
+    const ov = new DataView(out.buffer);
+    for (let i = 0; i < 8; i++) ov.setUint32(i * 4, h[i]);
+    return out;
+  }
+
+  const sha256Hex = (str) => hex(sha256Bytes(utf8(str)));
+
+  function canonical(v) {
+    if (v === null) return 'null';
+    const t = typeof v;
+    if (t === 'string') return JSON.stringify(v);
+    if (t === 'boolean') return v ? 'true' : 'false';
+    if (t === 'number') {
+      if (!Number.isFinite(v)) throw new Error('Cannot hash a number that is not finite');
+      return JSON.stringify(v);
+    }
+    if (Array.isArray(v)) return '[' + v.map(canonical).join(',') + ']';
+    if (t === 'object') {
+      const keys = Object.keys(v).filter((k) => v[k] !== undefined).sort();
+      return '{' + keys.map((k) => JSON.stringify(k) + ':' + canonical(v[k])).join(',') + '}';
+    }
+    throw new Error('Cannot hash a value of type ' + t);
+  }
+
+  function randomId(len) {
+    const n = len || 8;
+    const b = new Uint8Array(n);
+    const c = typeof globalThis !== 'undefined' ? globalThis.crypto : null;
+    if (c && c.getRandomValues) c.getRandomValues(b);
+    else for (let i = 0; i < n; i++) b[i] = Math.floor(Math.random() * 256);
+    return hex(b);
+  }
+
+  const ID_RE = /^[a-z0-9][a-z0-9-]{0,63}$/;
+  const SEMVER_RE = /^\d+\.\d+\.\d+$/;
+  const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
+
+  function validateFramework(input) {
+    const errors = [];
+    const fail = (path, msg) => errors.push(path + ': ' + msg);
+    if (!isObj(input)) return { ok: false, errors: ['framework: must be an object'], framework: null };
+    if (poisoned(input, 0)) return { ok: false, errors: ['framework: contains keys that are not allowed or is nested too deeply'], framework: null };
+    const text =(v, path, max, required) => {
+      if (v === undefined && !required) return '';
+      if (typeof v !== 'string') { fail(path, 'must be text'); return ''; }
+      if (v.length > max) { fail(path, 'is longer than ' + max + ' characters'); return v.slice(0, max); }
+      BAD_CHARS.lastIndex = 0;
+      if (BAD_CHARS.test(v)) { fail(path, 'contains control or direction characters'); return ''; }
+      if (required && !v.trim()) fail(path, 'is required');
+      return v;
+    };
+    const bi = (v, path, max, required) => {
+      if (v === undefined && !required) return { en: '', fr: '' };
+      if (!isObj(v)) { fail(path, 'must have en and fr text'); return { en: '', fr: '' }; }
+      return { en: text(v.en, path + '.en', max, required), fr: text(v.fr, path + '.fr', max, required) };
+    };
+    const list = (v, path, max, each) => {
+      if (v === undefined) return [];
+      if (!Array.isArray(v)) { fail(path, 'must be a list'); return []; }
+      if (v.length > max) fail(path, 'has more than ' + max + ' items');
+      return v.slice(0, max).map((x, i) => each(x, path + '[' + i + ']'));
+    };
+    const ident = (v, path, seen) => {
+      if (typeof v !== 'string' || !ID_RE.test(v)) { fail(path, 'must be lowercase letters, digits and hyphens'); return ''; }
+      if (seen) { if (seen.has(v)) fail(path, 'is used twice'); seen.add(v); }
+      return v;
+    };
+
+    if (input.schema !== FRAMEWORK_SCHEMA) fail('schema', 'must be "' + FRAMEWORK_SCHEMA + '"');
+    const out = { schema: FRAMEWORK_SCHEMA };
+    out.id = ident(input.id, 'id');
+    out.version = typeof input.version === 'string' && SEMVER_RE.test(input.version) ? input.version : (fail('version', 'must look like 1.0.0'), '');
+    out.title = bi(input.title, 'title', LIMITS.short, true);
+    out.law = bi(input.law, 'law', 300, true);
+    out.obligation = input.obligation === 'required' || input.obligation === 'recommended' ? input.obligation : (fail('obligation', 'must be "required" or "recommended"'), 'recommended');
+    out.rule = input.rule === 'all' || input.rule === 'any' ? input.rule : (fail('rule', 'must be "all" or "any"'), 'any');
+    out.summary = bi(input.summary, 'summary', 1500, true);
+    const sq = new Set();
+    out.screening = list(input.screening, 'screening', 10, (s, p) => {
+      if (!isObj(s)) { fail(p, 'must be an object'); return { id: '', q: { en: '', fr: '' }, help: { en: '', fr: '' } }; }
+      return { id: ident(s.id, p + '.id', sq), q: bi(s.q, p + '.q', 600, true), help: bi(s.help, p + '.help', 600, false) };
+    });
+    if (!out.screening.length) fail('screening', 'needs at least one question');
+    const secIds = new Set();
+    const itemIds = new Set();
+    out.sections = list(input.sections, 'sections', 20, (s, p) => {
+      if (!isObj(s)) { fail(p, 'must be an object'); return null; }
+      return {
+        id: ident(s.id, p + '.id', secIds),
+        title: bi(s.title, p + '.title', LIMITS.short, true),
+        items: list(s.items, p + '.items', 40, (it, q) => {
+          if (!isObj(it)) { fail(q, 'must be an object'); return null; }
+          return {
+            id: ident(it.id, q + '.id', itemIds),
+            ref: bi(it.ref, q + '.ref', 80, true),
+            q: bi(it.q, q + '.q', 1000, true),
+            help: bi(it.help, q + '.help', 800, false),
+            risk: bi(it.risk, q + '.risk', 400, true)
+          };
+        }).filter(Boolean)
+      };
+    }).filter(Boolean);
+    if (!out.sections.some((s) => s.items.length)) fail('sections', 'need at least one item');
+    out.disclaimer = bi(input.disclaimer, 'disclaimer', 800, false);
+    return { ok: errors.length === 0, errors, framework: out };
+  }
+
+  const frameworkHash = (fw) => sha256Hex(canonical(fw));
+  const items = (fw) => fw.sections.flatMap((s) => s.items.map((it) => Object.assign({ section: s.id }, it)));
+
+  function blankProject() {
+    return { name: '', org: '', description: '', purpose: '', owner: '', privacyOfficer: '', launch: '', people: '', storage: '', medium: '' };
+  }
+
+  function attachFramework(a, fw, custom) {
+    if (a.frameworks.some((f) => f.id === fw.id)) throw new Error('That framework is already in this assessment');
+    if (a.frameworks.length >= LIMITS.frameworks) throw new Error('Too many frameworks');
+    a.frameworks.push({ id: fw.id, version: fw.version, hash: frameworkHash(fw), custom: !!custom, data: fw });
+    a.screening[fw.id] = {};
+    for (const s of fw.screening) a.screening[fw.id][s.id] = '';
+    a.answers[fw.id] = {};
+    for (const it of items(fw)) a.answers[fw.id][it.id] = { status: '', note: '' };
+  }
+
+  function newAssessment(opts) {
+    const o = opts || {};
+    const now = o.now == null ? Date.now() : o.now;
+    const a = {
+      schema: ASSESSMENT_SCHEMA,
+      id: o.id || randomId(),
+      tool: 'piano ' + VERSION,
+      createdAt: iso(now),
+      updatedAt: iso(now),
+      lang: o.lang === 'fr' ? 'fr' : 'en',
+      project: blankProject(),
+      frameworks: [],
+      screening: {},
+      answers: {},
+      data: [],
+      transfers: [],
+      risks: [],
+      conclusion: { summary: '', decision: '', conditions: '', reviewDate: '' },
+      approvals: [{ role: 'owner', name: '', date: '' }, { role: 'privacy', name: '', date: '' }],
+      revisions: []
+    };
+    const custom = new Set(o.custom || []);
+    for (const fw of o.frameworks || []) attachFramework(a, fw, custom.has(fw.id));
+    if (o.name) a.project.name = cleanText(o.name, LIMITS.short);
+    return a;
+  }
+
+  function addFramework(a, fw, custom) { attachFramework(a, fw, custom); }
+
+  function removeFramework(a, id) {
+    a.frameworks = a.frameworks.filter((f) => f.id !== id);
+    delete a.screening[id];
+    delete a.answers[id];
+  }
+
+  const findFramework = (a, id) => a.frameworks.find((f) => f.id === id) || null;
+
+  function applicability(a, id) {
+    const f = findFramework(a, id);
+    if (!f) return 'not-applicable';
+    const vals = f.data.screening.map((s) => (a.screening[id] || {})[s.id] || '');
+    if (f.data.rule === 'all') {
+      if (vals.some((v) => v === 'no')) return 'not-applicable';
+      return vals.every((v) => v === 'yes') ? 'applies' : 'unknown';
+    }
+    if (vals.some((v) => v === 'yes')) return 'applies';
+    return vals.every((v) => v === 'no') ? 'not-applicable' : 'unknown';
+  }
+
+  const inScope = (a, id) => applicability(a, id) !== 'not-applicable';
+
+  function progress(a) {
+    const out = {};
+    for (const f of a.frameworks) {
+      const c = { total: 0, answered: 0, yes: 0, partly: 0, no: 0, na: 0, applies: applicability(a, f.id) };
+      for (const it of items(f.data)) {
+        c.total++;
+        const s = ((a.answers[f.id] || {})[it.id] || {}).status || '';
+        if (s) { c.answered++; c[s]++; }
+      }
+      out[f.id] = c;
+    }
+    return out;
+  }
+
+  const riskScore = (l, i) => (Number(l) || 0) * (Number(i) || 0);
+  function riskLevel(score) {
+    if (!score) return '';
+    if (score >= 6) return 'high';
+    if (score >= 3) return 'medium';
+    return 'low';
+  }
+
+  function nextId(list, prefix) {
+    let max = 0;
+    for (const x of list) {
+      const m = /^[a-z]+-?(\d+)$/.exec(x.id || '');
+      if (m) max = Math.max(max, Number(m[1]));
+    }
+    return prefix + (max + 1);
+  }
+
+  const level = (v) => ([1, 2, 3].includes(Number(v)) ? Number(v) : 0);
+  const pick = (v, set, dflt) => (set.includes(v) ? v : dflt);
+
+  function addData(a, f) {
+    if (a.data.length >= LIMITS.list) throw new Error('Too many entries');
+    const element = cleanText(f.element, LIMITS.short).trim();
+    if (!element) throw new Error('Name the information');
+    const item = {
+      id: nextId(a.data, 'd'), element, category: pick(f.category, CATEGORIES, 'other'), sensitive: !!f.sensitive,
+      purpose: cleanText(f.purpose || '', LIMITS.short).trim(), source: cleanText(f.source || '', LIMITS.short).trim(),
+      retention: cleanText(f.retention || '', LIMITS.short).trim(), location: cleanText(f.location || '', LIMITS.short).trim(),
+      access: cleanText(f.access || '', LIMITS.short).trim(), recipients: cleanText(f.recipients || '', LIMITS.short).trim()
+    };
+    a.data.push(item);
+    return item;
+  }
+
+  function addTransfer(a, f) {
+    if (a.transfers.length >= LIMITS.list) throw new Error('Too many entries');
+    const recipient = cleanText(f.recipient, LIMITS.short).trim();
+    if (!recipient) throw new Error('Name the recipient');
+    const item = {
+      id: nextId(a.transfers, 't'), recipient, country: cleanText(f.country || '', LIMITS.short).trim(),
+      purpose: cleanText(f.purpose || '', LIMITS.short).trim(), data: cleanText(f.data || '', LIMITS.short).trim(),
+      sensitivity: pick(f.sensitivity, SENSITIVITY, 'medium'), measures: cleanText(f.measures || '', LIMITS.note).trim(),
+      legal: cleanText(f.legal || '', LIMITS.note).trim(), agreement: !!f.agreement, adequate: pick(f.adequate, ['yes', 'no', ''], '')
+    };
+    a.transfers.push(item);
+    return item;
+  }
+
+  function addRisk(a, f) {
+    if (a.risks.length >= LIMITS.list) throw new Error('Too many entries');
+    const title = cleanText(f.title, 400).trim();
+    if (!title) throw new Error('Describe the risk');
+    const item = {
+      id: nextId(a.risks, 'r'), title, source: cleanText(f.source || '', 140),
+      likelihood: level(f.likelihood) || 2, impact: level(f.impact) || 2,
+      measures: cleanText(f.measures || '', LIMITS.note).trim(), owner: cleanText(f.owner || '', LIMITS.short).trim(),
+      due: DATE_RE.test(f.due || '') ? f.due : '',
+      residualLikelihood: level(f.residualLikelihood), residualImpact: level(f.residualImpact),
+      status: pick(f.status, RISK_STATUS, 'open')
+    };
+    a.risks.push(item);
+    return item;
+  }
+
+  function riskFromItem(a, fwId, itemId, lang) {
+    const f = findFramework(a, fwId);
+    const it = f ? items(f.data).find((x) => x.id === itemId) : null;
+    if (!it) throw new Error('No such requirement');
+    const source = fwId + ':' + itemId;
+    if (a.risks.some((r) => r.source === source)) throw new Error('A risk for this requirement is already listed');
+    return addRisk(a, { title: L(it.risk, lang), source, likelihood: 2, impact: 2 });
+  }
+
+  function sourceLabel(a, source, lang) {
+    const [fwId, itemId] = String(source || '').split(':');
+    const f = findFramework(a, fwId);
+    const it = f && itemId ? items(f.data).find((x) => x.id === itemId) : null;
+    return it ? L(f.data.title, lang) + ', ' + L(it.ref, lang) : '';
+  }
+
+  function removeItem(a, listName, id) {
+    if (!['data', 'transfers', 'risks'].includes(listName)) throw new Error('Unknown list');
+    const i = a[listName].findIndex((x) => x.id === id);
+    if (i >= 0) a[listName].splice(i, 1);
+  }
+
+  const contentHash = (a) => sha256Hex(canonical(Object.assign({}, a, { revisions: [], updatedAt: '', lang: '' })));
+  const genesis = (id) => sha256Hex('piano/1:' + id);
+  const lastRevision = (a) => (a.revisions.length ? a.revisions[a.revisions.length - 1] : null);
+
+  function status(a) {
+    const last = lastRevision(a);
+    if (!last) return 'draft';
+    return last.contentHash === contentHash(a) ? 'approved' : 'changed';
+  }
+
+  function readiness(a) {
+    const prog = progress(a);
+    const scoped = a.frameworks.filter((f) => inScope(a, f.id));
+    const screened = a.frameworks.length > 0 && a.frameworks.every((f) => applicability(a, f.id) !== 'unknown');
+    const answered = scoped.length > 0 && scoped.every((f) => prog[f.id].answered === prog[f.id].total);
+    const gapsCovered = scoped.every((f) => items(f.data).every((it) => {
+      const ans = (a.answers[f.id] || {})[it.id] || {};
+      if (ans.status !== 'no' && ans.status !== 'partly') return true;
+      return a.risks.some((r) => r.source === f.id + ':' + it.id) || !!(ans.note || '').trim();
+    }));
+    const highOwned = a.risks.every((r) => {
+      const res = riskLevel(riskScore(r.residualLikelihood || r.likelihood, r.residualImpact || r.impact));
+      return res !== 'high' || !!r.owner;
+    });
+    const transfersNeeded = a.frameworks.some((f) => f.id === 'law25-transfers' && applicability(a, f.id) === 'applies');
+    const transfersDone = !transfersNeeded || (a.transfers.length > 0 && a.transfers.every((t) => t.adequate));
+    return [
+      { key: 'project', ok: !!a.project.name.trim() && !!a.project.description.trim() },
+      { key: 'screened', ok: screened },
+      { key: 'data', ok: a.data.length > 0 },
+      { key: 'answered', ok: answered },
+      { key: 'gaps', ok: gapsCovered },
+      { key: 'transfers', ok: transfersDone },
+      { key: 'owners', ok: highOwned },
+      { key: 'decision', ok: !!a.conclusion.decision },
+      { key: 'privacy', ok: !!(a.approvals.find((x) => x.role === 'privacy') || {}).name }
+    ];
+  }
+
+  function approve(a, now) {
+    if (!a.conclusion.decision) throw new Error('Choose a decision before approving');
+    const privacy = a.approvals.find((x) => x.role === 'privacy');
+    if (!privacy || !privacy.name.trim()) throw new Error('Name the privacy officer before approving');
+    const last = lastRevision(a);
+    const content = contentHash(a);
+    if (last && last.contentHash === content) throw new Error('Nothing has changed since version ' + last.n);
+    const entry = { n: a.revisions.length + 1, at: iso(now), decision: a.conclusion.decision, by: privacy.name.trim().slice(0, LIMITS.short), contentHash: content, prev: last ? last.hash : genesis(a.id) };
+    entry.hash = sha256Hex(canonical(entry));
+    a.revisions.push(entry);
+    a.updatedAt = iso(now);
+    return entry;
+  }
+
+  function verifyChain(a) {
+    const issues = [];
+    let prev = genesis(a.id);
+    a.revisions.forEach((r, i) => {
+      const lbl = 'version ' + (i + 1);
+      if (r.n !== i + 1) issues.push(lbl + ' is numbered ' + r.n);
+      if (r.prev !== prev) issues.push(lbl + ' does not follow ' + (i ? 'version ' + i : 'the start of the chain'));
+      const rest = Object.assign({}, r);
+      delete rest.hash;
+      let again = '';
+      try { again = sha256Hex(canonical(rest)); } catch (e) { again = ''; }
+      if (again !== r.hash) issues.push(lbl + ' was changed');
+      prev = r.hash;
+    });
+    return { ok: issues.length === 0, issues };
+  }
+
+  function verifyAssessment(a) {
+    const checks = [];
+    const add = (key, ok, detail) => checks.push({ key, ok: !!ok, detail: detail || '' });
+    add('schema', a.schema === ASSESSMENT_SCHEMA, a.schema);
+    const changed = a.frameworks.filter((f) => { try { return frameworkHash(f.data) !== f.hash; } catch (e) { return true; } }).map((f) => f.id);
+    add('frameworks', changed.length === 0, changed.length ? changed.join(', ') : a.frameworks.map((f) => f.id + ' ' + f.version).join(', '));
+    const last = lastRevision(a);
+    if (!last) {
+      add('approved', false, 'draft');
+    } else {
+      const chain = verifyChain(a);
+      add('chain', chain.ok, chain.ok ? a.revisions.length + ' / ' + last.hash.slice(0, 16) : chain.issues.join('; '));
+      const now = contentHash(a);
+      add('content', now === last.contentHash, now === last.contentHash ? 'version ' + last.n : 'changed since version ' + last.n);
+    }
+    return { ok: checks.every((c) => c.ok), checks };
+  }
+
+  function matchesRecorded(a, value) {
+    const v = String(value || '').trim().toLowerCase();
+    if (!/^[0-9a-f]{64}$/.test(v)) return { ok: false, detail: 'not a 64 character SHA-256 hash' };
+    const hit = a.revisions.find((r) => r.hash === v || r.contentHash === v);
+    if (!hit) return { ok: false, detail: 'matches no approved version' };
+    const last = lastRevision(a);
+    return hit === last ? { ok: true, detail: 'version ' + hit.n } : { ok: false, detail: 'matches version ' + hit.n + ', not the latest (' + last.n + ')' };
+  }
+
+  function counts(a) {
+    const prog = progress(a);
+    const ans = { yes: 0, partly: 0, no: 0, na: 0, unanswered: 0 };
+    for (const f of a.frameworks) {
+      if (!inScope(a, f.id)) continue;
+      const p = prog[f.id];
+      ans.yes += p.yes; ans.partly += p.partly; ans.no += p.no; ans.na += p.na; ans.unanswered += p.total - p.answered;
+    }
+    const inherent = a.risks.map((r) => riskLevel(riskScore(r.likelihood, r.impact)));
+    const residual = a.risks.map((r) => riskLevel(riskScore(r.residualLikelihood || r.likelihood, r.residualImpact || r.impact)));
+    return {
+      dataElements: a.data.length,
+      sensitive: a.data.filter((d) => d.sensitive).length,
+      answers: ans,
+      risks: { total: a.risks.length, inherentHigh: inherent.filter((x) => x === 'high').length, residualHigh: residual.filter((x) => x === 'high').length, open: a.risks.filter((r) => r.status === 'open').length },
+      transfers: { total: a.transfers.length, adequate: a.transfers.filter((t) => t.adequate === 'yes').length, notAdequate: a.transfers.filter((t) => t.adequate === 'no').length, undecided: a.transfers.filter((t) => !t.adequate).length }
+    };
+  }
+
+  function buildRecord(a) {
+    if (status(a) !== 'approved') throw new Error('Approve the current version first');
+    const last = lastRevision(a);
+    return {
+      schema: RECORD_SCHEMA,
+      tool: { name: 'piano', version: VERSION },
+      assessment: { id: a.id, name: a.project.name, organization: a.project.org },
+      version: { n: last.n, approvedAt: last.at, decision: last.decision, approvedBy: last.by, contentHash: last.contentHash, hash: last.hash },
+      frameworks: a.frameworks.map((f) => ({ id: f.id, version: f.version, sha256: f.hash, custom: f.custom, applies: applicability(a, f.id) })),
+      counts: counts(a)
+    };
+  }
+
+  function recordFile(a) {
+    const record = buildRecord(a);
+    return JSON.stringify({ record, sha256: sha256Hex(canonical(record)) }, null, 2) + '\n';
+  }
+
+  function esc(v) {
+    return String(v == null ? '' : v).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  }
+
+  const block = (t) => String(t || '').split(/\n{2,}/).filter((x) => x.trim()).map((p) => '<p>' + esc(p).replace(/\n/g, '<br>') + '</p>').join('');
+
+  const REPORT_CSS = [
+    'body{margin:0;background:#fff;color:#14181d;font:14px/1.5 ui-sans-serif,system-ui,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}',
+    'main{max-width:900px;margin:0 auto;padding:32px 28px 56px}',
+    '.kicker{margin:0;color:#5b6574;font-size:12px;letter-spacing:.08em;text-transform:uppercase}',
+    'h1{margin:4px 0 2px;font-size:26px;line-height:1.2}',
+    'h2{margin:30px 0 8px;padding-bottom:4px;border-bottom:1px solid #d5d9df;font-size:17px}',
+    'h3{margin:18px 0 6px;font-size:14px}',
+    '.sub{margin:0 0 16px;color:#4a525c}',
+    'table{width:100%;border-collapse:collapse;margin:8px 0;font-size:13px}',
+    'th,td{padding:6px 8px;border:1px solid #d5d9df;text-align:left;vertical-align:top}',
+    'th{background:#f2f4f7;font-weight:600}',
+    'dl.glance{display:grid;grid-template-columns:220px 1fr;margin:8px 0;border:1px solid #d5d9df}',
+    'dl.glance dt,dl.glance dd{margin:0;padding:6px 8px;border-bottom:1px solid #e6e9ee}',
+    'dl.glance dt{background:#f2f4f7;font-weight:600}',
+    'td.c{text-align:center}',
+    '.high{background:#fde2e2}.medium{background:#fff1d6}.low{background:#e3f4ea}',
+    '.muted{color:#5b6574}',
+    'code{font:12px ui-monospace,Consolas,monospace;word-break:break-all}',
+    'tr{break-inside:avoid}',
+    '@media print{main{padding:0}h2{break-after:avoid}}'
+  ].join('\n');
+
+  function tableHtml(heads, rows) {
+    if (!rows.length) return '';
+    const cell = (c) => (c && c.cls !== undefined ? '<td class="' + esc(c.cls) + '">' + esc(c.text) + '</td>' : '<td>' + esc(c) + '</td>');
+    return '<table><thead><tr>' + heads.map((h) => '<th>' + esc(h) + '</th>').join('') + '</tr></thead><tbody>' +
+      rows.map((r) => '<tr>' + r.map(cell).join('') + '</tr>').join('') + '</tbody></table>';
+  }
+
+  function statusLine(a, lang) {
+    const st = status(a);
+    const last = lastRevision(a);
+    if (st === 'draft') return rt('draft', lang);
+    if (st === 'approved') return rt('approvedV', lang, { n: last.n, date: last.at.slice(0, 10) });
+    return rt('changedV', lang, { n: last.n });
+  }
+
+  const levelText = (l, i, lang) => {
+    const lv = riskLevel(riskScore(l, i));
+    return lv ? label('level', lv, lang) + ' (' + l + ' x ' + i + ')' : '';
+  };
+
+  function matrixHtml(a, lang, residual) {
+    const grid = [[0, 0, 0], [0, 0, 0], [0, 0, 0]];
+    for (const r of a.risks) {
+      const l = residual ? r.residualLikelihood || r.likelihood : r.likelihood;
+      const i = residual ? r.residualImpact || r.impact : r.impact;
+      if (l && i) grid[3 - l][i - 1]++;
+    }
+    const rows = grid.map((row, k) => {
+      const l = 3 - k;
+      return [label('likelihood', l, lang)].concat(row.map((n, j) => ({ cls: 'c ' + riskLevel(l * (j + 1)), text: n ? String(n) : '' })));
+    });
+    return tableHtml([rt('likelihood', lang) + ' / ' + rt('impact', lang), label('impact', 1, lang), label('impact', 2, lang), label('impact', 3, lang)], rows);
+  }
+
+  function renderReportHtml(a, lang, opts) {
+    const o = opts || {};
+    const g = (k, v) => rt(k, lang, v);
+    const out = [];
+    const sec = (title, body) => { if (body) out.push('<h2>' + esc(title) + '</h2>' + body); };
+    const prog = progress(a);
+    const last = lastRevision(a);
+    out.push('<!doctype html><html lang="' + (lang === 'fr' ? 'fr' : 'en') + '"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>' +
+      esc(a.project.name || 'PIA') + ' - ' + esc(g('kicker')) + '</title><style>' + REPORT_CSS + '</style></head><body><main>');
+    out.push('<p class="kicker">' + esc(g('kicker')) + '</p><h1>' + esc(a.project.name) + '</h1><p class="sub">' + esc([a.project.org, statusLine(a, lang)].filter(Boolean).join(' · ')) + '</p>');
+    const glance = [
+      [g('organization'), a.project.org], [g('owner'), a.project.owner], [g('privacyOfficer'), a.project.privacyOfficer], [g('launch'), a.project.launch],
+      [g('decision'), a.conclusion.decision ? label('decision', a.conclusion.decision, lang) : '']
+    ].filter((r) => r[1]);
+    out.push('<dl class="glance">' + glance.map((r) => '<dt>' + esc(r[0]) + '</dt><dd>' + esc(r[1]) + '</dd>').join('') + '</dl>');
+    sec(g('description'), block(a.project.description));
+    sec(g('purpose'), block(a.project.purpose));
+    const prop = [[g('people'), a.project.people], [g('storage'), a.project.storage], [g('medium'), label('medium', a.project.medium, lang)]].filter((r) => r[1]);
+    sec(g('proportionality'), prop.length ? '<dl class="glance">' + prop.map((r) => '<dt>' + esc(r[0]) + '</dt><dd>' + esc(r[1]) + '</dd>').join('') + '</dl>' : '');
+    sec(g('frameworks'), tableHtml([g('framework'), g('obligation'), g('applicability'), g('answered')],
+      a.frameworks.map((f) => [L(f.data.title, lang) + (f.custom ? ' *' : ''), label('obligation', f.data.obligation, lang), label('applies', prog[f.id].applies, lang), prog[f.id].answered + ' / ' + prog[f.id].total])));
+    sec(g('data'), tableHtml([g('element'), g('category'), g('sensitive'), g('purpose'), g('source'), g('retention'), g('location'), g('recipients')],
+      a.data.map((d) => [d.element, label('category', d.category, lang), d.sensitive ? g('yes') : g('no'), d.purpose, d.source, d.retention, d.location, d.recipients])));
+
+    const reqParts = [];
+    for (const f of a.frameworks) {
+      if (!inScope(a, f.id)) continue;
+      reqParts.push('<h3>' + esc(L(f.data.title, lang)) + '</h3><p class="muted">' + esc(L(f.data.law, lang)) + '</p>');
+      for (const s of f.data.sections) {
+        reqParts.push(tableHtml([L(s.title, lang), g('answer'), g('note')], s.items.map((it) => {
+          const ans = (a.answers[f.id] || {})[it.id] || {};
+          return [L(it.ref, lang) + ': ' + L(it.q, lang), label('answer', ans.status || '', lang), ans.note || ''];
+        })));
+      }
+    }
+    sec(g('requirements'), reqParts.length ? reqParts.join('') : '<p>' + esc(g('noApplicable')) + '</p>');
+
+    if (a.transfers.length) {
+      sec(g('transfers'), tableHtml([g('recipient'), g('country'), g('purpose'), g('sensitivity'), g('measures'), g('legal'), g('agreement'), g('adequate')],
+        a.transfers.map((t) => [t.recipient, t.country, t.purpose + (t.data ? ' (' + t.data + ')' : ''), label('sensitivity', t.sensitivity, lang), t.measures, t.legal, t.agreement ? g('yes') : g('no'), label('adequate', t.adequate, lang)])));
+    }
+    if (a.risks.length) {
+      sec(g('risks'), tableHtml([g('risk'), g('ref'), g('before'), g('mitigation'), g('owner'), g('due'), g('after'), g('status')],
+        a.risks.map((r) => [r.id + '. ' + r.title, sourceLabel(a, r.source, lang), { cls: riskLevel(riskScore(r.likelihood, r.impact)), text: levelText(r.likelihood, r.impact, lang) }, r.measures, r.owner, r.due,
+          r.residualLikelihood && r.residualImpact ? { cls: riskLevel(riskScore(r.residualLikelihood, r.residualImpact)), text: levelText(r.residualLikelihood, r.residualImpact, lang) } : '', label('riskStatus', r.status, lang)])));
+      sec(g('matrix'), '<h3>' + esc(g('before')) + '</h3>' + matrixHtml(a, lang, false) + '<h3>' + esc(g('after')) + '</h3>' + matrixHtml(a, lang, true));
+    }
+    const concl = block(a.conclusion.summary) +
+      (a.conclusion.decision ? '<p><strong>' + esc(g('decision')) + ':</strong> ' + esc(label('decision', a.conclusion.decision, lang)) + '</p>' : '') +
+      (a.conclusion.conditions ? '<h3>' + esc(g('conditions')) + '</h3>' + block(a.conclusion.conditions) : '') +
+      (a.conclusion.reviewDate ? '<p><strong>' + esc(g('review')) + ':</strong> ' + esc(a.conclusion.reviewDate) + '</p>' : '');
+    sec(g('conclusion'), concl);
+    sec(g('approvals'), tableHtml([g('role'), g('name'), g('date')], a.approvals.map((x) => [label('role', x.role, lang), x.name, x.date])));
+    if (a.revisions.length) {
+      sec(g('history'), tableHtml([g('version'), g('approvedAt'), g('decision'), g('name'), g('contentHash')],
+        a.revisions.map((r) => [String(r.n), r.at.slice(0, 16).replace('T', ' ') + ' UTC', label('decision', r.decision, lang), r.by, r.contentHash.slice(0, 16)])));
+    }
+    let integrity = '<p>' + esc(g('currentHash')) + ': <code>' + esc(contentHash(a)) + '</code>';
+    if (last) integrity += '<br>' + esc(g('lastHash')) + ' (' + last.n + '): <code>' + esc(last.hash) + '</code>';
+    integrity += '</p>';
+    if (o.verify) {
+      const v = verifyAssessment(a);
+      integrity += '<p>' + (v.ok ? esc(g('checksOk')) : esc(g('checksBad', { list: v.checks.filter((c) => !c.ok).map((c) => c.key).join(', ') }))) + '</p>';
+    }
+    integrity += '<p class="muted">' + esc(g('hashNote')) + '</p>';
+    sec(g('integrity'), integrity);
+    const notes = a.frameworks.map((f) => L(f.data.disclaimer, lang)).filter(Boolean);
+    sec(g('notes'), notes.length ? '<p class="muted">' + Array.from(new Set(notes)).map(esc).join('<br>') + '</p>' : '');
+    out.push('<p class="muted">' + esc(g('generated', { v: VERSION })) + '</p></main></body></html>');
+    return out.join('');
+  }
+
+  const mdc = (v) => String(v == null ? '' : v).replace(/[\\`*_{}\[\]<>|]/g, '\\$&').replace(/\r?\n/g, ' ');
+
+  function renderReportMarkdown(a, lang) {
+    const g = (k, v) => rt(k, lang, v);
+    const prog = progress(a);
+    const out = [];
+    const table = (heads, rows) => {
+      if (!rows.length) return;
+      out.push('| ' + heads.map(mdc).join(' | ') + ' |', '| ' + heads.map(() => '---').join(' | ') + ' |');
+      for (const r of rows) out.push('| ' + r.map(mdc).join(' | ') + ' |');
+      out.push('');
+    };
+    out.push('# ' + mdc(a.project.name), '', mdc(g('kicker')) + '. ' + mdc(statusLine(a, lang)), '');
+    table([g('organization'), g('owner'), g('privacyOfficer'), g('decision')], [[a.project.org, a.project.owner, a.project.privacyOfficer, a.conclusion.decision ? label('decision', a.conclusion.decision, lang) : '']]);
+    if (a.project.description) out.push('## ' + mdc(g('description')), '', mdc(a.project.description), '');
+    if (a.project.purpose) out.push('## ' + mdc(g('purpose')), '', mdc(a.project.purpose), '');
+    out.push('## ' + mdc(g('frameworks')), '');
+    table([g('framework'), g('obligation'), g('applicability'), g('answered')], a.frameworks.map((f) => [L(f.data.title, lang), label('obligation', f.data.obligation, lang), label('applies', prog[f.id].applies, lang), prog[f.id].answered + ' / ' + prog[f.id].total]));
+    if (a.data.length) { out.push('## ' + mdc(g('data')), ''); table([g('element'), g('category'), g('sensitive'), g('purpose'), g('retention')], a.data.map((d) => [d.element, label('category', d.category, lang), d.sensitive ? g('yes') : g('no'), d.purpose, d.retention])); }
+    for (const f of a.frameworks) {
+      if (!inScope(a, f.id)) continue;
+      out.push('## ' + mdc(L(f.data.title, lang)), '');
+      table([g('ref'), g('question'), g('answer'), g('note')], items(f.data).map((it) => {
+        const ans = (a.answers[f.id] || {})[it.id] || {};
+        return [L(it.ref, lang), L(it.q, lang), label('answer', ans.status || '', lang), ans.note || ''];
+      }));
+    }
+    if (a.transfers.length) { out.push('## ' + mdc(g('transfers')), ''); table([g('recipient'), g('country'), g('sensitivity'), g('agreement'), g('adequate')], a.transfers.map((t) => [t.recipient, t.country, label('sensitivity', t.sensitivity, lang), t.agreement ? g('yes') : g('no'), label('adequate', t.adequate, lang)])); }
+    if (a.risks.length) {
+      out.push('## ' + mdc(g('risks')), '');
+      table([g('risk'), g('before'), g('mitigation'), g('owner'), g('after')], a.risks.map((r) => [r.id + '. ' + r.title, levelText(r.likelihood, r.impact, lang), r.measures, r.owner, r.residualLikelihood && r.residualImpact ? levelText(r.residualLikelihood, r.residualImpact, lang) : '']));
+    }
+    out.push('## ' + mdc(g('conclusion')), '');
+    if (a.conclusion.summary) out.push(mdc(a.conclusion.summary), '');
+    if (a.conclusion.decision) out.push('**' + mdc(g('decision')) + ':** ' + mdc(label('decision', a.conclusion.decision, lang)), '');
+    if (a.conclusion.conditions) out.push('**' + mdc(g('conditions')) + ':** ' + mdc(a.conclusion.conditions), '');
+    out.push('## ' + mdc(g('integrity')), '', mdc(g('currentHash')) + ': `' + contentHash(a) + '`', '');
+    const last = lastRevision(a);
+    if (last) out.push(mdc(g('lastHash')) + ' (' + last.n + '): `' + last.hash + '`', '');
+    return out.join('\n');
+  }
+
+  function csvCell(v) {
+    let t = v == null ? '' : String(v);
+    if (/^[=+\-@\t\r]/.test(t)) t = "'" + t;
+    return /[",\r\n]/.test(t) ? '"' + t.replace(/"/g, '""') + '"' : t;
+  }
+
+  const csv = (rows) => rows.map((r) => r.map(csvCell).join(',')).join('\r\n') + '\r\n';
+
+  function risksCsv(a, lang) {
+    const rows = [['id', 'risk', 'requirement', 'likelihood', 'impact', 'level_before', 'measures', 'owner', 'due', 'residual_likelihood', 'residual_impact', 'level_after', 'status', 'assessment', 'assessment_id']];
+    for (const r of a.risks) {
+      rows.push([r.id, r.title, sourceLabel(a, r.source, lang), r.likelihood, r.impact, riskLevel(riskScore(r.likelihood, r.impact)), r.measures, r.owner, r.due,
+        r.residualLikelihood || '', r.residualImpact || '', riskLevel(riskScore(r.residualLikelihood, r.residualImpact)), r.status, a.project.name, a.id]);
+    }
+    return csv(rows);
+  }
+
+  function dataCsv(a) {
+    const rows = [['id', 'information', 'category', 'sensitive', 'purpose', 'source', 'retention', 'location', 'access', 'shared_with']];
+    for (const d of a.data) rows.push([d.id, d.element, d.category, d.sensitive ? 'yes' : 'no', d.purpose, d.source, d.retention, d.location, d.access, d.recipients]);
+    return csv(rows);
+  }
+
+  const CRC_TABLE = (() => {
+    const t = new Uint32Array(256);
+    for (let n = 0; n < 256; n++) {
+      let c = n;
+      for (let k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1;
+      t[n] = c >>> 0;
+    }
+    return t;
+  })();
+
+  function crc32(b) {
+    let c = 0xffffffff;
+    for (let i = 0; i < b.length; i++) c = CRC_TABLE[(c ^ b[i]) & 0xff] ^ (c >>> 8);
+    return (c ^ 0xffffffff) >>> 0;
+  }
+
+  function concat(chunks) {
+    const total = chunks.reduce((n, c) => n + c.length, 0);
+    const out = new Uint8Array(total);
+    let at = 0;
+    for (const c of chunks) { out.set(c, at); at += c.length; }
+    return out;
+  }
+
+  function zip(files, now) {
+    const d = new Date(now == null ? Date.now() : now);
+    const dosTime = (d.getUTCHours() << 11) | (d.getUTCMinutes() << 5) | (d.getUTCSeconds() >> 1);
+    const dosDate = ((Math.max(1980, d.getUTCFullYear()) - 1980) << 9) | ((d.getUTCMonth() + 1) << 5) | d.getUTCDate();
+    const chunks = [];
+    const central = [];
+    let offset = 0;
+    for (const f of files) {
+      const name = utf8(f.name);
+      const data = f.data;
+      const crc = crc32(data);
+      const local = new Uint8Array(30 + name.length);
+      const v = new DataView(local.buffer);
+      v.setUint32(0, 0x04034b50, true); v.setUint16(4, 20, true); v.setUint16(6, 0x0800, true); v.setUint16(8, 0, true);
+      v.setUint16(10, dosTime, true); v.setUint16(12, dosDate, true); v.setUint32(14, crc, true);
+      v.setUint32(18, data.length, true); v.setUint32(22, data.length, true); v.setUint16(26, name.length, true); v.setUint16(28, 0, true);
+      local.set(name, 30);
+      chunks.push(local, data);
+      const cen = new Uint8Array(46 + name.length);
+      const c = new DataView(cen.buffer);
+      c.setUint32(0, 0x02014b50, true); c.setUint16(4, 20, true); c.setUint16(6, 20, true); c.setUint16(8, 0x0800, true); c.setUint16(10, 0, true);
+      c.setUint16(12, dosTime, true); c.setUint16(14, dosDate, true); c.setUint32(16, crc, true);
+      c.setUint32(20, data.length, true); c.setUint32(24, data.length, true); c.setUint16(28, name.length, true);
+      c.setUint32(42, offset, true);
+      cen.set(name, 46);
+      central.push(cen);
+      offset += local.length + data.length;
+    }
+    const cd = concat(central);
+    const end = new Uint8Array(22);
+    const e = new DataView(end.buffer);
+    e.setUint32(0, 0x06054b50, true); e.setUint16(8, files.length, true); e.setUint16(10, files.length, true);
+    e.setUint32(12, cd.length, true); e.setUint32(16, offset, true);
+    return concat(chunks.concat([cd, end]));
+  }
+
+  const COMBINING = new RegExp('[' + String.fromCharCode(0x300) + '-' + String.fromCharCode(0x36f) + ']', 'g');
+
+  function slug(name) {
+    const t = String(name || '').toLowerCase().normalize('NFD').replace(COMBINING, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 40).replace(/-+$/g, '');
+    return t || 'assessment';
+  }
+
+  function buildBundle(a, lang, now) {
+    const base = slug(a.project.name) + '-pia';
+    const files = [
+      { name: base + '/report.html', data: utf8(renderReportHtml(a, lang, { verify: true })) },
+      { name: base + '/report.md', data: utf8(renderReportMarkdown(a, lang)) },
+      { name: base + '/risks.csv', data: utf8(risksCsv(a, lang)) },
+      { name: base + '/data-inventory.csv', data: utf8(dataCsv(a)) }
+    ];
+    if (status(a) === 'approved') files.push({ name: base + '/record.json', data: utf8(recordFile(a)) });
+    files.push({ name: base + '/assessment.json', data: utf8(JSON.stringify(a, null, 2) + '\n') });
+    files.push({ name: base + '/VERIFY.txt', data: utf8('Open assessment.json on the Verify page of piano.html, or run: node verify.mjs assessment.json\n') });
+    return zip(files, now);
+  }
+
+  function poisoned(v, depth) {
+    if (depth > 24) return true;
+    if (Array.isArray(v)) return v.some((x) => poisoned(x, depth + 1));
+    if (isObj(v)) {
+      for (const k of Object.keys(v)) {
+        if (k === '__proto__' || k === 'constructor' || k === 'prototype') return true;
+        if (poisoned(v[k], depth + 1)) return true;
+      }
+    }
+    return false;
+  }
+
+  function sanitizeAssessment(input) {
+    const errors = [];
+    const fail = (m) => errors.push(m);
+    if (!isObj(input)) return { ok: false, errors: ['The file is not an assessment'], assessment: null };
+    if (poisoned(input, 0)) return { ok: false, errors: ['The file contains keys that are not allowed or is nested too deeply'], assessment: null };
+    if (input.schema !== ASSESSMENT_SCHEMA) return { ok: false, errors: ['Not a PIAno assessment file (schema is ' + String(input.schema).slice(0, 40) + ')'], assessment: null };
+    const s = (v, max) => {
+      if (v === undefined || v === null) return '';
+      if (typeof v !== 'string') { fail('A text field has the wrong type'); return ''; }
+      if (v.length > max) { fail('A text field is longer than ' + max + ' characters'); return v.slice(0, max); }
+      return v;
+    };
+    const arr = (v, max, what) => {
+      if (v === undefined) return [];
+      if (!Array.isArray(v)) { fail(what + ' must be a list'); return []; }
+      if (v.length > max) { fail(what + ' has more than ' + max + ' items'); return v.slice(0, max); }
+      return v;
+    };
+    const obj = (v, what) => { if (!isObj(v)) { fail(what + ' is missing'); return {}; } return v; };
+    const out = { schema: ASSESSMENT_SCHEMA };
+    out.id = /^[a-z0-9-]{4,64}$/.test(input.id) ? input.id : (fail('The assessment id is not valid'), randomId());
+    out.tool = s(input.tool, 40);
+    out.createdAt = s(input.createdAt, 40);
+    out.updatedAt = s(input.updatedAt, 40);
+    out.lang = input.lang === 'fr' ? 'fr' : 'en';
+    const p = obj(input.project, 'project');
+    out.project = {
+      name: s(p.name, LIMITS.short), org: s(p.org, LIMITS.short), description: s(p.description, LIMITS.long), purpose: s(p.purpose, LIMITS.text),
+      owner: s(p.owner, LIMITS.short), privacyOfficer: s(p.privacyOfficer, LIMITS.short), launch: s(p.launch, 10), people: s(p.people, LIMITS.short),
+      storage: s(p.storage, LIMITS.note), medium: pick(p.medium, MEDIUM, '')
+    };
+    out.frameworks = [];
+    out.screening = {};
+    out.answers = {};
+    const screenIn = obj(input.screening, 'screening');
+    const answersIn = obj(input.answers, 'answers');
+    for (const f of arr(input.frameworks, LIMITS.frameworks, 'frameworks')) {
+      const q = isObj(f) ? f : {};
+      const v = validateFramework(q.data);
+      if (!v.ok) { v.errors.slice(0, 5).forEach((e) => fail('Framework ' + String(q.id).slice(0, 40) + ': ' + e)); continue; }
+      const fw = v.framework;
+      if (out.frameworks.some((x) => x.id === fw.id)) { fail('Framework ' + fw.id + ' appears twice'); continue; }
+      out.frameworks.push({ id: fw.id, version: fw.version, hash: s(q.hash, 64), custom: !!q.custom, data: fw });
+      const sIn = isObj(screenIn[fw.id]) ? screenIn[fw.id] : {};
+      out.screening[fw.id] = {};
+      for (const sq of fw.screening) out.screening[fw.id][sq.id] = pick(sIn[sq.id], SCREEN, '');
+      const aIn = isObj(answersIn[fw.id]) ? answersIn[fw.id] : {};
+      out.answers[fw.id] = {};
+      for (const it of items(fw)) {
+        const x = isObj(aIn[it.id]) ? aIn[it.id] : {};
+        out.answers[fw.id][it.id] = { status: pick(x.status, ANSWERS, ''), note: s(x.note, LIMITS.note) };
+      }
+    }
+    out.data = arr(input.data, LIMITS.list, 'data').map((d) => {
+      const q = isObj(d) ? d : {};
+      return { id: s(q.id, 20), element: s(q.element, LIMITS.short), category: pick(q.category, CATEGORIES, 'other'), sensitive: q.sensitive === true, purpose: s(q.purpose, LIMITS.short), source: s(q.source, LIMITS.short), retention: s(q.retention, LIMITS.short), location: s(q.location, LIMITS.short), access: s(q.access, LIMITS.short), recipients: s(q.recipients, LIMITS.short) };
+    });
+    out.transfers = arr(input.transfers, LIMITS.list, 'transfers').map((t) => {
+      const q = isObj(t) ? t : {};
+      return { id: s(q.id, 20), recipient: s(q.recipient, LIMITS.short), country: s(q.country, LIMITS.short), purpose: s(q.purpose, LIMITS.short), data: s(q.data, LIMITS.short), sensitivity: pick(q.sensitivity, SENSITIVITY, 'medium'), measures: s(q.measures, LIMITS.note), legal: s(q.legal, LIMITS.note), agreement: q.agreement === true, adequate: pick(q.adequate, ['yes', 'no', ''], '') };
+    });
+    out.risks = arr(input.risks, LIMITS.list, 'risks').map((r) => {
+      const q = isObj(r) ? r : {};
+      return { id: s(q.id, 20), title: s(q.title, 400), source: s(q.source, 140), likelihood: level(q.likelihood) || 2, impact: level(q.impact) || 2, measures: s(q.measures, LIMITS.note), owner: s(q.owner, LIMITS.short), due: DATE_RE.test(q.due || '') ? q.due : '', residualLikelihood: level(q.residualLikelihood), residualImpact: level(q.residualImpact), status: pick(q.status, RISK_STATUS, 'open') };
+    });
+    const c = obj(input.conclusion, 'conclusion');
+    out.conclusion = { summary: s(c.summary, LIMITS.long), decision: pick(c.decision, DECISIONS, ''), conditions: s(c.conditions, LIMITS.long), reviewDate: DATE_RE.test(c.reviewDate || '') ? c.reviewDate : '' };
+    out.approvals = arr(input.approvals, 4, 'approvals').map((x) => {
+      const q = isObj(x) ? x : {};
+      return { role: pick(q.role, ['owner', 'privacy'], 'owner'), name: s(q.name, LIMITS.short), date: DATE_RE.test(q.date || '') ? q.date : '' };
+    });
+    const KEYS = ['n', 'at', 'decision', 'by', 'contentHash', 'prev', 'hash'];
+    out.revisions = arr(input.revisions, 500, 'revisions').map((r, i) => {
+      const q = isObj(r) ? r : {};
+      const e = {};
+      for (const k of KEYS) {
+        if (!has(q, k)) continue;
+        if (k === 'n') { if (Number.isInteger(q.n)) e.n = q.n; else fail('Version ' + (i + 1) + ' has a bad number'); }
+        else if (typeof q[k] === 'string' && q[k].length <= 200) e[k] = q[k];
+        else fail('Version ' + (i + 1) + ' has a bad ' + k);
+      }
+      return e;
+    });
+    return { ok: errors.length === 0, errors, assessment: out };
+  }
+
+  return {
+    VERSION, FRAMEWORK_SCHEMA, ASSESSMENT_SCHEMA, RECORD_SCHEMA, LANGS, ANSWERS, SCREEN, DECISIONS, CATEGORIES, SENSITIVITY, RISK_STATUS, MEDIUM, LIMITS,
+    label, rt, L, cleanText, sha256Hex, sha256Bytes, canonical, randomId, esc, utf8, slug, crc32, zip,
+    validateFramework, frameworkHash, items, newAssessment, addFramework, removeFramework, findFramework, applicability, inScope, progress,
+    riskScore, riskLevel, addData, addTransfer, addRisk, riskFromItem, sourceLabel, removeItem,
+    contentHash, status, lastRevision, readiness, approve, verifyChain, verifyAssessment, matchesRecorded, counts, buildRecord, recordFile,
+    renderReportHtml, renderReportMarkdown, csvCell, risksCsv, dataCsv, buildBundle, sanitizeAssessment
+  };
+});
+</script>
+<script>
+(function () {
+'use strict';
+const P = window.PIAno;
+const NS = 'http://www.w3.org/2000/svg';
+const now = () => Date.now();
+let A = null;
+let view = 'home';
+let theme = 'dark';
+let lang = 'en';
+
+function h(tag, attrs, ...kids) {
+  const el = document.createElement(tag);
+  if (attrs) {
+    for (const k of Object.keys(attrs)) {
+      const v = attrs[k];
+      if (v === undefined || v === null || v === false) continue;
+      if (k === 'class') el.className = v;
+      else if (k.startsWith('on')) el.addEventListener(k.slice(2), v);
+      else if (k === 'value' || k === 'checked' || k === 'disabled' || k === 'selected') el[k] = v;
+      else el.setAttribute(k, v === true ? '' : String(v));
+    }
+  }
+  for (const kid of kids.flat(Infinity)) {
+    if (kid === undefined || kid === null || kid === false) continue;
+    el.append(kid);
+  }
+  return el;
+}
+
+function put(el, ...kids) {
+  el.replaceChildren(...kids.flat(Infinity).filter((k) => k !== null && k !== undefined && k !== false));
+}
+
+const ICONS = {
+  logo: 'M3 5h18v14H3zM7.5 5v14M12 5v14M16.5 5v14M6 5v8h3V5M10.5 5v8h3V5M15 5v8h3V5',
+  plus: 'M12 5v14M5 12h14',
+  check: 'M5 12.5l4.5 4.5L19 7.5',
+  x: 'M6 6l12 12M18 6L6 18',
+  download: 'M12 4v11M7.5 11L12 15.5 16.5 11M5 20h14',
+  upload: 'M12 16V5M7.5 9L12 4.5 16.5 9M5 20h14',
+  shield: 'M12 3l8 3v6c0 5-3.4 7.8-8 9-4.6-1.2-8-4-8-9V6z',
+  sun: 'M12 8a4 4 0 100 8 4 4 0 000-8zM12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4',
+  moon: 'M20 14.5A8.5 8.5 0 019.5 4 8.5 8.5 0 1020 14.5z',
+  trash: 'M5 7h14M9 7V4h6v3M7 7l1 13h8l1-13',
+  lock: 'M6 11h12v9H6zM8.5 11V8a3.5 3.5 0 017 0v3',
+  circle: 'M12 6a6 6 0 100 12 6 6 0 000-12z',
+  copy: 'M8 8h11v12H8zM5 16V4h11',
+  print: 'M7 9V4h10v5M7 17H5v-6h14v6h-2M7 14h10v6H7z',
+  globe: 'M12 3a9 9 0 100 18 9 9 0 000-18zM3 12h18M12 3c2.5 2.6 3.5 5.6 3.5 9s-1 6.4-3.5 9c-2.5-2.6-3.5-5.6-3.5-9s1-6.4 3.5-9z',
+  flag: 'M5 21V4M5 4h11l-2 4 2 4H5'
+};
+
+function icon(name, size) {
+  const svg = document.createElementNS(NS, 'svg');
+  svg.setAttribute('viewBox', '0 0 24 24');
+  svg.setAttribute('width', String(size || 16));
+  svg.setAttribute('height', String(size || 16));
+  svg.setAttribute('aria-hidden', 'true');
+  svg.setAttribute('class', 'i');
+  const p = document.createElementNS(NS, 'path');
+  p.setAttribute('d', ICONS[name] || '');
+  svg.append(p);
+  return svg;
+}
+
+function btn(label, o) {
+  const x = o || {};
+  return h('button', {
+    type: 'button', class: 'btn' + (x.kind ? ' ' + x.kind : ''), id: x.id, title: x.title, disabled: x.disabled, onclick: x.onclick,
+    'aria-label': x.label, 'aria-pressed': x.pressed
+  }, x.icon ? icon(x.icon) : null, label ? h('span', null, label) : null);
+}
+
+const chip = (text, kind) => h('span', { class: 'chip' + (kind ? ' ' + kind : '') }, text);
+
+function paras(text) {
+  return String(text || '').split(/\n{2,}/).filter((x) => x.trim()).map((p) => h('p', null, p.split('\n').flatMap((line, i) => (i ? [h('br'), line] : [line]))));
+}
+
+const LS = (() => {
+  const mem = new Map();
+  let durable = true;
+  return {
+    get(k) {
+      try { const v = localStorage.getItem(k); if (v !== null) return v; } catch (e) { durable = false; }
+      return mem.has(k) ? mem.get(k) : null;
+    },
+    set(k, v) {
+      try { localStorage.setItem(k, v); mem.delete(k); return true; } catch (e) { mem.set(k, v); durable = false; return false; }
+    },
+    del(k) {
+      try { localStorage.removeItem(k); } catch (e) { durable = false; }
+      mem.delete(k);
+    },
+    get durable() { return durable; }
+  };
+})();
+
+function loadIndex() {
+  try {
+    const v = JSON.parse(LS.get('piano.index') || '[]');
+    return Array.isArray(v) ? v.filter((x) => x && typeof x.id === 'string') : [];
+  } catch (e) { return []; }
+}
+
+let warnedStorage = false;
+function persist(a) {
+  const ok1 = LS.set('piano.a.' + a.id, JSON.stringify(a));
+  const idx = loadIndex().filter((x) => x.id !== a.id);
+  idx.unshift({ id: a.id, name: a.project.name, org: a.project.org, status: P.status(a), updated: a.updatedAt });
+  idx.sort((x, y) => String(y.updated).localeCompare(String(x.updated)));
+  const ok2 = LS.set('piano.index', JSON.stringify(idx));
+  if (!(ok1 && ok2) && !warnedStorage) {
+    warnedStorage = true;
+    toast(t('storageFail'), 'error');
+  }
+}
+
+function removeAssessment(id) {
+  LS.del('piano.a.' + id);
+  LS.set('piano.index', JSON.stringify(loadIndex().filter((x) => x.id !== id)));
+}
+
+let saveTimer = 0;
+function touch() {
+  if (!A) return;
+  A.updatedAt = new Date().toISOString();
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(() => { persist(A); refreshStatus(); }, 250);
+}
+
+function saveNow() {
+  clearTimeout(saveTimer);
+  if (A) persist(A);
+}
+
+function act(fn) {
+  try {
+    const r = fn();
+    if (A) A.updatedAt = new Date().toISOString();
+    saveNow();
+    return r === undefined ? true : r;
+  } catch (e) {
+    toast(tErr(e && e.message ? e.message : String(e)), 'error');
+    return false;
+  }
+}
+
+function toast(msg, kind) {
+  const box = document.getElementById('toasts');
+  if (!box) return;
+  const el = h('div', { class: 'toast ' + (kind || ''), role: kind === 'error' ? 'alert' : 'status' }, msg);
+  box.append(el);
+  setTimeout(() => el.remove(), kind === 'error' ? 7000 : 3200);
+}
+
+function openDialog(title, content, buttons) {
+  return new Promise((resolve) => {
+    const dlg = h('dialog', { class: 'dlg', 'aria-label': title });
+    let done = false;
+    const close = (v) => {
+      if (done) return;
+      done = true;
+      dlg.close();
+      dlg.remove();
+      resolve(v);
+    };
+    dlg.addEventListener('cancel', (e) => { e.preventDefault(); close(null); });
+    dlg.append(
+      h('h2', null, title),
+      h('div', { class: 'dlg-body' }, content),
+      h('div', { class: 'dlg-actions' }, buttons.map((b) => btn(b.label, { kind: b.kind, onclick: () => close(typeof b.value === 'function' ? b.value() : b.value) })))
+    );
+    document.body.append(dlg);
+    dlg.showModal();
+    const first = dlg.querySelector('.dlg-actions .btn.primary') || dlg.querySelector('.dlg-actions .btn');
+    if (first) first.focus();
+  });
+}
+
+const confirmDialog = (title, text, label, kind) =>
+  openDialog(title, h('p', null, text), [{ label: t('cancel'), value: false }, { label: label, value: true, kind: kind || 'primary' }]).then((v) => v === true);
+
+function errorList(title, errors) {
+  return openDialog(title, h('ul', { class: 'errs' }, errors.slice(0, 12).map((e) => h('li', null, e)), errors.length > 12 ? h('li', null, t('andMore', { n: errors.length - 12 })) : null),
+    [{ label: t('close'), value: true, kind: 'primary' }]);
+}
+
+function download(name, mime, data) {
+  const url = URL.createObjectURL(new Blob([data], { type: mime }));
+  const a = h('a', { href: url, download: name });
+  document.body.append(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 4000);
+  toast(t('downloaded', { name }));
+}
+
+async function copyText(text) {
+  try {
+    await navigator.clipboard.writeText(text);
+  } catch (e) {
+    const ta = h('textarea', { 'aria-hidden': 'true', class: 'sr' });
+    ta.value = text;
+    document.body.append(ta);
+    ta.select();
+    try { document.execCommand('copy'); } catch (err) { /* nothing else to try */ }
+    ta.remove();
+  }
+  toast(t('copied'));
+}
+
+async function readFile(file, max) {
+  if (file.size > (max || 8 * 1024 * 1024)) throw new Error(t('tooLarge'));
+  return file.text();
+}
+
+function field(label, control, hint, cls) {
+  return h('label', { class: 'field' + (cls ? ' ' + cls : '') }, h('span', { class: 'lbl' }, label), control, hint ? h('span', { class: 'hint' }, hint) : null);
+}
+
+function input(obj, key, o) {
+  const x = o || {};
+  const el = h('input', { type: x.type || 'text', maxlength: x.max || 200, placeholder: x.placeholder, 'aria-label': x.label, class: x.class, inputmode: x.inputmode, id: x.id, spellcheck: x.spellcheck });
+  el.value = obj[key] == null ? '' : obj[key];
+  el.addEventListener('input', () => {
+    obj[key] = P.cleanText(el.value, x.max || 200);
+    touch();
+    if (x.after) x.after();
+  });
+  return el;
+}
+
+function area(obj, key, o) {
+  const x = o || {};
+  const el = h('textarea', { rows: x.rows || 3, maxlength: x.max || 4000, placeholder: x.placeholder, 'aria-label': x.label, id: x.id });
+  el.value = obj[key] == null ? '' : obj[key];
+  el.addEventListener('input', () => {
+    obj[key] = P.cleanText(el.value, x.max || 4000);
+    touch();
+    if (x.after) x.after();
+  });
+  return el;
+}
+
+function select(options, value, onchange, o) {
+  const x = o || {};
+  const el = h('select', { 'aria-label': x.label, class: x.class, id: x.id }, options.map((p) => h('option', { value: p[0] }, p[1])));
+  el.value = value;
+  el.addEventListener('change', () => onchange(el.value));
+  return el;
+}
+
+function seg(options, get, set, o) {
+  const x = o || {};
+  return h('div', { class: 'seg', role: 'group', 'aria-label': x.label },
+    options.map(([v, l]) => h('button', {
+      type: 'button', class: 'seg-b s-' + v, 'data-v': v, 'aria-pressed': get() === v ? 'true' : 'false', disabled: x.disabled,
+      onclick: (e) => {
+        set(get() === v && x.toggle !== false ? '' : v);
+        touch();
+        for (const b of e.currentTarget.parentNode.children) b.setAttribute('aria-pressed', b.dataset.v === get() ? 'true' : 'false');
+        if (x.after) x.after();
+      }
+    }, l)));
+}
+
+function filePicker(label, onfile, o) {
+  const x = o || {};
+  const el = h('input', { type: 'file', accept: '.json,application/json', class: 'sr', tabindex: '-1', 'aria-hidden': 'true' });
+  el.addEventListener('change', () => {
+    if (el.files && el.files[0]) onfile(el.files[0]);
+    el.value = '';
+  });
+  return h('span', null, btn(label, { icon: x.icon || 'upload', kind: x.kind, onclick: () => el.click() }), el);
+}
+
+const tableWrap = (heads, rows) => h('div', { class: 'tblwrap' }, h('table', { class: 'tbl' }, h('thead', null, h('tr', null, heads.map((x) => h('th', null, x)))), h('tbody', null, rows)));
+
+function levelChip(l, i) {
+  const lv = P.riskLevel(P.riskScore(l, i));
+  return lv ? chip(lbl('level', lv) + ' ' + l + 'x' + i, 'lvl ' + lv) : chip(t('notRated'));
+}
+
+function statusChip(st) {
+  return chip(lbl('status', st), 'state ' + st);
+}
+
+function appliesChip(a, id) {
+  const ap = P.applicability(a, id);
+  return chip(lbl('applies', ap), 'ap ' + ap);
+}
+
+const STR = {
+  home: ['PIAno, all assessments', 'PIAno, toutes les évaluations'],
+  verify: ['Verify', 'Vérifier'],
+  toLight: ['Switch to light theme', 'Passer au thème clair'],
+  toDark: ['Switch to dark theme', 'Passer au thème sombre'],
+  langButton: ['Français', 'English'],
+  langLabel: ['Passer au français', 'Switch to English'],
+  tabsLabel: ['Assessment sections', "Sections de l'évaluation"],
+  tabProject: ['Project', 'Projet'],
+  tabScreening: ['Screening', 'Tri préliminaire'],
+  tabData: ['Data', 'Renseignements'],
+  tabRequirements: ['Requirements', 'Exigences'],
+  tabTransfers: ['Transfers', 'Communications'],
+  tabRisks: ['Risks', 'Risques'],
+  tabConclusion: ['Conclusion', 'Conclusion'],
+  tabReport: ['Report', 'Rapport'],
+
+  newTitle: ['New assessment', 'Nouvelle évaluation'],
+  chooseFrameworks: ['Choose the frameworks that may apply. The screening confirms which ones do.', "Choisissez les cadres qui pourraient s'appliquer. Le tri préliminaire confirmera lesquels s'appliquent."],
+  projectName: ['Project name', 'Nom du projet'],
+  create: ['Create assessment', "Créer l'évaluation"],
+  importFramework: ['Import a framework file', 'Importer un fichier de cadre'],
+  frameworkFileHelp: ['A framework pack is one JSON file in English and French. The format is in docs/FRAMEWORKS.md, and the file is checked before it is used.', "Un cadre est un fichier JSON en anglais et en français. Le format est décrit dans docs/FRAMEWORKS.md, et le fichier est vérifié avant d'être utilisé."],
+  chooseFile: ['Choose a file', 'Choisir un fichier'],
+  saved: ['Assessments on this device', 'Évaluations sur cet appareil'],
+  importAssessment: ['Import assessment', 'Importer une évaluation'],
+  nothingSaved: ['Nothing saved yet. Assessments are kept in this browser until you delete them.', "Rien n'est enregistré pour l'instant. Les évaluations restent dans ce navigateur jusqu'à ce que vous les supprimiez."],
+  colAssessment: ['Assessment', 'Évaluation'],
+  colOrg: ['Organization', 'Organisation'],
+  colStatus: ['Status', 'État'],
+  colUpdated: ['Updated', 'Mise à jour'],
+  open: ['Open', 'Ouvrir'],
+  downloadName: ['Download {name}', 'Télécharger {name}'],
+  deleteName: ['Delete {name}', 'Supprimer {name}'],
+  deleteTitle: ['Delete this assessment?', 'Supprimer cette évaluation?'],
+  deleteText: ['This removes {name} from this device. It cannot be undone. Download a copy first if you need one.', "Cette action retire {name} de cet appareil et ne peut pas être annulée. Téléchargez d'abord une copie au besoin."],
+  footer: ['PIAno {v}. Everything stays in this browser. The page makes no network requests.', "PIAno {v}. Tout reste dans ce navigateur. La page n'effectue aucune requête réseau."],
+  pickOne: ['Choose at least one framework.', 'Choisissez au moins un cadre.'],
+  nameFirst: ['Name the project first.', "Nommez d'abord le projet."],
+  customPack: ['Custom pack', 'Cadre personnalisé'],
+  questions: ['{n} questions', '{n} questions'],
+  untitled: ['Untitled assessment', 'Évaluation sans titre'],
+  frameworkAdded: ['Added {name}', 'Ajouté : {name}'],
+
+  projectCard: ['Project', 'Projet'],
+  name: ['Name', 'Nom'],
+  org: ['Organization', 'Organisation'],
+  owner: ['Project owner', 'Responsable du projet'],
+  privacyOfficer: ['Privacy officer', 'Responsable de la protection des renseignements personnels'],
+  launch: ['Planned launch', 'Mise en service prévue'],
+  description: ['Description', 'Description'],
+  descriptionHint: ['What the project does and which systems are involved.', 'Ce que fait le projet et les systèmes en cause.'],
+  purpose: ['Purposes', 'Finalités'],
+  purposeHint: ['Why the personal information is needed.', 'Pourquoi les renseignements personnels sont nécessaires.'],
+  frameworksCard: ['Frameworks', 'Cadres'],
+  addFramework: ['Add a framework', 'Ajouter un cadre'],
+  add: ['Add', 'Ajouter'],
+  removeName: ['Remove {name}', 'Retirer {name}'],
+  removeFrameworkTitle: ['Remove this framework?', 'Retirer ce cadre?'],
+  removeFrameworkText: ['Its screening answers and requirement answers will be removed from this assessment.', 'Ses réponses au tri préliminaire et aux exigences seront retirées de cette évaluation.'],
+  remove: ['Remove', 'Retirer'],
+  allAdded: ['Every available framework is already in this assessment.', 'Tous les cadres offerts font déjà partie de cette évaluation.'],
+
+  ruleAll: ['All answers must be Yes for this framework to apply.', "Toutes les réponses doivent être Oui pour que ce cadre s'applique."],
+  ruleAny: ['One Yes answer is enough for this framework to apply.', "Une seule réponse Oui suffit pour que ce cadre s'applique."],
+  noFrameworks: ['This assessment has no framework. Add one on the Project tab.', "Cette évaluation n'a aucun cadre. Ajoutez-en un à l'onglet Projet."],
+
+  proportionality: ['Proportionality', 'Proportionnalité'],
+  people: ['People concerned (approximate number)', 'Personnes concernées (nombre approximatif)'],
+  storage: ['Where the information is kept and who has it', 'Lieu de conservation et détenteurs des renseignements'],
+  medium: ['Medium', 'Support'],
+  inventory: ['Data inventory', 'Inventaire des renseignements'],
+  element: ['Information', 'Renseignement'],
+  elementPlaceholder: ['For example: email address', 'Par exemple : adresse courriel'],
+  category: ['Category', 'Catégorie'],
+  sensitive: ['Sensitive', 'Sensible'],
+  source: ['Source', 'Source'],
+  retention: ['Retention', 'Durée de conservation'],
+  location: ['Location', 'Emplacement'],
+  access: ['Who has access', 'Qui y a accès'],
+  recipients: ['Shared with', 'Communiqué à'],
+  addData: ['Add information', 'Ajouter le renseignement'],
+  noData: ['No information listed yet.', "Aucun renseignement inscrit pour l'instant."],
+  dataCount: ['{n} items, {s} sensitive', '{n} renseignements, dont {s} sensibles'],
+
+  transfersCard: ['Destinations outside Quebec', "Destinations à l'extérieur du Québec"],
+  transfersOff: ['Add the Law 25 framework on communications outside Quebec to record each destination here.', "Ajoutez le cadre de la Loi 25 sur les communications à l'extérieur du Québec pour inscrire ici chaque destination."],
+  addThatFramework: ['Add that framework', 'Ajouter ce cadre'],
+  recipient: ['Recipient', 'Destinataire'],
+  country: ['Destination (country or province)', 'Destination (pays ou province)'],
+  dataSent: ['Information sent', 'Renseignements communiqués'],
+  sensitivity: ['Sensitivity', 'Sensibilité'],
+  measures: ['Protection measures, including contractual ones', 'Mesures de protection, y compris contractuelles'],
+  legal: ['Legal framework at the destination', 'Régime juridique à destination'],
+  agreement: ['Written agreement in place', 'Entente écrite en place'],
+  conclusionLbl: ['Conclusion', 'Conclusion'],
+  addTransfer: ['Add destination', 'Ajouter la destination'],
+  noTransfers: ['No destination listed yet.', "Aucune destination inscrite pour l'instant."],
+
+  answered: ['{a} of {t} answered', '{a} sur {t} répondues'],
+  guidance: ['Guidance', 'Aide'],
+  notePlaceholder: ['Evidence or note', 'Preuve ou note'],
+  addAsRisk: ['Add as a risk', 'Ajouter comme risque'],
+  riskListed: ['Risk {id} listed', 'Risque {id} inscrit'],
+  notApplicableList: ['Not applicable after screening: {list}', 'Sans objet après le tri préliminaire : {list}'],
+  noneApplies: ['No framework is in scope yet. Finish the screening first.', "Aucun cadre n'est encore retenu. Terminez d'abord le tri préliminaire."],
+  screeningOpen: ['Screening is not finished for this framework, so its questions are shown.', "Le tri préliminaire n'est pas terminé pour ce cadre; ses questions sont donc affichées."],
+  answerFor: ['Answer for {ref}', 'Réponse pour {ref}'],
+
+  risksCard: ['Risks', 'Risques'],
+  riskTitle: ['Risk', 'Risque'],
+  likelihood: ['Likelihood', 'Probabilité'],
+  impact: ['Impact', 'Impact'],
+  before: ['Before measures', 'Avant les mesures'],
+  after: ['After measures', 'Après les mesures'],
+  riskMeasures: ['Measures', 'Mesures'],
+  riskOwner: ['Owner', 'Responsable'],
+  due: ['Due', 'Échéance'],
+  status: ['Status', 'État'],
+  addRisk: ['Add risk', 'Ajouter le risque'],
+  noRisks: ['No risks listed yet. Add them here or from a No or Partly answer on the Requirements tab.', "Aucun risque inscrit pour l'instant. Ajoutez-en ici ou à partir d'une réponse Non ou En partie à l'onglet Exigences."],
+  matrix: ['Risk matrix', 'Matrice des risques'],
+  notRated: ['Not rated', 'Non évalué'],
+  fromRequirement: ['From {ref}', 'Provient de {ref}'],
+  removeRisk: ['Remove risk {id}', 'Retirer le risque {id}'],
+
+  readinessCard: ['Before approval', "Avant l'approbation"],
+  r_project: ['The project is named and described', 'Le projet est nommé et décrit'],
+  r_screened: ['Every framework is screened', "Chaque cadre a fait l'objet du tri préliminaire"],
+  r_data: ['The data inventory lists at least one item', "L'inventaire contient au moins un renseignement"],
+  r_answered: ['Every question in scope is answered', 'Chaque question retenue a une réponse'],
+  r_gaps: ['Every No or Partly answer has a risk or a note', 'Chaque réponse Non ou En partie a un risque ou une note'],
+  r_transfers: ['Every destination outside Quebec has a conclusion', "Chaque destination à l'extérieur du Québec a une conclusion"],
+  r_owners: ['Every high remaining risk has an owner', 'Chaque risque résiduel élevé a un responsable'],
+  r_decision: ['A decision is chosen', 'Une décision est choisie'],
+  r_privacy: ['The privacy officer is named for approval', "Le responsable de la protection des renseignements personnels est nommé pour l'approbation"],
+  summary: ['Summary and recommendation', 'Sommaire et recommandation'],
+  decision: ['Decision', 'Décision'],
+  conditions: ['Conditions', 'Conditions'],
+  reviewDate: ['Next review', 'Prochaine révision'],
+  approvalsCard: ['Approvals', 'Approbations'],
+  date: ['Date', 'Date'],
+  approveCard: ['Approval', 'Approbation'],
+  approveBtn: ['Approve version {n}', 'Approuver la version {n}'],
+  approveTitle: ['Approve version {n}?', 'Approuver la version {n}?'],
+  approveText: ['Approval records a hash of the whole assessment as version {n}. You can keep editing afterwards; the changes show until the next approval.', "L'approbation consigne une empreinte de toute l'évaluation comme version {n}. Vous pourrez continuer à la modifier; les changements resteront signalés jusqu'à la prochaine approbation."],
+  stillOpen: ['Still open:', 'Encore à faire :'],
+  approve: ['Approve', 'Approuver'],
+  statusDraft: ['Not approved yet.', 'Pas encore approuvée.'],
+  statusApproved: ['Version {n} approved on {date}. Nothing has changed since.', "Version {n} approuvée le {date}. Rien n'a changé depuis."],
+  statusChanged: ['Changed since version {n}. Approve again to record the changes.', 'Modifiée depuis la version {n}. Approuvez de nouveau pour consigner les modifications.'],
+  history: ['Approved versions', 'Versions approuvées'],
+  version: ['Version', 'Version'],
+  approvedBy: ['Approved by', 'Approuvée par'],
+  approvedToast: ['Version {n} approved', 'Version {n} approuvée'],
+
+  reportLang: ['Report language', 'Langue du rapport'],
+  english: ['English', 'English'],
+  french: ['Français', 'Français'],
+  exportCard: ['Export', 'Exporter'],
+  bundle: ['Bundle (.zip)', 'Ensemble (.zip)'],
+  reportHtml: ['Report (.html)', 'Rapport (.html)'],
+  reportMd: ['Report (.md)', 'Rapport (.md)'],
+  risksCsv: ['Risks (.csv)', 'Risques (.csv)'],
+  dataCsv: ['Data inventory (.csv)', 'Inventaire (.csv)'],
+  recordJson: ['Approval record (.json)', "Preuve d'approbation (.json)"],
+  assessmentJson: ['Assessment (.json)', 'Évaluation (.json)'],
+  print: ['Print or save as PDF', 'Imprimer ou enregistrer en PDF'],
+  printFailed: ['This browser would not print the preview. Download the report and print it from there.', "Ce navigateur n'a pas pu imprimer l'aperçu. Téléchargez le rapport et imprimez-le à partir du fichier."],
+  hashesCard: ['Integrity', 'Intégrité'],
+  versionHash: ['Version {n} hash', 'Empreinte de la version {n}'],
+  contentHash: ['Current content SHA-256', 'SHA-256 du contenu actuel'],
+  hashAdvice: ['Copy the version hash into a ticket or a register. A hash that only lives in this file shows nothing if both are rewritten.', "Copiez l'empreinte de la version dans un billet ou un registre. Une empreinte conservée seulement dans ce fichier ne prouve rien si les deux sont réécrits."],
+  recordLater: ['The approval record is available once the current version is approved.', "La preuve d'approbation est offerte une fois la version actuelle approuvée."],
+  copyName: ['Copy {name}', 'Copier {name}'],
+  previewTitle: ['Report preview', 'Aperçu du rapport'],
+
+  verifyTitle: ['Verify a file', 'Vérifier un fichier'],
+  verifyText: ['Choose an assessment file or an approval record. The check runs in this page and nothing is uploaded.', "Choisissez un fichier d'évaluation ou une preuve d'approbation. La vérification se fait dans cette page et rien n'est téléversé."],
+  recordedHash: ['Hash recorded elsewhere (optional)', 'Empreinte consignée ailleurs (facultatif)'],
+  recordedPlaceholder: ['64 character SHA-256 from your ticket or register', 'SHA-256 de 64 caractères tiré de votre billet ou registre'],
+  allPassed: ['All checks passed', 'Toutes les vérifications ont réussi'],
+  someFailed: ['Some checks failed', 'Certaines vérifications ont échoué'],
+  recordOk: ['The approval record matches its hash', "La preuve d'approbation correspond à son empreinte"],
+  recordBad: ['The approval record does not match its hash', "La preuve d'approbation ne correspond pas à son empreinte"],
+  recordOnly: ['This checks the record only. Verify the assessment file as well to check the approval history and the content.', "Cette vérification ne porte que sur la preuve. Vérifiez aussi le fichier d'évaluation pour contrôler l'historique des approbations et le contenu."],
+  notPiano: ['Not a PIAno file', "Ce n'est pas un fichier PIAno"],
+  cantRead: ['Could not read the file', 'Lecture du fichier impossible'],
+  addToDevice: ['Add to this device', 'Ajouter à cet appareil'],
+  added: ['Added to this device', 'Ajoutée à cet appareil'],
+  c_schema: ['Format', 'Format'],
+  c_frameworks: ['Frameworks unchanged', 'Cadres inchangés'],
+  c_approved: ['Approved', 'Approuvée'],
+  c_chain: ['Approval history intact', 'Historique des approbations intact'],
+  c_content: ['Content matches the last approved version', 'Le contenu correspond à la dernière version approuvée'],
+  c_recorded: ['Matches the hash you recorded', "Correspond à l'empreinte consignée"],
+  c_record: ['Record hash', 'Empreinte de la preuve'],
+  c_file: ['File', 'Fichier'],
+
+  cancel: ['Cancel', 'Annuler'],
+  close: ['Close', 'Fermer'],
+  delete: ['Delete', 'Supprimer'],
+  replace: ['Replace', 'Remplacer'],
+  replaceTitle: ['Replace the saved copy?', 'Remplacer la copie enregistrée?'],
+  replaceText: ['An assessment with the same id is already on this device. Importing replaces it.', "Une évaluation ayant le même identifiant se trouve déjà sur cet appareil. L'importation la remplacera."],
+  downloaded: ['Downloaded {name}', 'Téléchargé : {name}'],
+  copied: ['Copied', 'Copié'],
+  imported: ['Imported {name}', 'Importé : {name}'],
+  badJson: ['That file is not valid JSON.', "Ce fichier n'est pas un JSON valide."],
+  tooLarge: ['That file is too large.', 'Ce fichier est trop volumineux.'],
+  gone: ['That assessment is no longer on this device.', "Cette évaluation n'est plus sur cet appareil."],
+  badSaved: ['That saved assessment has problems', 'Cette évaluation enregistrée comporte des problèmes'],
+  problemsFramework: ['That framework file has problems', 'Ce fichier de cadre comporte des problèmes'],
+  problemsAssessment: ['That assessment file has problems', "Ce fichier d'évaluation comporte des problèmes"],
+  andMore: ['...and {n} more', '... et {n} de plus'],
+  storageFail: ['This browser is not keeping autosave data. Download the assessment before you close the tab.', "Ce navigateur ne conserve pas les données d'enregistrement automatique. Téléchargez l'évaluation avant de fermer l'onglet."],
+  otherTab: ['This assessment was changed in another tab or window. Keep it open in one place, or one copy will overwrite the other.', "Cette évaluation a été modifiée dans un autre onglet ou une autre fenêtre. Gardez-la ouverte à un seul endroit, sinon une copie écrasera l'autre."],
+  failed: ['Something went wrong: {msg}. Your assessment was saved, but download a copy before you go on.', 'Un problème est survenu : {msg}. Votre évaluation a été enregistrée, mais téléchargez une copie avant de continuer.']
+};
+
+const ERRORS = {
+  'That framework is already in this assessment': ['That framework is already in this assessment.', 'Ce cadre fait déjà partie de cette évaluation.'],
+  'Too many frameworks': ['Too many frameworks.', 'Trop de cadres.'],
+  'Too many entries': ['Too many entries.', "Trop d'entrées."],
+  'Name the information': ['Name the information.', 'Nommez le renseignement.'],
+  'Name the recipient': ['Name the recipient.', 'Nommez le destinataire.'],
+  'Describe the risk': ['Describe the risk.', 'Décrivez le risque.'],
+  'No such requirement': ['That requirement no longer exists.', "Cette exigence n'existe plus."],
+  'A risk for this requirement is already listed': ['A risk for this requirement is already listed.', 'Un risque est déjà inscrit pour cette exigence.'],
+  'Choose a decision before approving': ['Choose a decision before approving.', "Choisissez une décision avant d'approuver."],
+  'Name the privacy officer before approving': ['Name the privacy officer before approving.', "Nommez le responsable de la protection des renseignements personnels avant d'approuver."],
+  'Approve the current version first': ['Approve the current version first.', "Approuvez d'abord la version actuelle."]
+};
+
+function t(key, vars) {
+  const v = STR[key];
+  let s = v ? v[lang === 'fr' ? 1 : 0] : key;
+  if (vars) for (const k of Object.keys(vars)) s = s.split('{' + k + '}').join(String(vars[k]));
+  return s;
+}
+
+function tErr(message) {
+  const m = /^Nothing has changed since version (\d+)$/.exec(message || '');
+  if (m) return lang === 'fr' ? 'Rien n\'a changé depuis la version ' + m[1] + '.' : 'Nothing has changed since version ' + m[1] + '.';
+  const v = ERRORS[message];
+  return v ? v[lang === 'fr' ? 1 : 0] : message;
+}
+
+const lbl = (kind, value) => P.label(kind, value, lang);
+const tx = (obj) => P.L(obj, lang);
+
+const BUILTIN = (() => {
+  try {
+    return JSON.parse(document.getElementById('builtin-frameworks').textContent)
+      .map((p) => P.validateFramework(p))
+      .filter((r) => r.ok)
+      .map((r) => r.framework);
+  } catch (e) {
+    return [];
+  }
+})();
+
+function loadCustomPacks() {
+  try {
+    const v = JSON.parse(LS.get('piano.packs') || '[]');
+    return Array.isArray(v) ? v.map((p) => P.validateFramework(p)).filter((r) => r.ok).map((r) => r.framework) : [];
+  } catch (e) { return []; }
+}
+
+let customPacks = loadCustomPacks();
+const newDraft = { name: '', picks: new Set(BUILTIN.map((f) => f.id)) };
+
+function availablePacks() {
+  const ids = new Set(BUILTIN.map((f) => f.id));
+  return BUILTIN.concat(customPacks.filter((f) => !ids.has(f.id)));
+}
+
+const isCustom = (id) => !BUILTIN.some((f) => f.id === id);
+
+function createAssessment() {
+  const name = P.cleanText(newDraft.name, 200).trim();
+  if (!name) { toast(t('nameFirst'), 'error'); return; }
+  const picks = availablePacks().filter((f) => newDraft.picks.has(f.id));
+  if (!picks.length) { toast(t('pickOne'), 'error'); return; }
+  A = P.newAssessment({ frameworks: picks, name, lang, now: now(), custom: picks.filter((f) => isCustom(f.id)).map((f) => f.id) });
+  persist(A);
+  newDraft.name = '';
+  go('project');
+}
+
+async function importFramework(file) {
+  try {
+    const r = P.validateFramework(JSON.parse(await readFile(file, 2 * 1024 * 1024)));
+    if (!r.ok) { await errorList(t('problemsFramework'), r.errors); return; }
+    customPacks = customPacks.filter((f) => f.id !== r.framework.id).concat([r.framework]);
+    LS.set('piano.packs', JSON.stringify(customPacks));
+    newDraft.picks.add(r.framework.id);
+    toast(t('frameworkAdded', { name: tx(r.framework.title) }));
+    rerender();
+  } catch (e) {
+    toast(e instanceof SyntaxError ? t('badJson') : e.message, 'error');
+  }
+}
+
+async function importAssessment(file) {
+  try {
+    const r = P.sanitizeAssessment(JSON.parse(await readFile(file)));
+    if (!r.ok) { await errorList(t('problemsAssessment'), r.errors); return; }
+    if (loadIndex().some((x) => x.id === r.assessment.id)) {
+      const ok = await confirmDialog(t('replaceTitle'), t('replaceText'), t('replace'), 'danger');
+      if (!ok) return;
+    }
+    persist(r.assessment);
+    toast(t('imported', { name: r.assessment.project.name || t('untitled') }));
+    openAssessment(r.assessment.id);
+  } catch (e) {
+    toast(e instanceof SyntaxError ? t('badJson') : e.message, 'error');
+  }
+}
+
+function packOption(fw) {
+  const id = 'pick-' + fw.id;
+  const cb = h('input', { type: 'checkbox', id, checked: newDraft.picks.has(fw.id), onchange: (e) => { if (e.target.checked) newDraft.picks.add(fw.id); else newDraft.picks.delete(fw.id); } });
+  return h('label', { class: 'pack', for: id },
+    cb,
+    h('span', { class: 'pack-main' },
+      h('span', { class: 'pack-title' }, tx(fw.title)),
+      h('span', { class: 'pack-law muted small' }, tx(fw.law)),
+      h('span', { class: 'chips' }, chip(lbl('obligation', fw.obligation), 'ob ' + fw.obligation), chip(t('questions', { n: P.items(fw).length })), isCustom(fw.id) ? chip(t('customPack')) : null)));
+}
+
+function homeView() {
+  const idx = loadIndex();
+  const nameEl = h('input', { id: 'new-name', type: 'text', maxlength: 200, 'aria-label': t('projectName'), placeholder: t('projectName'), onkeydown: (e) => { if (e.key === 'Enter') { e.preventDefault(); createAssessment(); } } });
+  nameEl.value = newDraft.name;
+  nameEl.addEventListener('input', () => { newDraft.name = nameEl.value; });
+
+  const rows = idx.map((x) => h('tr', null,
+    h('td', null, h('strong', null, x.name || t('untitled'))),
+    h('td', null, x.org || ''),
+    h('td', null, statusChip(x.status)),
+    h('td', { class: 'muted small' }, x.updated ? new Date(x.updated).toLocaleString(lang === 'fr' ? 'fr-CA' : 'en-CA') : ''),
+    h('td', { class: 'right nowrap' },
+      btn(t('open'), { onclick: () => openAssessment(x.id) }),
+      btn('', { icon: 'download', label: t('downloadName', { name: x.name || t('untitled') }), kind: 'ghost', onclick: () => exportSaved(x.id) }),
+      btn('', { icon: 'trash', label: t('deleteName', { name: x.name || t('untitled') }), kind: 'ghost', onclick: () => deleteSaved(x) }))));
+
+  return h('div', { class: 'home stack' },
+    h('section', { class: 'card' },
+      h('h2', null, t('newTitle')),
+      h('p', { class: 'muted' }, t('chooseFrameworks')),
+      h('div', { class: 'packs' }, availablePacks().map(packOption)),
+      h('div', { class: 'rowline' }, h('div', { class: 'grow' }, nameEl), btn(t('create'), { kind: 'primary', icon: 'plus', onclick: createAssessment })),
+      h('div', { class: 'rowline small muted sub-row' }, h('span', { class: 'grow' }, t('frameworkFileHelp')), filePicker(t('importFramework'), importFramework, { kind: 'ghost' }))),
+    h('section', { class: 'card' },
+      h('div', { class: 'card-head' }, h('h2', null, t('saved')), filePicker(t('importAssessment'), importAssessment, { kind: 'ghost' })),
+      rows.length ? tableWrap([t('colAssessment'), t('colOrg'), t('colStatus'), t('colUpdated'), ''], rows) : h('p', { class: 'muted' }, t('nothingSaved'))),
+    h('p', { class: 'foot muted small' }, t('footer', { v: P.VERSION })));
+}
+
+function exportSaved(id) {
+  const raw = LS.get('piano.a.' + id);
+  if (!raw) { toast(t('gone'), 'error'); return; }
+  try {
+    const a = JSON.parse(raw);
+    download(P.slug(a.project && a.project.name) + '.assessment.json', 'application/json', JSON.stringify(a, null, 2) + '\n');
+  } catch (e) {
+    toast(t('gone'), 'error');
+  }
+}
+
+async function deleteSaved(x) {
+  const ok = await confirmDialog(t('deleteTitle'), t('deleteText', { name: x.name || t('untitled') }), t('delete'), 'danger');
+  if (!ok) return;
+  removeAssessment(x.id);
+  if (A && A.id === x.id) A = null;
+  rerender();
+}
+
+let addPick = '';
+
+function projectView() {
+  const p = A.project;
+  const present = new Set(A.frameworks.map((f) => f.id));
+  const options = availablePacks().filter((f) => !present.has(f.id));
+  if (!options.some((f) => f.id === addPick)) addPick = options.length ? options[0].id : '';
+
+  const fwRows = A.frameworks.map((f) => h('div', { class: 'fwrow' },
+    h('div', { class: 'grow' },
+      h('strong', null, tx(f.data.title)),
+      h('div', { class: 'muted small' }, tx(f.data.law)),
+      h('div', { class: 'chips' }, chip(lbl('obligation', f.data.obligation), 'ob ' + f.data.obligation), appliesChip(A, f.id), f.custom ? chip(t('customPack')) : null)),
+    btn('', { icon: 'trash', kind: 'ghost', label: t('removeName', { name: tx(f.data.title) }), onclick: async () => {
+      const ok = await confirmDialog(t('removeFrameworkTitle'), t('removeFrameworkText'), t('remove'), 'danger');
+      if (ok && act(() => P.removeFramework(A, f.id))) rerender();
+    } })));
+
+  return h('div', { class: 'stack' },
+    h('section', { class: 'card' }, h('h2', null, t('projectCard')),
+      h('div', { class: 'grid2' },
+        field(t('name'), input(p, 'name', { max: 200, label: t('projectName'), after: renderHeader })),
+        field(t('org'), input(p, 'org', { max: 200 })),
+        field(t('owner'), input(p, 'owner', { max: 200 })),
+        field(t('privacyOfficer'), input(p, 'privacyOfficer', { max: 200 })),
+        field(t('launch'), input(p, 'launch', { type: 'date', max: 10 }))),
+      h('div', { class: 'grid2' },
+        field(t('description'), area(p, 'description', { rows: 5, max: 20000, label: t('description') }), t('descriptionHint')),
+        field(t('purpose'), area(p, 'purpose', { rows: 5, max: 4000, label: t('purpose') }), t('purposeHint')))),
+    h('section', { class: 'card', id: 'frameworks' }, h('h2', null, t('frameworksCard')),
+      fwRows.length ? h('div', { class: 'rows' }, fwRows) : h('p', { class: 'muted' }, t('noFrameworks')),
+      options.length
+        ? h('div', { class: 'rowline' },
+          h('div', { class: 'grow' }, select(options.map((f) => [f.id, tx(f.title)]), addPick, (v) => { addPick = v; }, { label: t('addFramework') })),
+          btn(t('add'), { icon: 'plus', onclick: () => {
+            const fw = availablePacks().find((f) => f.id === addPick);
+            if (fw && act(() => P.addFramework(A, fw, isCustom(fw.id)))) rerender();
+          } }))
+        : h('p', { class: 'muted small' }, t('allAdded'))));
+}
+
+function screeningQuestion(f, s) {
+  const store = A.screening[f.id];
+  return h('div', { class: 'req' },
+    h('p', { class: 'req-q' }, tx(s.q)),
+    tx(s.help) ? h('p', { class: 'muted small' }, tx(s.help)) : null,
+    seg(P.SCREEN.map((v) => [v, lbl('screen', v)]), () => store[s.id], (v) => { store[s.id] = v; }, {
+      label: tx(s.q),
+      after: () => { put(document.getElementById('ap-' + f.id), appliesChip(A, f.id)); refreshStatus(); }
+    }));
+}
+
+function screeningView() {
+  if (!A.frameworks.length) return h('section', { class: 'card empty' }, h('p', null, t('noFrameworks')));
+  return h('div', { class: 'stack' }, A.frameworks.map((f) => h('section', { class: 'card' },
+    h('div', { class: 'card-head' }, h('h2', null, tx(f.data.title)), h('span', { class: 'chips' }, chip(lbl('obligation', f.data.obligation), 'ob ' + f.data.obligation), h('span', { id: 'ap-' + f.id }, appliesChip(A, f.id)))),
+    h('p', { class: 'muted small' }, tx(f.data.law)),
+    paras(tx(f.data.summary)),
+    h('p', { class: 'small rule' }, f.data.rule === 'all' ? t('ruleAll') : t('ruleAny')),
+    h('div', { class: 'reqs' }, f.data.screening.map((s) => screeningQuestion(f, s))),
+    tx(f.data.disclaimer) ? h('p', { class: 'muted small' }, tx(f.data.disclaimer)) : null)));
+}
+
+const dataDraft = { element: '', category: 'contact', sensitive: false, purpose: '', source: '', retention: '', location: '', access: '', recipients: '' };
+const transferDraft = { recipient: '', country: '' };
+
+function dataView() {
+  const p = A.project;
+  const d = dataDraft;
+  const add = () => {
+    if (act(() => P.addData(A, d))) {
+      Object.assign(d, { element: '', sensitive: false, purpose: '', source: '', retention: '', location: '', access: '', recipients: '' });
+      rerender('#d-element');
+    }
+  };
+  const enter = (e) => { if (e.key === 'Enter') { e.preventDefault(); add(); } };
+  const elementEl = input(d, 'element', { max: 200, id: 'd-element', placeholder: t('elementPlaceholder'), label: t('element') });
+  elementEl.addEventListener('keydown', enter);
+  const rows = A.data.map((x) => h('tr', null,
+    h('td', null, h('strong', null, x.element), x.source ? h('div', { class: 'muted small' }, t('source') + ': ' + x.source) : null),
+    h('td', null, lbl('category', x.category)),
+    h('td', null, x.sensitive ? chip(t('sensitive'), 'lvl high') : ''),
+    h('td', null, x.purpose),
+    h('td', null, x.retention),
+    h('td', null, x.location, x.access ? h('div', { class: 'muted small' }, t('access') + ': ' + x.access) : null),
+    h('td', null, x.recipients),
+    h('td', { class: 'right' }, btn('', { icon: 'trash', kind: 'ghost', label: t('removeName', { name: x.element }), onclick: () => { if (act(() => P.removeItem(A, 'data', x.id))) rerender(); } }))));
+  const sens = A.data.filter((x) => x.sensitive).length;
+  return h('div', { class: 'stack' },
+    h('section', { class: 'card' }, h('h2', null, t('proportionality')),
+      h('div', { class: 'grid3' },
+        field(t('people'), input(p, 'people', { max: 200, inputmode: 'numeric' })),
+        field(t('medium'), select([['', ''], ...P.MEDIUM.map((m) => [m, lbl('medium', m)])], p.medium, (v) => { p.medium = v; touch(); }, { label: t('medium') })),
+        field(t('storage'), area(p, 'storage', { rows: 2, max: 2000, label: t('storage') })))),
+    h('section', { class: 'card', id: 'inventory' },
+      h('div', { class: 'card-head' }, h('h2', null, t('inventory')), A.data.length ? chip(t('dataCount', { n: A.data.length, s: sens })) : null),
+      rows.length ? tableWrap([t('element'), t('category'), t('sensitive'), t('purpose'), t('retention'), t('location'), t('recipients'), ''], rows) : h('p', { class: 'muted' }, t('noData')),
+      h('div', { class: 'addform' },
+        h('div', { class: 'grid3' },
+          field(t('element'), elementEl),
+          field(t('category'), select(P.CATEGORIES.map((c) => [c, lbl('category', c)]), d.category, (v) => { d.category = v; }, { label: t('category') })),
+          h('label', { class: 'check field-check' }, h('input', { type: 'checkbox', checked: d.sensitive, onchange: (e) => { d.sensitive = e.target.checked; } }), h('span', null, t('sensitive')))),
+        h('div', { class: 'grid3' },
+          field(t('purpose'), input(d, 'purpose', { max: 200 })),
+          field(t('source'), input(d, 'source', { max: 200 })),
+          field(t('retention'), input(d, 'retention', { max: 200 })),
+          field(t('location'), input(d, 'location', { max: 200 })),
+          field(t('access'), input(d, 'access', { max: 200 })),
+          field(t('recipients'), input(d, 'recipients', { max: 200 }))),
+        h('div', { class: 'rowline end' }, btn(t('addData'), { kind: 'primary', icon: 'plus', onclick: add })))));
+}
+
+function transferCard(x) {
+  return h('article', { class: 'card sub' },
+    h('div', { class: 'card-head' },
+      h('h3', null, x.recipient + (x.country ? ', ' + x.country : '')),
+      btn('', { icon: 'trash', kind: 'ghost', label: t('removeName', { name: x.recipient }), onclick: () => { if (act(() => P.removeItem(A, 'transfers', x.id))) rerender(); } })),
+    h('div', { class: 'grid3' },
+      field(t('purpose'), input(x, 'purpose', { max: 200 })),
+      field(t('dataSent'), input(x, 'data', { max: 200 })),
+      field(t('sensitivity'), select(P.SENSITIVITY.map((v) => [v, lbl('sensitivity', v)]), x.sensitivity, (v) => { x.sensitivity = v; touch(); }, { label: t('sensitivity') }))),
+    h('div', { class: 'grid2' },
+      field(t('measures'), area(x, 'measures', { rows: 3, max: 2000, label: t('measures') })),
+      field(t('legal'), area(x, 'legal', { rows: 3, max: 2000, label: t('legal') }))),
+    h('div', { class: 'rowline' },
+      h('label', { class: 'check' }, h('input', { type: 'checkbox', checked: x.agreement, onchange: (e) => { x.agreement = e.target.checked; touch(); } }), h('span', null, t('agreement'))),
+      h('span', { class: 'spacer' }),
+      h('span', { class: 'lbl' }, t('conclusionLbl')),
+      seg([['yes', lbl('adequate', 'yes')], ['no', lbl('adequate', 'no')]], () => x.adequate, (v) => { x.adequate = v; }, { label: t('conclusionLbl') + ', ' + x.recipient })));
+}
+
+function transfersView() {
+  const has = A.frameworks.some((f) => f.id === 'law25-transfers');
+  if (!has) {
+    const fw = availablePacks().find((f) => f.id === 'law25-transfers');
+    return h('section', { class: 'card empty' }, h('p', null, t('transfersOff')),
+      fw ? btn(t('addThatFramework'), { kind: 'primary', icon: 'plus', onclick: () => { if (act(() => P.addFramework(A, fw, false))) rerender(); } }) : null);
+  }
+  const d = transferDraft;
+  const add = () => {
+    if (act(() => P.addTransfer(A, d))) {
+      Object.assign(d, { recipient: '', country: '' });
+      rerender('#t-recipient');
+    }
+  };
+  return h('div', { class: 'stack' },
+    h('section', { class: 'card' }, h('h2', null, t('transfersCard')),
+      h('div', { class: 'rowline' },
+        h('div', { class: 'grow' }, field(t('recipient'), input(d, 'recipient', { max: 200, id: 't-recipient' }))),
+        h('div', { class: 'grow' }, field(t('country'), input(d, 'country', { max: 200 }))),
+        btn(t('addTransfer'), { kind: 'primary', icon: 'plus', onclick: add }))),
+    A.transfers.length ? A.transfers.map(transferCard) : h('p', { class: 'muted' }, t('noTransfers')));
+}
+
+function riskAction(f, it) {
+  const ans = A.answers[f.id][it.id];
+  if (ans.status !== 'no' && ans.status !== 'partly') return null;
+  const existing = A.risks.find((r) => r.source === f.id + ':' + it.id);
+  if (existing) return chip(t('riskListed', { id: existing.id }), 'lvl medium');
+  return btn(t('addAsRisk'), { icon: 'flag', kind: 'sm', onclick: () => {
+    if (act(() => P.riskFromItem(A, f.id, it.id, lang))) { refreshRiskAction(f, it); refreshStatus(); }
+  } });
+}
+
+function refreshRiskAction(f, it) {
+  const el = document.getElementById('ra-' + f.id + '-' + it.id);
+  if (el) put(el, riskAction(f, it));
+}
+
+function refreshProgress(f) {
+  const el = document.getElementById('pg-' + f.id);
+  const pg = P.progress(A)[f.id];
+  if (el && pg) el.textContent = t('answered', { a: pg.answered, t: pg.total });
+}
+
+function requirementItem(f, it) {
+  const ans = A.answers[f.id][it.id];
+  const help = tx(it.help);
+  return h('div', { class: 'req', id: 'req-' + f.id + '-' + it.id },
+    h('p', { class: 'req-q' }, chip(tx(it.ref), 'ref'), ' ', tx(it.q)),
+    help ? h('details', { class: 'help' }, h('summary', null, t('guidance')), h('p', null, help)) : null,
+    h('div', { class: 'rowline' },
+      seg(P.ANSWERS.map((v) => [v, lbl('answer', v)]), () => ans.status, (v) => { ans.status = v; }, {
+        label: t('answerFor', { ref: tx(it.ref) }),
+        after: () => { refreshRiskAction(f, it); refreshProgress(f); refreshStatus(); }
+      }),
+      h('div', { class: 'grow' }, input(ans, 'note', { max: 2000, placeholder: t('notePlaceholder'), label: t('notePlaceholder') + ', ' + tx(it.ref) })),
+      h('span', { id: 'ra-' + f.id + '-' + it.id }, riskAction(f, it))));
+}
+
+function requirementsView() {
+  const prog = P.progress(A);
+  const scoped = A.frameworks.filter((f) => P.inScope(A, f.id));
+  const out = A.frameworks.filter((f) => !P.inScope(A, f.id));
+  if (!scoped.length) {
+    return h('section', { class: 'card empty' }, h('p', null, A.frameworks.length ? t('noneApplies') : t('noFrameworks')));
+  }
+  return h('div', { class: 'stack' },
+    scoped.map((f) => h('section', { class: 'card' },
+      h('div', { class: 'card-head' },
+        h('h2', null, tx(f.data.title)),
+        h('span', { class: 'chips' }, chip(lbl('obligation', f.data.obligation), 'ob ' + f.data.obligation), appliesChip(A, f.id), h('span', { class: 'chip', id: 'pg-' + f.id }, t('answered', { a: prog[f.id].answered, t: prog[f.id].total })))),
+      h('p', { class: 'muted small' }, tx(f.data.law)),
+      P.applicability(A, f.id) === 'unknown' ? h('p', { class: 'note' }, t('screeningOpen')) : null,
+      f.data.sections.map((s) => h('div', { class: 'section' }, h('h3', null, tx(s.title)), h('div', { class: 'reqs' }, s.items.map((it) => requirementItem(f, it))))))),
+    out.length ? h('p', { class: 'muted small' }, t('notApplicableList', { list: out.map((f) => tx(f.data.title)).join(', ') })) : null);
+}
+
+const riskDraft = { title: '', likelihood: '2', impact: '2', measures: '', owner: '', due: '' };
+
+function matrixGrid(residual) {
+  const grid = [[0, 0, 0], [0, 0, 0], [0, 0, 0]];
+  for (const r of A.risks) {
+    const l = residual ? r.residualLikelihood || r.likelihood : r.likelihood;
+    const i = residual ? r.residualImpact || r.impact : r.impact;
+    if (l && i) grid[3 - l][i - 1]++;
+  }
+  const cells = [h('span', { class: 'mx-corner' }, t('likelihood') + ' / ' + t('impact'))];
+  for (let j = 1; j <= 3; j++) cells.push(h('span', { class: 'mx-head' }, lbl('impact', j)));
+  grid.forEach((row, k) => {
+    const l = 3 - k;
+    cells.push(h('span', { class: 'mx-head' }, lbl('likelihood', l)));
+    row.forEach((n, j) => cells.push(h('span', { class: 'mx-cell ' + P.riskLevel(l * (j + 1)), 'aria-label': lbl('likelihood', l) + ', ' + lbl('impact', j + 1) + ': ' + n }, n ? String(n) : '')));
+  });
+  return h('div', { class: 'matrix-wrap' }, h('h3', null, residual ? t('after') : t('before')), h('div', { class: 'matrix' }, cells));
+}
+
+function refreshMatrix() {
+  const el = document.getElementById('matrix');
+  if (el) put(el, matrixGrid(false), matrixGrid(true));
+}
+
+const levelOptions = (kind, blank) => (blank ? [['', t('notRated')]] : []).concat([1, 2, 3].map((n) => [String(n), lbl(kind, n)]));
+
+function riskCard(r) {
+  const head = h('span', { class: 'chips', id: 'rk-' + r.id });
+  const paint = () => {
+    put(head,
+      chip(t('before') + ': ', 'plain'), levelChip(r.likelihood, r.impact),
+      chip(t('after') + ': ', 'plain'), r.residualLikelihood && r.residualImpact ? levelChip(r.residualLikelihood, r.residualImpact) : chip(t('notRated')));
+    refreshMatrix();
+  };
+  paint();
+  const lv = (key, kind, blank) => select(levelOptions(kind, blank), r[key] ? String(r[key]) : '', (v) => { r[key] = v ? Number(v) : 0; touch(); paint(); }, { label: (key.startsWith('residual') ? t('after') + ', ' : '') + t(kind) + ', ' + r.id });
+  const src = P.sourceLabel(A, r.source, lang);
+  return h('article', { class: 'card sub risk' },
+    h('div', { class: 'card-head' },
+      h('span', { class: 'chips' }, chip(r.id, 'ref'), src ? chip(t('fromRequirement', { ref: src })) : null),
+      head,
+      btn('', { icon: 'trash', kind: 'ghost', label: t('removeRisk', { id: r.id }), onclick: () => { if (act(() => P.removeItem(A, 'risks', r.id))) rerender(); } })),
+    field(t('riskTitle'), input(r, 'title', { max: 400, label: t('riskTitle') + ' ' + r.id })),
+    h('div', { class: 'grid4' },
+      field(t('likelihood'), lv('likelihood', 'likelihood', false)),
+      field(t('impact'), lv('impact', 'impact', false)),
+      field(t('after') + ': ' + t('likelihood').toLowerCase(), lv('residualLikelihood', 'likelihood', true)),
+      field(t('after') + ': ' + t('impact').toLowerCase(), lv('residualImpact', 'impact', true))),
+    field(t('riskMeasures'), area(r, 'measures', { rows: 2, max: 2000, label: t('riskMeasures') + ' ' + r.id })),
+    h('div', { class: 'grid3' },
+      field(t('riskOwner'), input(r, 'owner', { max: 200, label: t('riskOwner') + ' ' + r.id })),
+      field(t('due'), input(r, 'due', { type: 'date', max: 10, label: t('due') + ' ' + r.id })),
+      field(t('status'), select(P.RISK_STATUS.map((v) => [v, lbl('riskStatus', v)]), r.status, (v) => { r.status = v; touch(); }, { label: t('status') + ' ' + r.id }))));
+}
+
+function risksView() {
+  const d = riskDraft;
+  const add = () => {
+    const ok = act(() => P.addRisk(A, { title: d.title, likelihood: Number(d.likelihood), impact: Number(d.impact), measures: d.measures, owner: d.owner, due: d.due }));
+    if (ok) {
+      Object.assign(d, { title: '', measures: '', owner: '', due: '' });
+      rerender('#r-title');
+    }
+  };
+  return h('div', { class: 'stack' },
+    A.risks.length ? h('section', { class: 'card' }, h('h2', null, t('matrix')), h('div', { class: 'matrices', id: 'matrix' }, matrixGrid(false), matrixGrid(true))) : null,
+    A.risks.length ? A.risks.map(riskCard) : h('section', { class: 'card' }, h('p', { class: 'muted' }, t('noRisks'))),
+    h('section', { class: 'card' }, h('h2', null, t('addRisk')),
+      field(t('riskTitle'), input(d, 'title', { max: 400, id: 'r-title' })),
+      h('div', { class: 'grid4' },
+        field(t('likelihood'), select(levelOptions('likelihood', false), d.likelihood, (v) => { d.likelihood = v; }, { label: t('likelihood') })),
+        field(t('impact'), select(levelOptions('impact', false), d.impact, (v) => { d.impact = v; }, { label: t('impact') })),
+        field(t('riskOwner'), input(d, 'owner', { max: 200 })),
+        field(t('due'), input(d, 'due', { type: 'date', max: 10 }))),
+      field(t('riskMeasures'), area(d, 'measures', { rows: 2, max: 2000, label: t('riskMeasures') })),
+      h('div', { class: 'rowline end' }, btn(t('addRisk'), { kind: 'primary', icon: 'plus', onclick: add }))));
+}
+
+function approvalStatusText() {
+  const st = P.status(A);
+  const last = P.lastRevision(A);
+  if (st === 'draft') return t('statusDraft');
+  if (st === 'approved') return t('statusApproved', { n: last.n, date: last.at.slice(0, 10) });
+  return t('statusChanged', { n: last.n });
+}
+
+async function approveNow() {
+  const n = A.revisions.length + 1;
+  const missing = P.readiness(A).filter((r) => !r.ok).map((r) => t('r_' + r.key));
+  const body = h('div', { class: 'stack' },
+    h('p', null, t('approveText', { n })),
+    missing.length ? h('div', null, h('p', { class: 'strong' }, t('stillOpen')), h('ul', null, missing.map((m) => h('li', null, m)))) : null);
+  const ok = await openDialog(t('approveTitle', { n }), body, [{ label: t('cancel'), value: false }, { label: t('approve'), value: true, kind: 'primary' }]);
+  if (ok !== true) return;
+  const entry = act(() => P.approve(A, now()));
+  if (entry && entry.n) {
+    toast(t('approvedToast', { n: entry.n }));
+    rerender();
+  }
+}
+
+function conclusionView() {
+  const c = A.conclusion;
+  const ready = P.readiness(A);
+  const st = P.status(A);
+  const history = A.revisions.slice().reverse().map((r) => h('tr', null,
+    h('td', null, String(r.n)), h('td', null, r.at.slice(0, 16).replace('T', ' ') + ' UTC'), h('td', null, lbl('decision', r.decision)), h('td', null, r.by), h('td', null, h('code', null, r.hash.slice(0, 16)))));
+  return h('div', { class: 'conclusion' },
+    h('div', { class: 'stack' },
+      h('section', { class: 'card' }, h('h2', null, t('summary')),
+        area(c, 'summary', { rows: 6, max: 20000, label: t('summary') }),
+        h('div', { class: 'rowline gap-top' }, h('span', { class: 'lbl' }, t('decision')),
+          seg(P.DECISIONS.map((v) => [v, lbl('decision', v)]), () => c.decision, (v) => { c.decision = v; }, { label: t('decision') })),
+        h('div', { class: 'grid2 gap-top' },
+          field(t('conditions'), area(c, 'conditions', { rows: 3, max: 20000, label: t('conditions') })),
+          field(t('reviewDate'), input(c, 'reviewDate', { type: 'date', max: 10, label: t('reviewDate') })))),
+      h('section', { class: 'card' }, h('h2', null, t('approvalsCard')),
+        A.approvals.map((x) => h('div', { class: 'grid2 tight' },
+          field(lbl('role', x.role), input(x, 'name', { max: 200, label: lbl('role', x.role) })),
+          field(t('date'), input(x, 'date', { type: 'date', max: 10, label: lbl('role', x.role) + ', ' + t('date') }))))),
+      history.length ? h('section', { class: 'card' }, h('h2', null, t('history')),
+        tableWrap([t('version'), t('date'), t('decision'), t('approvedBy'), 'SHA-256'], history)) : null),
+    h('aside', { class: 'side stack' },
+      h('section', { class: 'card' }, h('h2', null, t('readinessCard')),
+        h('ul', { class: 'ready' }, ready.map((r) => h('li', { class: r.ok ? 'ok' : 'todo' }, icon(r.ok ? 'check' : 'circle', 14), t('r_' + r.key))))),
+      h('section', { class: 'card' }, h('h2', null, t('approveCard')),
+        h('p', { class: st === 'changed' ? 'warn' : 'muted' }, approvalStatusText()),
+        btn(t('approveBtn', { n: A.revisions.length + 1 }), { kind: 'primary', icon: 'lock', disabled: st === 'approved', onclick: approveNow }))));
+}
+
+function hashRow(label, value) {
+  return h('div', { class: 'hashrow' }, h('span', { class: 'lbl' }, label),
+    h('div', { class: 'hashval' }, h('code', null, value), btn('', { icon: 'copy', kind: 'ghost sm', label: t('copyName', { name: label }), onclick: () => copyText(value) })));
+}
+
+function printReport() {
+  const f = document.getElementById('report-frame');
+  try {
+    f.contentWindow.focus();
+    f.contentWindow.print();
+  } catch (e) {
+    toast(t('printFailed'), 'error');
+  }
+}
+
+function exportList() {
+  const base = P.slug(A.project.name);
+  const rl = A.lang;
+  const approved = P.status(A) === 'approved';
+  return [
+    [t('bundle'), true, true, () => download(base + '-pia.zip', 'application/zip', P.buildBundle(A, rl, now()))],
+    [t('reportHtml'), false, true, () => download(base + '-pia-' + rl + '.html', 'text/html', P.renderReportHtml(A, rl, { verify: true }))],
+    [t('reportMd'), false, true, () => download(base + '-pia-' + rl + '.md', 'text/markdown', P.renderReportMarkdown(A, rl))],
+    [t('risksCsv'), false, true, () => download(base + '-risks.csv', 'text/csv', P.risksCsv(A, rl))],
+    [t('dataCsv'), false, true, () => download(base + '-data-inventory.csv', 'text/csv', P.dataCsv(A))],
+    [t('recordJson'), false, approved, () => download(base + '-record.json', 'application/json', P.recordFile(A))],
+    [t('assessmentJson'), false, true, () => download(base + '.assessment.json', 'application/json', JSON.stringify(A, null, 2) + '\n')]
+  ];
+}
+
+function reportView() {
+  const last = P.lastRevision(A);
+  const approved = P.status(A) === 'approved';
+  const frame = h('iframe', { class: 'report-frame', id: 'report-frame', title: t('previewTitle'), sandbox: 'allow-same-origin allow-modals', srcdoc: P.renderReportHtml(A, A.lang, { verify: true }) });
+  return h('div', { class: 'report' },
+    h('div', { class: 'report-main' }, frame),
+    h('aside', { class: 'report-side stack' },
+      h('section', { class: 'card' },
+        field(t('reportLang'), select([['en', t('english')], ['fr', t('french')]], A.lang, (v) => { A.lang = v; touch(); rerender(); }, { label: t('reportLang'), id: 'report-lang' }))),
+      h('section', { class: 'card' }, h('h2', null, t('exportCard')),
+        h('div', { class: 'exports' },
+          exportList().map(([label, primary, on, fn]) => btn(label, { icon: 'download', kind: primary ? 'primary' : '', disabled: !on, onclick: fn })),
+          btn(t('print'), { icon: 'print', onclick: printReport })),
+        approved ? null : h('p', { class: 'muted small' }, t('recordLater'))),
+      h('section', { class: 'card' }, h('h2', null, t('hashesCard')),
+        h('p', { class: P.status(A) === 'changed' ? 'warn' : 'muted' }, approvalStatusText()),
+        last ? hashRow(t('versionHash', { n: last.n }), last.hash) : null,
+        hashRow(t('contentHash'), P.contentHash(A)),
+        h('p', { class: 'muted small' }, t('hashAdvice')))));
+}
+
+function checksCard(title, checks) {
+  const ok = checks.every((c) => c.ok);
+  return h('section', { class: 'card' },
+    h('h2', { class: ok ? 'okh' : 'badh' }, icon(ok ? 'check' : 'x', 18), title),
+    h('ul', { class: 'checks' }, checks.map((c) => h('li', { class: 'ck ' + (c.ok ? 'ok' : 'bad') },
+      icon(c.ok ? 'check' : 'x', 16), h('div', null, h('strong', null, c.name), c.detail ? h('div', { class: 'muted small' }, c.detail) : null)))));
+}
+
+function recordedValue() {
+  const el = document.getElementById('expect-hash');
+  return el ? el.value.trim() : '';
+}
+
+async function verifyFile(file, out) {
+  out.replaceChildren();
+  try {
+    const obj = JSON.parse(await readFile(file));
+    if (obj && obj.schema === P.ASSESSMENT_SCHEMA) {
+      const r = P.sanitizeAssessment(obj);
+      if (!r.ok) { out.append(checksCard(t('cantRead'), [{ name: t('c_file'), ok: false, detail: r.errors.slice(0, 6).join('; ') }])); return; }
+      const a = r.assessment;
+      const checks = P.verifyAssessment(a).checks.map((c) => ({ name: t('c_' + c.key), ok: c.ok, detail: c.detail }));
+      const rec = recordedValue();
+      if (rec) {
+        const m = P.matchesRecorded(a, rec);
+        checks.push({ name: t('c_recorded'), ok: m.ok, detail: m.detail });
+      }
+      out.append(
+        h('section', { class: 'card' }, h('h2', null, a.project.name || t('untitled')),
+          h('p', { class: 'muted' }, [a.project.org, lbl('status', P.status(a)), a.frameworks.map((f) => tx(f.data.title)).join(', ')].filter(Boolean).join(' ' + String.fromCharCode(183) + ' ')),
+          loadIndex().some((x) => x.id === a.id) ? null : btn(t('addToDevice'), { icon: 'plus', onclick: () => { persist(a); toast(t('added')); } })),
+        checksCard(checks.every((c) => c.ok) ? t('allPassed') : t('someFailed'), checks));
+    } else if (obj && obj.record && typeof obj.record === 'object' && typeof obj.sha256 === 'string') {
+      let again = '';
+      try { again = P.sha256Hex(P.canonical(obj.record)); } catch (e) { again = ''; }
+      const ok = again === obj.sha256;
+      const checks = [{ name: t('c_record'), ok, detail: ok ? again : obj.sha256.slice(0, 16) + ' / ' + again.slice(0, 16) }];
+      const rec = recordedValue().toLowerCase();
+      if (rec) {
+        const v = obj.record.version || {};
+        const hit = rec === v.hash || rec === v.contentHash;
+        checks.push({ name: t('c_recorded'), ok: ok && hit, detail: hit ? 'version ' + v.n : '' });
+      }
+      out.append(checksCard(ok ? t('recordOk') : t('recordBad'), checks), h('p', { class: 'muted' }, t('recordOnly')));
+    } else {
+      out.append(checksCard(t('notPiano'), [{ name: t('c_file'), ok: false, detail: '' }]));
+    }
+  } catch (e) {
+    out.append(checksCard(t('cantRead'), [{ name: t('c_file'), ok: false, detail: e instanceof SyntaxError ? t('badJson') : e.message }]));
+  }
+}
+
+function verifyView() {
+  const out = h('div', { class: 'stack', id: 'verify-out' });
+  const pick = (file) => verifyFile(file, out);
+  const zone = h('section', { class: 'card drop' },
+    h('h2', null, t('verifyTitle')),
+    h('p', { class: 'muted' }, t('verifyText')),
+    h('div', { class: 'hashin' }, field(t('recordedHash'), h('input', { id: 'expect-hash', type: 'text', maxlength: 64, placeholder: t('recordedPlaceholder'), 'aria-label': t('recordedHash'), spellcheck: 'false' }))),
+    filePicker(t('chooseFile'), pick, { kind: 'primary' }));
+  zone.addEventListener('dragover', (e) => e.preventDefault());
+  zone.addEventListener('drop', (e) => {
+    e.preventDefault();
+    const f = e.dataTransfer && e.dataTransfer.files[0];
+    if (f) pick(f);
+  });
+  return h('div', { class: 'verify stack' }, zone, out);
+}
+
+const $app = document.getElementById('app');
+let $header;
+let $tabs;
+let $main;
+
+const VIEWS = ['project', 'screening', 'data', 'requirements', 'transfers', 'risks', 'conclusion', 'report'];
+const TAB_KEYS = { project: 'tabProject', screening: 'tabScreening', data: 'tabData', requirements: 'tabRequirements', transfers: 'tabTransfers', risks: 'tabRisks', conclusion: 'tabConclusion', report: 'tabReport' };
+
+function initPrefs() {
+  const savedTheme = LS.get('piano.theme');
+  theme = savedTheme === 'light' || savedTheme === 'dark' ? savedTheme : (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+  const savedLang = LS.get('piano.lang');
+  lang = savedLang === 'fr' || savedLang === 'en' ? savedLang : (String(navigator.language || '').toLowerCase().startsWith('fr') ? 'fr' : 'en');
+  document.documentElement.dataset.theme = theme;
+  document.documentElement.lang = lang;
+}
+
+function toggleTheme() {
+  theme = theme === 'dark' ? 'light' : 'dark';
+  document.documentElement.dataset.theme = theme;
+  LS.set('piano.theme', theme);
+  renderHeader();
+}
+
+function toggleLang() {
+  lang = lang === 'fr' ? 'en' : 'fr';
+  document.documentElement.lang = lang;
+  LS.set('piano.lang', lang);
+  render(false);
+}
+
+function go(v) {
+  view = v;
+  render(true);
+}
+
+function toHome() {
+  saveNow();
+  A = null;
+  view = 'home';
+  render(true);
+}
+
+async function openAssessment(id) {
+  const raw = LS.get('piano.a.' + id);
+  if (!raw) { toast(t('gone'), 'error'); return; }
+  let r;
+  try { r = P.sanitizeAssessment(JSON.parse(raw)); } catch (e) { r = { ok: false, errors: [t('badJson')] }; }
+  if (!r.ok) { await errorList(t('badSaved'), r.errors); return; }
+  A = r.assessment;
+  view = P.status(A) === 'approved' ? 'report' : 'project';
+  render(true);
+}
+
+function inAssessment() {
+  return !!A && VIEWS.includes(view);
+}
+
+function renderHeader() {
+  const inside = inAssessment();
+  put($header,
+    h('button', { type: 'button', class: 'brand', onclick: toHome, 'aria-label': t('home') }, h('span', { class: 'logo' }, icon('logo', 20)), h('span', null, 'PIAno')),
+    inside ? h('div', { class: 'ex' }, h('span', { class: 'ex-name' }, A.project.name || t('untitled')), statusChip(P.status(A))) : null,
+    h('span', { class: 'spacer' }),
+    btn(t('langButton'), { icon: 'globe', kind: 'ghost', label: t('langLabel'), onclick: toggleLang }),
+    btn(t('verify'), { icon: 'shield', kind: 'ghost', label: t('verify'), onclick: () => go('verify') }),
+    btn('', { icon: theme === 'dark' ? 'sun' : 'moon', kind: 'ghost', label: theme === 'dark' ? t('toLight') : t('toDark'), onclick: toggleTheme }));
+}
+
+function tabBadge(v) {
+  if (v === 'data') return A.data.length ? String(A.data.length) : '';
+  if (v === 'transfers') return A.transfers.length ? String(A.transfers.length) : '';
+  if (v === 'risks') return A.risks.length ? String(A.risks.length) : '';
+  if (v === 'requirements') {
+    const prog = P.progress(A);
+    let a = 0;
+    let tt = 0;
+    for (const f of A.frameworks) if (P.inScope(A, f.id)) { a += prog[f.id].answered; tt += prog[f.id].total; }
+    return tt ? a + '/' + tt : '';
+  }
+  return '';
+}
+
+function tabKey(e) {
+  if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+  const tabs = Array.from($tabs.querySelectorAll('[role=tab]'));
+  const i = tabs.indexOf(e.currentTarget);
+  const next = tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length];
+  if (next) { e.preventDefault(); next.click(); }
+}
+
+function renderTabs() {
+  if (!inAssessment()) { $tabs.hidden = true; $tabs.replaceChildren(); return; }
+  $tabs.hidden = false;
+  put($tabs, VIEWS.map((v) => {
+    const badge = tabBadge(v);
+    return h('button', {
+      type: 'button', role: 'tab', class: 'tab' + (view === v ? ' on' : ''), 'aria-selected': view === v ? 'true' : 'false', tabindex: view === v ? '0' : '-1',
+      onclick: () => go(v), onkeydown: tabKey
+    }, t(TAB_KEYS[v]), badge ? h('span', { class: 'badge' }, badge) : null);
+  }));
+}
+
+function refreshStatus() {
+  if (!inAssessment()) return;
+  const focusTab = document.activeElement && document.activeElement.getAttribute && document.activeElement.getAttribute('role') === 'tab';
+  renderHeader();
+  renderTabs();
+  if (focusTab) { const tb = $tabs.querySelector('[aria-selected="true"]'); if (tb) tb.focus(); }
+}
+
+function render(top) {
+  const y = window.scrollY;
+  const active = document.activeElement;
+  const fromTab = !!(active && active.getAttribute && active.getAttribute('role') === 'tab');
+  document.title = (inAssessment() ? (A.project.name || t('untitled')) + ' - ' : '') + 'PIAno';
+  renderHeader();
+  renderTabs();
+  let node;
+  if (view === 'verify') node = verifyView();
+  else if (!inAssessment()) { view = 'home'; node = homeView(); }
+  else node = { project: projectView, screening: screeningView, data: dataView, requirements: requirementsView, transfers: transfersView, risks: risksView, conclusion: conclusionView, report: reportView }[view]();
+  $main.replaceChildren(node);
+  window.scrollTo(0, top ? 0 : y);
+  if (top) {
+    const tab = fromTab ? $tabs.querySelector('[aria-selected="true"]') : null;
+    if (tab) tab.focus();
+    else $main.focus({ preventScroll: true });
+  }
+}
+
+function rerender(focusSel) {
+  render(false);
+  if (focusSel) {
+    const el = document.querySelector(focusSel);
+    if (el) el.focus();
+  }
+}
+
+function init() {
+  initPrefs();
+  $header = h('header', { class: 'top' });
+  $tabs = h('nav', { class: 'tabs', role: 'tablist', 'aria-label': t('tabsLabel') });
+  $main = h('main', { id: 'main', tabindex: '-1' });
+  $app.append($header, $tabs, $main, h('div', { id: 'toasts', 'aria-live': 'polite' }));
+  window.addEventListener('beforeunload', saveNow);
+  const failed = (msg) => {
+    try { saveNow(); } catch (err) { /* the message below still matters */ }
+    toast(t('failed', { msg: msg || '?' }), 'error');
+  };
+  window.addEventListener('error', (e) => failed(e.message));
+  window.addEventListener('unhandledrejection', (e) => failed(e.reason && e.reason.message));
+  window.addEventListener('storage', (e) => {
+    if (A && e.key === 'piano.a.' + A.id && e.newValue !== null) toast(t('otherTab'), 'error');
+  });
+  render(true);
+}
+
+init();
+
+})();
+</script>
+</body>
+</html>
