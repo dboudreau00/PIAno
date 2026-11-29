@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" width="96" height="96" role="img" aria-label="PIAno">
+  <rect width="96" height="96" rx="20" fill="#0e1116"/>
+  <rect x="16" y="22" width="64" height="52" rx="4" fill="none" stroke="#34c3b0" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M32 22v52M48 22v52M64 22v52" fill="none" stroke="#34c3b0" stroke-width="4"/>
+  <path d="M26.5 22h11v29h-11zM42.5 22h11v29h-11zM58.5 22h11v29h-11z" fill="#34c3b0"/>
+</svg>
