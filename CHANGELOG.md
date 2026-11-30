@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.5.1 - 2026-11-29
 
 - Removed the keyboard strip under the header and the row of small keys on the
   Requirements tab. The answered count stays. In the ivory theme the open tab
