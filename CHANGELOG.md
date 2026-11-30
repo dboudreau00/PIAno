@@ -1,6 +1,9 @@
 # Changelog
 
-## Unreleased
+## 0.5.0 - 2026-11-29
+
+The piano look. Assessment, framework and record formats are unchanged, so
+files from 0.4.4 open and verify as before.
 
 - A piano look: a black lacquer header with a keyboard along its edge, the
   open tab drawn as a lit key, a serif wordmark and headings, and ivory and

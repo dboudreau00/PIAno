@@ -79,7 +79,7 @@ only while the assessment is approved:
 {
   "record": {
     "schema": "piano.record/1",
-    "tool": { "name": "piano", "version": "0.4.4" },
+    "tool": { "name": "piano", "version": "0.5.0" },
     "assessment": { "id": "...", "name": "...", "organization": "..." },
     "version": { "n": 1, "approvedAt": "...", "decision": "...", "approvedBy": "...", "contentHash": "...", "hash": "..." },
     "frameworks": [{ "id": "law25-systems", "version": "1.0.0", "sha256": "...", "custom": false, "applies": "applies" }],
