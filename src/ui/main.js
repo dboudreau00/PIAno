@@ -142,7 +142,7 @@ function init() {
   $header = h('header', { class: 'top' });
   $tabs = h('nav', { class: 'tabs', role: 'tablist', 'aria-label': t('tabsLabel') });
   $main = h('main', { id: 'main', tabindex: '-1' });
-  const chrome = h('div', { class: 'chrome' }, $header, $tabs, h('div', { class: 'keys', 'aria-hidden': 'true' }));
+  const chrome = h('div', { class: 'chrome' }, $header, $tabs);
   $app.append(chrome, $main, h('div', { id: 'toasts', 'aria-live': 'polite' }));
   const fit = () => document.documentElement.style.setProperty('--chrome', chrome.offsetHeight + 'px');
   if (window.ResizeObserver) new ResizeObserver(fit).observe(chrome);

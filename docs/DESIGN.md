@@ -112,10 +112,12 @@ needed.
 
 ## The look
 
-The interface is drawn as a piano, in black and white. The header is black
-lacquer in both themes, with a keyboard along its lower edge drawn by one
-inline SVG pattern, and the open tab is the lit key above it. The themes are
-ivory and ebony. No meaning rests on hue alone: a pressed answer
+The interface takes its look from a piano, in black and white. The header is
+black lacquer in both themes, and the open tab stands out in ivory: in the
+ivory theme it runs into the page like a folder tab. The themes are ivory and
+ebony. A keyboard strip under the header and a row of small keys for answered
+questions were tried in 0.5.0 and taken out: they were ornament, and the
+answered count already says the same thing. No meaning rests on hue alone: a pressed answer
 inverts like a key and keeps a small dot for Yes, Partly or No, status chips
 use the same dots next to their words, and the risk matrices are shaded in
 grays from ivory to ebony. Headings use the system's serif (Palatino on

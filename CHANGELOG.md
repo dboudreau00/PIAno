@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- Removed the keyboard strip under the header and the row of small keys on the
+  Requirements tab. The answered count stays. In the ivory theme the open tab
+  now runs into the page.
+
 ## 0.5.0 - 2026-11-29
 
 The piano look. Assessment, framework and record formats are unchanged, so
