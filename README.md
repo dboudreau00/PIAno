@@ -19,7 +19,7 @@
 </p>
 
 <p align="center">
-  <img src="docs/screenshots/05-requirements.png" width="900" alt="The PIAno Requirements tab under its black header and keyboard edge: the Quebec Law 25 questions with their section references, a row of small keys that fills as questions are answered, Yes, Partly, No and N.A. answers, notes, and a button that turns a gap into a risk">
+  <img src="docs/screenshots/05-requirements.png" width="900" alt="The PIAno Requirements tab under its black header: the Quebec Law 25 questions with their section references, Yes, Partly, No and N.A. answers, notes, and a button that turns a gap into a risk">
 </p>
 
 <p align="center"><a href="README.fr.md">Lire en français</a></p>
@@ -121,13 +121,11 @@ page or the Report tab to keep it or move it to another machine.
 
 ## A tour
 
-The interface is built like a piano. A black lacquer header carries a keyboard
-along its lower edge, and the open tab is the key that is lit. Pressed answers
-invert like keys, with a small dot for Yes, Partly or No. Framework packs are
-drawn as keys, each framework fills a row of small keys as its questions are
-answered, and the risk matrices are shaded from ivory to ebony. There are two
-themes, ivory and ebony, and apart from those dots the page is black and
-white.
+The interface takes its look from a piano. The header is black lacquer in both
+themes, and the open tab stands out in ivory. Pressed answers invert like keys,
+with a small dot for Yes, Partly or No. Framework packs are drawn as keys, and
+the risk matrices are shaded from ivory to ebony. There are two themes, ivory
+and ebony, and apart from those dots the page is black and white.
 
 <table>
   <tr>

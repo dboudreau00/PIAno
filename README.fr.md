@@ -18,7 +18,7 @@
 </p>
 
 <p align="center">
-  <img src="docs/screenshots/10-requirements-fr.png" width="900" alt="L'onglet Exigences de PIAno en français, sous l'en-tête noir et son clavier : les questions de la Loi 25 avec leurs articles, une rangée de petites touches qui se remplit au fil des réponses, les réponses Oui, En partie, Non et S. O., les notes et un bouton qui transforme un écart en risque">
+  <img src="docs/screenshots/10-requirements-fr.png" width="900" alt="L'onglet Exigences de PIAno en français, sous l'en-tête noir : les questions de la Loi 25 avec leurs articles, les réponses Oui, En partie, Non et S. O., les notes et un bouton qui transforme un écart en risque">
 </p>
 
 <p align="center"><a href="README.md">Read in English</a></p>
@@ -44,14 +44,12 @@
 Le guide complet, avec les captures d'écran, est en anglais dans
 [README.md](README.md). Cette page en reprend l'essentiel.
 
-L'interface est construite comme un piano. Un en-tête en laque noire porte un
-clavier sur son bord inférieur, et l'onglet ouvert est la touche allumée. Une
-réponse choisie s'inverse comme une touche enfoncée, avec un petit point pour
-Oui, En partie ou Non. Les cadres sont dessinés comme des touches, chaque cadre
-remplit une rangée de petites touches à mesure que ses questions reçoivent une
-réponse, et les matrices de risques vont de l'ivoire à l'ébène. Il y a deux
-thèmes, ivoire et ébène, et en dehors de ces points la page est en noir et
-blanc.
+L'interface s'inspire du piano. L'en-tête est en laque noire dans les deux
+thèmes, et l'onglet ouvert ressort en ivoire. Une réponse choisie s'inverse
+comme une touche enfoncée, avec un petit point pour Oui, En partie ou Non. Les
+cadres sont dessinés comme des touches, et les matrices de risques vont de
+l'ivoire à l'ébène. Il y a deux thèmes, ivoire et ébène, et en dehors de ces
+points la page est en noir et blanc.
 
 ## Pourquoi
 

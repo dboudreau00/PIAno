@@ -34,7 +34,7 @@ code{font:12px var(--mono);word-break:break-all}
 .warn{color:var(--warn)}
 .gap-top{margin-top:14px}
 
-/* The fallboard: black lacquer in both themes, with a keyboard along its lower edge */
+/* The header is black lacquer in both themes */
 .chrome{position:sticky;top:0;z-index:20;background:var(--lacquer);color:var(--lac-text)}
 .top{display:flex;align-items:center;gap:10px;padding:12px 28px 10px}
 .brand{display:flex;align-items:center;gap:10px;border:0;background:none;color:var(--lac-text);font:600 22px/1 var(--serif);letter-spacing:.01em;cursor:pointer;padding:4px 6px;border-radius:6px}
@@ -54,10 +54,10 @@ code{font:12px var(--mono);word-break:break-all}
 .tab{display:inline-flex;align-items:center;gap:8px;border:0;background:none;padding:10px 16px 11px;color:var(--lac-muted);cursor:pointer;white-space:nowrap;border-radius:8px 8px 0 0;font-weight:500;transition:background-color .12s,color .12s}
 .tab:hover{color:var(--lac-text);background:var(--lac-2)}
 .tab.on,.tab.on:hover{background:var(--ivory);color:var(--ebony)}
+:root[data-theme=light] .tab.on{background:var(--bg)}
 .tab.on:focus-visible{outline-color:var(--ivory);outline-offset:-4px;box-shadow:inset 0 0 0 2px var(--ebony)}
 .badge{font-size:11px;line-height:18px;padding:0 7px;border-radius:999px;background:var(--lac-2);color:var(--lac-muted);border:1px solid var(--lac-line);font-variant-numeric:tabular-nums}
 .tab.on .badge{background:var(--ebony);color:var(--ivory);border-color:var(--ebony)}
-.keys{height:26px;border-bottom:1px solid #a9a397;background:var(--ivory) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='112' height='26'%3E%3Cg fill='%23a9a397'%3E%3Crect x='15' width='1' height='26'/%3E%3Crect x='31' width='1' height='26'/%3E%3Crect x='47' width='1' height='26'/%3E%3Crect x='63' width='1' height='26'/%3E%3Crect x='79' width='1' height='26'/%3E%3Crect x='95' width='1' height='26'/%3E%3Crect x='111' width='1' height='26'/%3E%3C/g%3E%3Cg fill='%230c0c0d'%3E%3Crect x='11' y='-3' width='10' height='19' rx='2'/%3E%3Crect x='27' y='-3' width='10' height='19' rx='2'/%3E%3Crect x='59' y='-3' width='10' height='19' rx='2'/%3E%3Crect x='75' y='-3' width='10' height='19' rx='2'/%3E%3Crect x='91' y='-3' width='10' height='19' rx='2'/%3E%3C/g%3E%3C/svg%3E") repeat-x 28px 0}
 #main{max-width:1320px;margin:0 auto;padding:28px;outline:none}
 
 .stack{display:flex;flex-direction:column;gap:16px}
@@ -143,10 +143,6 @@ code{font:12px var(--mono);word-break:break-all}
 .fwrow{display:flex;gap:10px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--line)}
 .fwrow .chips{margin-top:6px}
 
-/* Answered questions fill a row of small keys */
-.keybar{display:flex;gap:2px;height:20px;margin:-2px 0 12px;max-width:100%}
-.keybar .k{flex:1;max-width:14px;min-width:3px;border:1px solid var(--line2);border-top:0;border-radius:0 0 3px 3px;background:var(--panel2)}
-.keybar .k.on{background:var(--ink);border-color:var(--ink)}
 .section{margin-top:4px}
 .reqs{display:flex;flex-direction:column}
 .req{padding:16px 0;border-bottom:1px solid var(--line)}
@@ -216,7 +212,6 @@ h2.badh .i{color:var(--bad)}
   #main{padding:14px}
   .top{padding:10px 14px 8px;gap:6px}
   .tabs{padding:4px 10px 0}
-  .keys{background-position:10px 0}
   .packs{grid-template-columns:1fr}
 }
 @media (max-width:560px){
@@ -2071,17 +2066,10 @@ function refreshRiskAction(f, it) {
   if (el) put(el, riskAction(f, it));
 }
 
-function keybar(f, pg) {
-  return h('div', { class: 'keybar', id: 'kb-' + f.id, 'aria-hidden': 'true' },
-    Array.from({ length: pg.total }, (_, i) => h('span', { class: 'k' + (i < pg.answered ? ' on' : '') })));
-}
-
 function refreshProgress(f) {
   const el = document.getElementById('pg-' + f.id);
   const pg = P.progress(A)[f.id];
   if (el && pg) el.textContent = t('answered', { a: pg.answered, t: pg.total });
-  const bar = document.getElementById('kb-' + f.id);
-  if (bar && pg) bar.replaceWith(keybar(f, pg));
 }
 
 function requirementItem(f, it) {
@@ -2111,7 +2099,6 @@ function requirementsView() {
       h('div', { class: 'card-head' },
         h('h2', null, tx(f.data.title)),
         h('span', { class: 'chips' }, chip(lbl('obligation', f.data.obligation), 'ob ' + f.data.obligation), appliesChip(A, f.id), h('span', { class: 'chip', id: 'pg-' + f.id }, t('answered', { a: prog[f.id].answered, t: prog[f.id].total })))),
-      keybar(f, prog[f.id]),
       h('p', { class: 'muted small' }, tx(f.data.law)),
       P.applicability(A, f.id) === 'unknown' ? h('p', { class: 'note' }, t('screeningOpen')) : null,
       f.data.sections.map((s) => h('div', { class: 'section' }, h('h3', null, tx(s.title)), h('div', { class: 'reqs' }, s.items.map((it) => requirementItem(f, it))))))),
@@ -2512,7 +2499,7 @@ function init() {
   $header = h('header', { class: 'top' });
   $tabs = h('nav', { class: 'tabs', role: 'tablist', 'aria-label': t('tabsLabel') });
   $main = h('main', { id: 'main', tabindex: '-1' });
-  const chrome = h('div', { class: 'chrome' }, $header, $tabs, h('div', { class: 'keys', 'aria-hidden': 'true' }));
+  const chrome = h('div', { class: 'chrome' }, $header, $tabs);
   $app.append(chrome, $main, h('div', { id: 'toasts', 'aria-live': 'polite' }));
   const fit = () => document.documentElement.style.setProperty('--chrome', chrome.offsetHeight + 'px');
   if (window.ResizeObserver) new ResizeObserver(fit).observe(chrome);
