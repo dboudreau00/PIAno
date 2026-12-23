@@ -34,6 +34,11 @@ code{font:12px var(--mono);word-break:break-all}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .warn{color:var(--warn)}
 .gap-top{margin-top:14px}
+.link{border:0;background:none;padding:0;color:inherit;text-align:left;cursor:pointer;text-decoration:underline;text-decoration-color:var(--line2);text-underline-offset:3px}
+.link:hover{color:var(--text);text-decoration-color:currentColor}
+.grows{resize:none;overflow:hidden;field-sizing:content}
+.grows[rows="2"]{min-height:4.4em}
+.grows[rows="3"]{min-height:5.9em}
 
 /* The header is black lacquer in both themes */
 .chrome{position:sticky;top:0;z-index:20;background:var(--lacquer);color:var(--lac-text)}
@@ -44,7 +49,7 @@ code{font:12px var(--mono);word-break:break-all}
 .ex{display:flex;gap:12px;align-items:center;min-width:0;margin-left:8px;padding-left:16px;border-left:1px solid var(--lac-line)}
 .ex-name{font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:40vw}
 .top .btn{color:var(--lac-muted);background:none;border-color:transparent}
-.top .btn:hover:not(:disabled){color:var(--lac-text);background:var(--lac-2);border-color:var(--lac-line)}
+.chrome .top .btn:hover:not(:disabled){color:var(--lac-text);background:var(--lac-2);border-color:var(--lac-line)}
 .top .chip,.top .chip.state{background:none;border-color:var(--lac-line);color:var(--lac-text)}
 .top .chip.state.approved::before{background:var(--lac-ok)}
 .top .chip.state.changed::before{background:var(--lac-warn)}
@@ -52,16 +57,20 @@ code{font:12px var(--mono);word-break:break-all}
 .top :focus-visible,.tabs :focus-visible{outline-color:var(--lac-text)}
 .tabs{display:flex;gap:2px;padding:4px 28px 0;background:var(--lacquer);overflow-x:auto;scrollbar-width:none}
 .tabs[hidden]{display:none}
-.notice{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:9px 28px;background:var(--lac-2);border-top:1px solid var(--lac-line)}
-.notice>.i{color:var(--lac-warn)}
-.notice .btn{background:var(--ivory);border-color:var(--ivory);color:var(--ebony)}
-.tab{display:inline-flex;align-items:center;gap:8px;border:0;background:none;padding:10px 16px 11px;color:var(--lac-muted);cursor:pointer;white-space:nowrap;border-radius:8px 8px 0 0;font-weight:500;transition:background-color .12s,color .12s}
+.tab{position:relative;display:inline-flex;align-items:center;gap:8px;border:0;background:none;padding:10px 16px 11px;color:var(--lac-muted);cursor:pointer;white-space:nowrap;border-radius:8px 8px 0 0;font-weight:500;transition:background-color .12s,color .12s}
 .tab:hover{color:var(--lac-text);background:var(--lac-2)}
 .tab.on,.tab.on:hover{background:var(--ivory);color:var(--ebony)}
 :root[data-theme=light] .tab.on{background:var(--bg)}
 .tab.on:focus-visible{outline-color:var(--ivory);outline-offset:-4px;box-shadow:inset 0 0 0 2px var(--ebony)}
 .badge{font-size:11px;line-height:18px;padding:0 7px;border-radius:999px;background:var(--lac-2);color:var(--lac-muted);border:1px solid var(--lac-line);font-variant-numeric:tabular-nums}
 .tab.on .badge{background:var(--ebony);color:var(--ivory);border-color:var(--ebony)}
+.tab .i{color:var(--lac-ok);stroke-width:3}
+.tab.on .i{color:#1f7a4a}
+.notice{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:9px 28px;background:var(--lac-2);border-top:1px solid var(--lac-line)}
+.notice>.i{color:var(--lac-warn)}
+.notice .btn{background:var(--ivory);border-color:var(--ivory);color:var(--ebony)}
+.steps{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:20px}
+.steps #nextStep{margin-left:auto}
 #main{max-width:1320px;margin:0 auto;padding:28px;outline:none}
 
 .stack{display:flex;flex-direction:column;gap:16px}
@@ -87,7 +96,11 @@ code{font:12px var(--mono);word-break:break-all}
 .chips{display:inline-flex;gap:6px;flex-wrap:wrap;align-items:center}
 .check{display:inline-flex;gap:8px;align-items:center}
 .field-check{align-self:end;padding-bottom:9px}
-.addform{margin-top:16px;padding-top:16px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:5px}
+.addline{display:flex;gap:12px;align-items:flex-end;flex-wrap:wrap}
+.tblwrap+.addline{margin-top:16px;padding-top:16px;border-top:1px solid var(--line)}
+.tools{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:12px 16px}
+.with-fill{display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+.with-fill .field{width:100%}
 .foot{text-align:center;margin-top:6px}
 .empty{text-align:center;padding:32px 16px}
 .note{padding:10px 12px;border-left:3px solid var(--warn);background:var(--panel2);border-radius:var(--r);font-size:13px}
@@ -120,8 +133,22 @@ code{font:12px var(--mono);word-break:break-all}
 .tbl th,.tbl td{padding:12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
 .tbl th{font-size:11px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.08em;padding-top:8px}
 .tbl tbody tr:last-child td{border-bottom:0}
+.tbl td.right{text-align:right}
 .tbl tbody tr:hover{background:var(--panel2)}
 .tblwrap{overflow-x:auto}
+
+/* The inventory is a table you type in: cells look like text until they are used */
+.grid-table{table-layout:fixed;min-width:1040px}
+.grid-table th{padding:8px 8px}
+.grid-table td{padding:4px 2px;vertical-align:top}
+.grid-table textarea,.grid-table select{padding:7px 6px;border-color:transparent;background:transparent;line-height:1.45}
+.grid-table select{height:36px}
+.grid-table textarea:hover,.grid-table select:hover{border-color:var(--line2)}
+.grid-table textarea:focus,.grid-table select:focus{border-color:var(--text);background:var(--panel)}
+.grid-table textarea:placeholder-shown{border:1px dashed var(--line2);white-space:nowrap}
+.grid-table textarea::placeholder{color:transparent}
+.grid-table textarea:focus::placeholder{color:var(--muted)}
+.grid-table .cell-sensitive{padding:11px 8px}
 
 /* Segmented answers: a pressed key inverts, and a small dot keeps the meaning */
 .seg{display:inline-flex;border:1px solid var(--line2);border-radius:var(--r);overflow:hidden;flex:none;flex-wrap:wrap;max-width:100%;background:var(--panel)}
@@ -177,11 +204,118 @@ details.help p{margin:6px 0 0}
 .ready .ok .i{color:var(--ok)}
 .ready .todo{color:var(--muted)}
 
-.report{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:16px;align-items:start}
-.report-frame{width:100%;height:calc(100vh - var(--chrome) - 56px);min-height:480px;border:1px solid var(--line);border-radius:12px;background:#fff}
-.report-side{position:sticky;top:calc(var(--chrome) + 16px)}
+#main.view-document{max-width:1640px}
+.doc{display:grid;grid-template:"outline main side" auto / 272px minmax(0,1fr) 300px;gap:18px;align-items:start}
+.doc-outline{grid-area:outline}
+.doc-main{grid-area:main}
+.doc-side{grid-area:side}
+.doc-outline,.doc-side{position:sticky;top:calc(var(--chrome) + 16px);max-height:calc(100vh - var(--chrome) - 32px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
+.doc .card{padding:16px 18px}
+.fold>summary,.more>summary{list-style:none;cursor:pointer}
+.fold>summary::-webkit-details-marker,.more>summary::-webkit-details-marker{display:none}
+.fold>summary{display:flex;align-items:center;justify-content:space-between;color:var(--muted)}
+.fold>summary h2{margin:0;color:var(--text)}
+.fold[open]>summary{margin-bottom:10px}
+.wide-seg{display:flex}
+.wide-seg .seg-b{flex:1;justify-content:center}
+.outline-list{list-style:none;margin:10px -8px 12px;padding:0}
+.outline-row{display:flex;align-items:center;gap:6px;padding:1px 6px 1px 2px;border-radius:6px;border:solid transparent;border-width:2px 0}
+.outline-row:hover{background:var(--panel2)}
+.outline-row.drop-before{border-top-color:var(--text)}
+.outline-row.drop-after{border-bottom-color:var(--text)}
+.outline-row.is-dragged{opacity:.45}
+.outline-row{position:relative}
+.outline-row .btn{padding:4px}
+.outline-actions{display:flex;flex:none}
+.outline-row .grip{display:inline-flex;color:var(--muted);cursor:grab}
+.outline-name{flex:1;min-width:0;padding:5px 2px;border:0;background:none;text-align:left;cursor:pointer;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.outline-name:disabled{cursor:default;color:var(--muted)}
+.outline-row.is-empty .outline-name{color:var(--muted)}
+@media (hover:hover){
+  .outline-actions{position:absolute;top:1px;bottom:1px;right:4px;align-items:center;padding-left:6px;border-radius:0 6px 6px 0;background:var(--panel2);opacity:0}
+  .outline-row:hover .outline-actions,.outline-row:focus-within .outline-actions{opacity:1}
+}
+
+.format-bar{display:flex;gap:2px;width:max-content;margin-left:auto}
+.format-bar .btn{padding:6px 9px}
+.doc .format-bar{position:sticky;top:calc(var(--chrome) + 8px);z-index:6;margin:0 auto 12px;padding:4px;background:var(--panel);border:1px solid var(--line2);border-radius:10px;box-shadow:0 6px 18px rgba(0,0,0,.12)}
+.format-bar .btn[aria-pressed=true]{background:var(--ink);color:var(--ink-text)}
+
+/* The page is white paper in both themes, so it carries the light palette with it */
+.paper{color-scheme:light;--bg:#fff;--panel:#fff;--panel2:#f7f5f0;--line:#e2dfd7;--line2:#cbc6bb;--text:#121213;--muted:#5c584f;--ink:#121213;--ink-text:#fff;--focus:#121213;--rule:#d9d5cc;background:#fff;color:#121213;border:1px solid var(--line2);border-radius:4px;padding:52px clamp(18px,7%,76px) 40px;box-shadow:0 14px 36px rgba(0,0,0,.12)}
+.paper p{margin:0 0 .7em}
+.paper h3{margin:22px 0 6px;font:600 16px/1.3 var(--serif);color:var(--accent-text)}
+.paper h4{margin:14px 0 4px;font-size:14px}
+.paper ul,.paper ol{margin:0 0 .7em;padding-left:22px}
+.paper .quiet{color:var(--muted)}
+.paper-cover{padding-bottom:20px;border-bottom:3px solid var(--accent)}
+.paper-cover .facts{margin-top:18px}
+.paper-logo{display:block;max-width:240px;max-height:84px;margin-bottom:22px}
+.paper-org{font-size:17px;color:#4e4a43}
+.head-in{display:block;width:calc(100% + 18px);margin:0 -9px;padding:3px 8px;border-color:transparent;background:none;font-family:var(--serif);font-weight:600;color:var(--accent-text)}
+.head-in:hover{background:var(--panel2)}
+.head-in:focus{background:#fff}
+.head-in.h1{font-size:34px;line-height:1.2}
+.head-in.h2{font-size:21px;line-height:1.3}
+.head-in.kicker,.head-in.marking{font:500 12px/1.5 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.head-in.marking{font-weight:700;color:var(--text)}
+.head-in.marking::placeholder{font-weight:500;letter-spacing:0;text-transform:none;color:var(--muted)}
+.paper-toc{margin:26px 0 8px}
+.paper-toc h2{margin:0 0 8px;font:600 21px/1.3 var(--serif);color:var(--accent-text)}
+.paper-toc ol{list-style:none;margin:0;padding:0}
+.paper-toc button{display:flex;gap:10px;width:100%;padding:5px 2px;border:0;border-bottom:1px solid #eeebe4;background:none;text-align:left;cursor:pointer}
+.paper-toc button:hover{background:var(--panel2)}
+.toc-number{min-width:22px;color:var(--muted);font-variant-numeric:tabular-nums}
+.paper-section{scroll-margin-top:calc(var(--chrome) + 60px)}
+.paper-head{display:flex;align-items:flex-start;gap:8px;margin:34px 0 10px;padding-bottom:4px;border-bottom:1px solid var(--rule)}
+.paper-head .head-in{flex:1;min-width:0;width:auto;margin:0 0 0 -8px}
+.paper-number{padding:4px 0;font:600 21px/1.3 var(--serif);color:var(--accent-text);white-space:nowrap}
+.paper-number+.head-in{margin-left:0}
+.paper-tools{display:flex;gap:2px;flex:none;padding-top:3px}
+.paper-tools .btn{color:var(--muted)}
+.paper-tools .btn:hover{color:var(--text)}
+.paper table{width:100%;margin:8px 0 14px;border-collapse:collapse;table-layout:fixed;font-size:12.5px}
+.paper th,.paper td{padding:6px 8px;border:1px solid var(--rule);text-align:left;vertical-align:top;overflow-wrap:anywhere}
+.paper th{background:#f4f2ec;font-weight:600}
+.paper .facts th{width:30%}
+.paper .matrix-table{max-width:520px}
+.paper .tall td{height:36px}
+.paper td p,.paper td ul,.paper td ol{margin:0}
+.paper td ul,.paper td ol{padding-left:16px}
+.paper td.c{text-align:center}
+.paper .lead,.cell-note{color:var(--muted)}
+.cell-note{margin-top:2px;font-size:11.5px}
+.paper code{font-size:11px}
+.paper-table{overflow-x:auto}
+.lv-high{background:#f9dcd6}
+.lv-medium{background:#f6e6c4}
+.lv-low{background:#e1efe4}
+.paper-closing{margin-top:30px;padding-top:10px;border-top:1px solid var(--rule);color:var(--muted);font-size:12px}
+.rich{position:relative;min-height:96px;padding:8px 11px;background:var(--panel2);border:1px solid var(--line);border-radius:var(--r);outline:none;cursor:text;overflow-wrap:anywhere}
+.rich:hover{border-color:var(--line2)}
+.rich:focus{border-color:var(--text);box-shadow:0 0 0 1px var(--text)}
+.rich ul,.rich ol{padding-left:22px}
+.rich h4{margin:12px 0 4px;font-size:14px}
+.rich>:first-child{margin-top:0}
+.rich>:last-child{margin-bottom:0}
+.paper .rich{min-height:35px;margin:0 -9px 8px;padding:6px 8px;background:none;border-color:transparent;border-radius:6px}
+.paper .rich:hover{background:var(--panel2)}
+.paper .rich:focus{background:#fff;border-color:var(--text)}
+.paper .rich.is-empty{border:1px dashed var(--line2)}
+.rich.is-empty::before{content:attr(data-placeholder);color:var(--muted)}
+.rich.is-empty:focus{border-style:solid}
+.rich.is-empty:focus::before{position:absolute;pointer-events:none;opacity:.7}
+
 .exports{display:flex;flex-direction:column;gap:8px}
 .exports .btn{justify-content:flex-start}
+.more>summary{padding:6px 2px;color:var(--muted);font-weight:500}
+.fold>summary::after,.more>summary::after{content:'';display:inline-block;width:6px;height:6px;margin:0 0 2px 9px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg)}
+.fold[open]>summary::after,.more[open]>summary::after{transform:rotate(-135deg);margin-bottom:-2px}
+.more>.exports{margin-top:6px}
+.setup{display:flex;flex-direction:column;gap:11px}
+.setup .btn{justify-content:flex-start}
+input[type=color]{width:46px;height:32px;padding:2px;cursor:pointer}
+.print-frame{position:fixed;right:0;bottom:0;width:1px;height:1px;border:0;opacity:0;pointer-events:none}
 .hashrow{display:flex;flex-direction:column;gap:4px;margin:12px 0}
 .hashval{display:flex;gap:6px;align-items:flex-start}
 .hashrow code{flex:1;min-width:0;background:var(--panel2);padding:7px 9px;border-radius:var(--r);border:1px solid var(--line)}
@@ -201,26 +335,65 @@ h2.badh .i{color:var(--bad)}
 .dlg h2{margin:0 0 12px;font:600 20px/1.25 var(--serif)}
 .dlg-actions{display:flex;gap:8px;justify-content:flex-end;margin-top:18px}
 .errs{margin:0;padding-left:18px}
+.choices{display:flex;flex-direction:column;gap:8px}
+.choices .btn{justify-content:flex-start}
+.dlg:has(.picker){max-width:680px}
+.picker{display:flex;flex-direction:column;gap:12px}
+.pick-lists{max-height:min(54vh,480px);overflow-y:auto;overscroll-behavior:contain;padding:2px 14px 12px;border:1px solid var(--line);border-radius:10px}
+.pick-group{min-width:0;margin:0;padding:12px 0 0;border:0}
+.pick-group legend{float:left;width:100%;padding:0 0 4px;font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.pick{clear:both;display:flex;gap:10px;align-items:flex-start;padding:7px 4px;border-radius:6px;cursor:pointer}
+.pick:hover{background:var(--panel2)}
+.pick input{margin-top:4px}
+.pick.is-listed{color:var(--muted);cursor:default}
+.pick-text{display:flex;flex-direction:column;gap:2px;flex:1;min-width:0}
 #toasts{position:fixed;right:16px;bottom:16px;z-index:200;display:flex;flex-direction:column;gap:8px}
-.toast{max-width:380px;padding:10px 16px;background:var(--ink);color:var(--ink-text);border:1px solid var(--ink);border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.28)}
+.toast{display:flex;align-items:center;gap:14px;max-width:420px;padding:10px 16px;background:var(--ink);color:var(--ink-text);border:1px solid var(--ink);border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.28)}
 .toast.error{background:var(--panel);color:var(--text);border-color:var(--line2);border-left:4px solid var(--bad)}
 
+.toast .btn{flex:none;background:transparent;border-color:currentColor;color:inherit}
+
+@media (max-width:1280px){.doc{grid-template-columns:236px minmax(0,1fr) 262px;gap:14px}}
+@media (max-width:1100px){
+  .doc{grid-template:"outline" auto "side" auto "main" auto / minmax(0,1fr)}
+  .doc-outline,.doc-side{position:static;max-height:none}
+  .doc-side{gap:14px}
+  .exports{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+  .exports .more{grid-column:1/-1}
+}
 @media (max-width:980px){
-  .conclusion,.report{grid-template-columns:1fr}
-  .side,.report-side{position:static}
-  .report-frame{height:70vh}
+  .conclusion{grid-template-columns:minmax(0,1fr)}
+  .side{position:static}
 }
 @media (max-width:860px){
-  .grid2,.grid3,.grid4{grid-template-columns:1fr}
+  .grid2,.grid3,.grid4{grid-template-columns:minmax(0,1fr)}
   .ex{display:none}
   #main{padding:14px}
   .top{padding:10px 14px 8px;gap:6px}
   .tabs{padding:4px 10px 0}
   .packs{grid-template-columns:1fr}
+  .notice{padding:9px 14px}
+  .paper{padding:26px 16px 24px}
+  .paper-tools .btn>span{display:none}
+  .grid-table{min-width:0;table-layout:auto}
+  .grid-table colgroup,.grid-table thead{display:none}
+  .grid-table tbody tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 10px;padding:14px 0;border-bottom:1px solid var(--line)}
+  .grid-table tbody tr:hover{background:none}
+  .grid-table tbody td{display:block;padding:0;border:0}
+  .grid-table tbody td[data-label]::before{content:attr(data-label);display:block;font-size:11px;color:var(--muted)}
+  .grid-table .cell-element{grid-column:1/-1}
+  .grid-table textarea,.grid-table select{border-color:var(--line);background:var(--panel2)}
 }
 @media (max-width:560px){
+  .chip{white-space:normal;border-radius:12px}
   .top .btn>span{display:none}
   .matrix{grid-template-columns:auto repeat(3,52px)}
+}
+@media print{
+  .chrome,.doc-outline,.doc-side,.format-bar,.paper-tools,.steps,.no-print,#toasts{display:none!important}
+  #main,#main.view-document{max-width:none;padding:0}
+  .doc{display:block}
+  .paper{border:0;box-shadow:none;padding:0}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
@@ -2212,6 +2385,27 @@ function redraw(el, ...kids) {
   while (el.childNodes.length > next.length) el.lastChild.remove();
 }
 
+let isPointerDown = false;
+const waiting = new Set();
+
+function pointerReleased() {
+  isPointerDown = false;
+  waiting.forEach((fn) => setTimeout(fn, 0));
+  waiting.clear();
+}
+
+window.addEventListener('pointerdown', () => { isPointerDown = true; }, true);
+window.addEventListener('pointerup', pointerReleased, true);
+window.addEventListener('pointercancel', pointerReleased, true);
+// A list opened by the browser can take the release for itself
+window.addEventListener('pointermove', (e) => { if (isPointerDown && !e.buttons) pointerReleased(); }, true);
+
+// Leaving a field may move or redraw what is being pressed, which would lose the click, so that work waits for it
+function afterClick(fn) {
+  if (isPointerDown) waiting.add(fn);
+  else setTimeout(fn, 0);
+}
+
 const ICONS = {
   logo: 'M3 5h18v14H3zM7.5 5v14M12 5v14M16.5 5v14M6 5v8h3V5M10.5 5v8h3V5M15 5v8h3V5',
   plus: 'M12 5v14M5 12h14',
@@ -2229,7 +2423,23 @@ const ICONS = {
   print: 'M7 9V4h10v5M7 17H5v-6h14v6h-2M7 14h10v6H7z',
   globe: 'M12 3a9 9 0 100 18 9 9 0 000-18zM3 12h18M12 3c2.5 2.6 3.5 5.6 3.5 9s-1 6.4-3.5 9c-2.5-2.6-3.5-5.6-3.5-9s1-6.4 3.5-9z',
   flag: 'M5 21V4M5 4h11l-2 4 2 4H5',
-  warning: 'M12 4l9 16H3zM12 10v4M12 17h.01'
+  edit: 'M4 20h4L19 9l-4-4L4 16zM13.5 6.5l4 4',
+  grip: 'M9 6h.01M15 6h.01M9 12h.01M15 12h.01M9 18h.01M15 18h.01',
+  up: 'M6 15l6-6 6 6',
+  down: 'M6 9l6 6 6-6',
+  back: 'M15 6l-6 6 6 6',
+  next: 'M9 6l6 6-6 6',
+  bold: 'M7 5h6a3.5 3.5 0 010 7H7zM7 12h7a3.5 3.5 0 010 7H7z',
+  italic: 'M10 5h8M6 19h8M14 5l-4 14',
+  bullets: 'M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01',
+  numbers: 'M10 6h10M10 12h10M10 18h10M4 5l1.5-1v5M4 14.6c0-1.7 2.7-1.7 2.7 0 0 1.3-2.7 2-2.7 3.4h2.8',
+  heading: 'M6 5v14M18 5v14M6 12h12',
+  file: 'M6 3h8l5 5v13H6zM14 3v5h5M9 13h7M9 17h5',
+  sheet: 'M4 5h16v14H4zM4 10h16M4 15h16M10 5v14',
+  image: 'M4 5h16v14H4zM4 16l5-5 4 4 2-2 5 5M15.5 9h.01',
+  list: 'M4 7l1.5 1.5L8 6M11 7.5h9M4 15l1.5 1.5L8 14M11 15.5h9',
+  warning: 'M12 4l9 16H3zM12 10v4M12 17h.01',
+  sample: 'M12 6c-2-1.5-4.5-2-8-2v14c3.5 0 6 .5 8 2 2-1.5 4.5-2 8-2V4c-3.5 0-6 .5-8 2zM12 6v14'
 };
 
 function icon(name, size) {
@@ -2252,6 +2462,11 @@ function btn(label, o) {
     'aria-label': x.label, 'aria-pressed': x.pressed
   }, x.icon ? icon(x.icon) : null, label ? h('span', null, label) : null);
 }
+
+const localDay = (ms) => {
+  const d = new Date(ms);
+  return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+};
 
 const chip = (text, kind) => h('span', { class: 'chip' + (kind ? ' ' + kind : '') }, text);
 
@@ -2335,12 +2550,32 @@ function act(fn) {
   }
 }
 
-function toast(msg, kind) {
+function toast(msg, kind, action) {
   const box = document.getElementById('toasts');
   if (!box) return;
-  const el = h('div', { class: 'toast ' + (kind || ''), role: kind === 'error' ? 'alert' : 'status' }, msg);
+  const el = h('div', { class: 'toast ' + (kind || ''), role: kind === 'error' ? 'alert' : 'status' }, h('span', null, msg),
+    action ? btn(action.label, { kind: 'sm', onclick: () => { el.remove(); action.onclick(); } }) : null);
   box.append(el);
-  setTimeout(() => el.remove(), kind === 'error' ? 7000 : 3200);
+  let timer = 0;
+  const leave = () => { timer = setTimeout(() => el.remove(), action ? 10000 : kind === 'error' ? 7000 : 3200); };
+  const stay = () => clearTimeout(timer);
+  el.addEventListener('mouseenter', stay);
+  el.addEventListener('mouseleave', leave);
+  el.addEventListener('focusin', stay);
+  el.addEventListener('focusout', leave);
+  leave();
+}
+
+function offerUndo(message, restore) {
+  const id = A.id;
+  toast(message, '', { label: t('undo'), onclick: () => { if (A && A.id === id && act(restore)) rerender(); } });
+}
+
+function removeWithUndo(listName, item, name) {
+  const removed = act(() => P.removeItem(A, listName, item.id));
+  if (!removed || !removed.item) return;
+  rerender();
+  offerUndo(t('removed', { name }), () => { P.restoreItem(A, removed); });
 }
 
 function openDialog(title, content, buttons) {
@@ -2357,15 +2592,22 @@ function openDialog(title, content, buttons) {
     dlg.addEventListener('cancel', (e) => { e.preventDefault(); close(null); });
     dlg.append(
       h('h2', null, title),
-      h('div', { class: 'dlg-body' }, content),
-      h('div', { class: 'dlg-actions' }, buttons.map((b) => btn(b.label, { kind: b.kind, onclick: () => close(typeof b.value === 'function' ? b.value() : b.value) })))
+      h('div', { class: 'dlg-body' }, typeof content === 'function' ? content(close) : content),
+      h('div', { class: 'dlg-actions' }, buttons.map((b) => btn(b.label, { kind: b.kind, id: b.id, disabled: b.disabled, onclick: () => close(typeof b.value === 'function' ? b.value() : b.value) })))
     );
     document.body.append(dlg);
     dlg.showModal();
-    const first = dlg.querySelector('.dlg-actions .btn.primary') || dlg.querySelector('.dlg-actions .btn');
+    const first = dlg.querySelector('[data-focus]') || dlg.querySelector('.dlg-actions .btn.primary') || dlg.querySelector('.dlg-actions .btn');
     if (first) first.focus();
   });
 }
+
+const chooseDialog = (title, options) =>
+  openDialog(title, (close) => h('div', { class: 'choices' }, options.map(([value, label], i) => {
+    const b = btn(label, { onclick: () => close(value) });
+    if (i === 0) b.dataset.focus = '';
+    return b;
+  })), [{ label: t('cancel'), value: null }]);
 
 const confirmDialog = (title, text, label, kind) =>
   openDialog(title, h('p', null, text), [{ label: t('cancel'), value: false }, { label: label, value: true, kind: kind || 'primary' }]).then((v) => v === true);
@@ -2414,7 +2656,7 @@ function input(obj, key, o) {
   el.value = obj[key] == null ? '' : obj[key];
   el.addEventListener('input', () => {
     obj[key] = P.cleanText(el.value, x.max || 200);
-    touch();
+    if (!x.isDraft) touch();
     if (x.after) x.after();
   });
   return el;
@@ -2426,9 +2668,54 @@ function area(obj, key, o) {
   el.value = obj[key] == null ? '' : obj[key];
   el.addEventListener('input', () => {
     obj[key] = P.cleanText(el.value, x.max || 4000);
+    if (!x.isDraft) touch();
+    if (x.after) x.after();
+  });
+  return el;
+}
+
+const GROWS_ALONE = !!(window.CSS && CSS.supports && CSS.supports('field-sizing', 'content'));
+
+// Going to another window also fires blur, but the field keeps the focus and the caret for when the person comes back
+const isWindowSwitch = () => !document.hasFocus();
+
+function fitHeight(el) {
+  if (GROWS_ALONE || !el.offsetParent) return;
+  el.style.height = 'auto';
+  el.style.height = el.scrollHeight + 'px';
+}
+
+function growing(el) {
+  el.classList.add('grows');
+  el.addEventListener('input', () => fitHeight(el));
+  if (!GROWS_ALONE) requestAnimationFrame(() => fitHeight(el));
+  return el;
+}
+
+window.addEventListener('resize', () => document.querySelectorAll('.grows').forEach(fitHeight));
+
+// One line of text that wraps instead of being cut off
+function cell(obj, key, o) {
+  const x = o || {};
+  const el = growing(h('textarea', { rows: 1, maxlength: x.max || 200, placeholder: x.placeholder, 'aria-label': x.label, class: x.class, id: x.id }));
+  let lastName = obj[key];
+  el.value = obj[key] == null ? '' : obj[key];
+  el.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !x.hasLines) { e.preventDefault(); el.blur(); } });
+  el.addEventListener('input', () => {
+    obj[key] = P.cleanText(x.hasLines ? el.value : el.value.replace(/[\r\n]+/g, ' '), x.max || 200);
     touch();
     if (x.after) x.after();
   });
+  if (x.isRequired) {
+    el.addEventListener('blur', () => {
+      if (isWindowSwitch()) return;
+      if (obj[key].trim()) { lastName = obj[key]; return; }
+      obj[key] = lastName;
+      el.value = lastName;
+      touch();
+      if (x.after) x.after();
+    });
+  }
   return el;
 }
 
@@ -2456,13 +2743,15 @@ function seg(options, get, set, o) {
 
 function filePicker(label, onfile, o) {
   const x = o || {};
-  const el = h('input', { type: 'file', accept: '.json,application/json', class: 'sr', tabindex: '-1', 'aria-hidden': 'true' });
+  const el = h('input', { type: 'file', accept: x.accept || '.json,application/json', class: 'sr', tabindex: '-1', 'aria-hidden': 'true' });
   el.addEventListener('change', () => {
     if (el.files && el.files[0]) onfile(el.files[0]);
     el.value = '';
   });
   return h('span', null, btn(label, { icon: x.icon || 'upload', kind: x.kind, onclick: () => el.click() }), el);
 }
+
+const labelled = (key, value) => (value ? t(key) + (lang === 'fr' ? ' : ' : ': ') + value : '');
 
 const tableWrap = (heads, rows) => h('div', { class: 'tblwrap' }, h('table', { class: 'tbl' }, h('thead', null, h('tr', null, heads.map((x) => h('th', null, x)))), h('tbody', null, rows)));
 
@@ -2495,7 +2784,14 @@ const STR = {
   tabTransfers: ['Transfers', 'Communications'],
   tabRisks: ['Risks', 'Risques'],
   tabConclusion: ['Conclusion', 'Conclusion'],
-  tabReport: ['Report', 'Rapport'],
+  tabDocument: ['Document', 'Document'],
+  stepDone: [', complete', ', terminé'],
+  stepsLabel: ['Steps', 'Étapes'],
+  nextStep: ['Next: {name}', 'Suivant : {name}'],
+  backStep: ['Back: {name}', 'Précédent : {name}'],
+  savedNow: ['Saved on this device', 'Enregistrée sur cet appareil'],
+  undo: ['Undo', 'Annuler'],
+  removed: ['Removed {name}', 'Retiré : {name}'],
 
   newTitle: ['New assessment', 'Nouvelle évaluation'],
   chooseFrameworks: ['Choose the frameworks that may apply. The screening confirms which ones do.', "Choisissez les cadres qui pourraient s'appliquer. Le tri préliminaire confirmera lesquels s'appliquent."],
@@ -2506,6 +2802,21 @@ const STR = {
   chooseFile: ['Choose a file', 'Choisir un fichier'],
   saved: ['Assessments on this device', 'Évaluations sur cet appareil'],
   importAssessment: ['Import assessment', 'Importer une évaluation'],
+  openSample: ['Open the sample', "Ouvrir l'exemple"],
+  duplicate: ['Duplicate', 'Dupliquer'],
+  duplicateName: ['Duplicate {name}', 'Dupliquer {name}'],
+  copyOf: ['Copy of {name}', 'Copie de {name}'],
+  downloadCopy: ['Download a copy', 'Télécharger une copie'],
+  backupAll: ['Back up all', 'Tout sauvegarder'],
+  restore: ['Restore', 'Restaurer'],
+  restoreTitle: ['Restore this backup?', 'Restaurer cette sauvegarde?'],
+  restoreText: ['Assessments in the backup: {n}. Already on this device: {m}.', 'Évaluations dans la sauvegarde : {n}. Déjà sur cet appareil : {m}.'],
+  restoreSkipped: ['These cannot be read and will be skipped:', 'Celles-ci sont illisibles et seront ignorées :'],
+  restoreKeep: ['Keep the ones here', 'Garder celles déjà ici'],
+  restoreReplace: ['Replace the ones here', 'Remplacer celles déjà ici'],
+  restored: ['Assessments restored: {n}', 'Évaluations restaurées : {n}'],
+  problemsBackup: ['That backup has problems', 'Cette sauvegarde comporte des problèmes'],
+  emptyBackup: ['There is nothing in it to restore.', 'Elle ne contient rien à restaurer.'],
   nothingSaved: ['Nothing saved yet. Assessments are kept in this browser until you delete them.', "Rien n'est enregistré pour l'instant. Les évaluations restent dans ce navigateur jusqu'à ce que vous les supprimiez."],
   colAssessment: ['Assessment', 'Évaluation'],
   colOrg: ['Organization', 'Organisation'],
@@ -2531,9 +2842,7 @@ const STR = {
   privacyOfficer: ['Privacy officer', 'Responsable de la protection des renseignements personnels'],
   launch: ['Planned launch', 'Mise en service prévue'],
   description: ['Description', 'Description'],
-  descriptionHint: ['What the project does and which systems are involved.', 'Ce que fait le projet et les systèmes en cause.'],
   purpose: ['Purposes', 'Finalités'],
-  purposeHint: ['Why the personal information is needed.', 'Pourquoi les renseignements personnels sont nécessaires.'],
   frameworksCard: ['Frameworks', 'Cadres'],
   addFramework: ['Add a framework', 'Ajouter un cadre'],
   add: ['Add', 'Ajouter'],
@@ -2554,16 +2863,28 @@ const STR = {
   inventory: ['Data inventory', 'Inventaire des renseignements'],
   element: ['Information', 'Renseignement'],
   elementPlaceholder: ['For example: email address', 'Par exemple : adresse courriel'],
+  eg_purpose: ['Send receipts', 'Envoyer les reçus'],
+  eg_source: ['Sign-up form', "Formulaire d'inscription"],
+  eg_retention: ['24 months', '24 mois'],
+  eg_location: ['Customer database', 'Base de données clients'],
+  eg_access: ['Support team', 'Équipe de soutien'],
+  eg_recipients: ['Payment provider', 'Fournisseur de paiement'],
+  chooseFromList: ['Choose from a list', 'Choisir dans une liste'],
+  commonData: ['Common information', 'Renseignements courants'],
+  commonRisks: ['Common risks', 'Risques courants'],
+  search: ['Search', 'Rechercher'],
+  addCount: ['Add {n}', 'Ajouter {n}'],
+  alreadyListed: ['Listed', 'Inscrit'],
+  nothingFound: ['Nothing matches.', 'Aucun résultat.'],
   category: ['Category', 'Catégorie'],
   sensitive: ['Sensitive', 'Sensible'],
   source: ['Source', 'Source'],
-  retention: ['Retention', 'Durée de conservation'],
+  retention: ['Retention', 'Conservation'],
   location: ['Location', 'Emplacement'],
-  access: ['Who has access', 'Qui y a accès'],
+  access: ['Access', 'Accès'],
   recipients: ['Shared with', 'Communiqué à'],
   addData: ['Add information', 'Ajouter le renseignement'],
-  noData: ['No information listed yet.', "Aucun renseignement inscrit pour l'instant."],
-  dataCount: ['{n} items, {s} sensitive', '{n} renseignements, dont {s} sensibles'],
+  dataCount: ['Listed: {n}, sensitive: {s}', 'Inscrits : {n}, sensibles : {s}'],
 
   transfersCard: ['Destinations outside Quebec', "Destinations à l'extérieur du Québec"],
   transfersOff: ['Add the Law 25 framework on communications outside Quebec to record each destination here.', "Ajoutez le cadre de la Loi 25 sur les communications à l'extérieur du Québec pour inscrire ici chaque destination."],
@@ -2574,6 +2895,8 @@ const STR = {
   sensitivity: ['Sensitivity', 'Sensibilité'],
   measures: ['Protection measures, including contractual ones', 'Mesures de protection, y compris contractuelles'],
   legal: ['Legal framework at the destination', 'Régime juridique à destination'],
+  eg_measures: ['Encryption, access limits, contract terms, deletion, breach notice', 'Chiffrement, limites d\'accès, clauses du contrat, destruction, avis d\'incident'],
+  eg_legal: ['The privacy law that applies there, and whether authorities can obtain the information', 'La loi applicable sur la vie privée et la possibilité pour les autorités d\'obtenir les renseignements'],
   agreement: ['Written agreement in place', 'Entente écrite en place'],
   conclusionLbl: ['Conclusion', 'Conclusion'],
   addTransfer: ['Add destination', 'Ajouter la destination'],
@@ -2588,6 +2911,13 @@ const STR = {
   noneApplies: ['No framework is in scope yet. Finish the screening first.', "Aucun cadre n'est encore retenu. Terminez d'abord le tri préliminaire."],
   screeningOpen: ['Screening is not finished for this framework, so its questions are shown.', "Le tri préliminaire n'est pas terminé pour ce cadre; ses questions sont donc affichées."],
   answerFor: ['Answer for {ref}', 'Réponse pour {ref}'],
+  filterLabel: ['Questions to show', 'Questions à afficher'],
+  filter_all: ['All', 'Toutes'],
+  filter_open: ['Unanswered', 'Sans réponse'],
+  filter_gaps: ['Gaps', 'Écarts'],
+  nextUnanswered: ['Next unanswered', 'Prochaine sans réponse'],
+  noneOpen: ['Every question has an answer.', 'Chaque question a une réponse.'],
+  noneGaps: ['No question is answered No or Partly.', "Aucune question n'a la réponse Non ou En partie."],
 
   risksCard: ['Risks', 'Risques'],
   riskTitle: ['Risk', 'Risque'],
@@ -2621,6 +2951,7 @@ const STR = {
   conditions: ['Conditions', 'Conditions'],
   reviewDate: ['Next review', 'Prochaine révision'],
   approvalsCard: ['Approvals', 'Approbations'],
+  useName: ['Use {name}', 'Inscrire {name}'],
   date: ['Date', 'Date'],
   approveCard: ['Approval', 'Approbation'],
   approveBtn: ['Approve version {n}', 'Approuver la version {n}'],
@@ -2639,7 +2970,75 @@ const STR = {
   reportLang: ['Report language', 'Langue du rapport'],
   english: ['English', 'English'],
   french: ['Français', 'Français'],
+  outlineCard: ['Sections', 'Sections'],
+  layoutLabel: ['Length', 'Longueur'],
+  layout_full: ['Full', 'Complet'],
+  layout_short: ['Short', 'Abrégé'],
+  includeName: ['Include {name}', 'Inclure {name}'],
+  moveUp: ['Move {name} up', 'Monter {name}'],
+  moveDown: ['Move {name} down', 'Descendre {name}'],
+  addSection: ['Add a section', 'Ajouter une section'],
+  kind_blank: ['Blank section', 'Section vide'],
+  kind_consulted: ['People consulted', 'Personnes consultées'],
+  kind_flow: ['How the information flows', 'Circulation des renseignements'],
+  kind_alternatives: ['Alternatives considered', 'Solutions de rechange examinées'],
+  kind_security: ['Security measures', 'Mesures de sécurité'],
+  kind_appendix: ['Appendix', 'Annexe'],
+  ph_blank: ['Write here', 'Écrivez ici'],
+  ph_consulted: ['Who was consulted, when, and what they raised', 'Qui a été consulté, à quel moment, et ce qui a été soulevé'],
+  ph_flow: ['Where the information comes from, where it goes, and who handles it at each step', "D'où viennent les renseignements, où ils vont et qui les traite à chaque étape"],
+  ph_alternatives: ['Other ways to reach the same goal with less personal information, and why they were not chosen', "D'autres façons d'atteindre le même but avec moins de renseignements personnels, et pourquoi elles n'ont pas été retenues"],
+  ph_security: ['Access control, encryption, logging, backups and testing', 'Contrôle des accès, chiffrement, journalisation, copies de sauvegarde et essais'],
+  ph_appendix: ['Diagrams, contracts or other documents to add in Word', 'Schémas, contrats ou autres documents à ajouter dans Word'],
+  ph_summary: ['Whether the project can go ahead, and the main risks', "Si le projet peut aller de l'avant, et les principaux risques"],
+  ph_description: ['What the project does and which systems are involved', 'Ce que fait le projet et les systèmes en cause'],
+  ph_purpose: ['Why the personal information is needed', 'Pourquoi les renseignements personnels sont nécessaires'],
+  ph_conditions: ['What must be done before or after launch', 'Ce qui doit être fait avant ou après la mise en service'],
+  formatBar: ['Text formatting', 'Mise en forme du texte'],
+  bold: ['Bold', 'Gras'],
+  italic: ['Italic', 'Italique'],
+  subheading: ['Subheading', 'Sous-titre'],
+  bullets: ['Bulleted list', 'Liste à puces'],
+  numbers: ['Numbered list', 'Liste numérotée'],
+  tooLong: ['That text is longer than {n} characters. The end was not kept.', "Ce texte dépasse {n} caractères. La fin n'a pas été conservée."],
+  docTitle: ['Document title', 'Titre du document'],
+  docSubtitle: ['Document type', 'Type de document'],
+  marking: ['Marking', 'Mention'],
+  markingPlaceholder: ['Marking, such as Confidential', 'Mention, comme Confidentiel'],
+  headingFor: ['Heading of {name}', 'Titre de {name}'],
+  textFor: ['Text of {name}', 'Texte de {name}'],
+  edit: ['Edit', 'Modifier'],
+  editIn: ['Edit in {name}', "Modifier à l'onglet {name}"],
+  addText: ['Add text', 'Ajouter du texte'],
+  addTextTo: ['Add text to {name}', 'Ajouter du texte à {name}'],
+  nothingYet: ['Nothing to show yet.', "Rien à afficher pour l'instant."],
+  setupCard: ['Page setup', 'Mise en page'],
+  answersShown: ['Requirements', 'Exigences'],
+  answers_all: ['Every answer', 'Toutes les réponses'],
+  answers_gaps: ['Gaps only', 'Écarts seulement'],
+  answers_totals: ['Totals only', 'Totaux seulement'],
+  pageSize: ['Page size', 'Format de page'],
+  page_letter: ['Letter', 'Lettre'],
+  page_a4: ['A4', 'A4'],
+  coverPage: ['Cover page', 'Page couverture'],
+  contentsPage: ['Contents', 'Table des matières'],
+  numbered: ['Numbered headings', 'Titres numérotés'],
+  signatures: ['Signature lines', 'Lignes de signature'],
+  landscape: ['Wide tables on landscape pages', 'Grands tableaux en format paysage'],
+  accent: ['Colour', 'Couleur'],
+  chooseLogo: ['Choose a logo', 'Choisir un logo'],
+  changeLogo: ['Change the logo', 'Changer le logo'],
+  removeLogo: ['Remove the logo', 'Retirer le logo'],
+  badLogo: ['This browser cannot read that image.', 'Ce navigateur ne peut pas lire cette image.'],
+  saveDefaults: ['Use for new assessments', 'Utiliser pour les prochaines évaluations'],
+  defaultsSaved: ['New assessments will start with this layout, organization and privacy officer', 'Les prochaines évaluations reprendront cette mise en page, cette organisation et ce responsable'],
+  clearDefaults: ['Stop using it', 'Ne plus utiliser'],
+  defaultsCleared: ['New assessments will start blank', 'Les prochaines évaluations seront vierges'],
+
   exportCard: ['Export', 'Exporter'],
+  word: ['Word document (.docx)', 'Document Word (.docx)'],
+  excel: ['Excel workbook (.xlsx)', 'Classeur Excel (.xlsx)'],
+  otherFormats: ['Other formats', 'Autres formats'],
   bundle: ['Bundle (.zip)', 'Ensemble (.zip)'],
   reportHtml: ['Report (.html)', 'Rapport (.html)'],
   reportMd: ['Report (.md)', 'Rapport (.md)'],
@@ -2696,7 +3095,6 @@ const STR = {
   problemsAssessment: ['That assessment file has problems', "Ce fichier d'évaluation comporte des problèmes"],
   andMore: ['...and {n} more', '... et {n} de plus'],
   storageFail: ['This browser is not saving your latest changes. Download a copy before you close the tab.', "Ce navigateur n'enregistre pas vos dernières modifications. Téléchargez une copie avant de fermer l'onglet."],
-  downloadCopy: ['Download a copy', 'Télécharger une copie'],
   otherTab: ['This assessment was changed in another tab or window. Keep it open in one place, or one copy will overwrite the other.', "Cette évaluation a été modifiée dans un autre onglet ou une autre fenêtre. Gardez-la ouverte à un seul endroit, sinon une copie écrasera l'autre."],
   failed: ['Something went wrong: {msg}. Your assessment was saved, but download a copy before you go on.', 'Un problème est survenu : {msg}. Votre évaluation a été enregistrée, mais téléchargez une copie avant de continuer.']
 };
@@ -2732,6 +3130,318 @@ function tErr(message) {
 const lbl = (kind, value) => P.label(kind, value, lang);
 const tx = (obj) => P.L(obj, lang);
 
+const CARET = String.fromCharCode(0xe000);
+const HIDDEN_CHARS = new RegExp('[' + String.fromCharCode(0x200b) + '-' + String.fromCharCode(0x200d) + String.fromCharCode(0xfeff) + ']', 'g');
+const BLOCK_TAGS = new Set(['P', 'DIV', 'H1', 'H2', 'H3', 'H4', 'H5', 'H6', 'LI', 'BLOCKQUOTE', 'PRE', 'SECTION', 'ARTICLE', 'HEADER', 'FOOTER', 'MAIN', 'TABLE', 'THEAD', 'TBODY', 'TR', 'DL', 'DT', 'DD', 'FIGURE', 'UL', 'OL']);
+const SKIPPED_TAGS = new Set(['SCRIPT', 'STYLE', 'HEAD', 'TITLE', 'META', 'LINK', 'TEMPLATE', 'SVG', 'OBJECT', 'IFRAME', 'NOSCRIPT']);
+const BLOCKED_FORMATS = new Set(['formatUnderline', 'formatStrikeThrough', 'formatSuperscript', 'formatSubscript', 'formatFontColor', 'formatBackColor', 'formatFontName', 'formatJustifyFull', 'formatJustifyCenter', 'formatJustifyLeft', 'formatJustifyRight', 'insertHorizontalRule', 'insertLink']);
+
+function inlineNodes(runs) {
+  return runs.map((r) => {
+    if (r.br) return h('br');
+    const text = r.i ? h('em', null, r.text) : document.createTextNode(r.text);
+    return r.b ? h('strong', null, text) : text;
+  });
+}
+
+const markupNodes = (markup) => P.parseMarkup(markup).map((b) => {
+  if (b.items) return h(b.type, null, b.items.map((x) => h('li', null, inlineNodes(x))));
+  return h(b.type === 'h' ? 'h4' : 'p', null, inlineNodes(b.runs));
+});
+
+const isWordChar = (c) => !!c && /[\p{L}\p{N}]/u.test(c);
+
+function runsMarkup(runs) {
+  const merged = [];
+  for (const r of runs) {
+    const last = merged[merged.length - 1];
+    if (!r.br && last && !last.br && last.b === r.b && last.i === r.i) last.text += r.text;
+    else merged.push(Object.assign({}, r));
+  }
+  return merged.map((r, n) => {
+    if (r.br) return '\n';
+    const [, lead, body, trail] = /^(\s*)([\s\S]*?)(\s*)$/.exec(r.text);
+    if (!body || (!r.b && !r.i)) return r.text;
+    const before = merged[n - 1];
+    const after = merged[n + 1];
+    const isInsideWord = (!lead && before && !before.br && isWordChar(before.text.slice(-1))) || (!trail && after && !after.br && isWordChar(after.text[0]));
+    const italic = r.i && (r.b || !isInsideWord) ? '_' + body + '_' : body;
+    return lead + (r.b ? '**' + italic + '**' : italic) + trail;
+  }).join('').split('\n').map((line) => line.replace(/ {2,}/g, ' ').trim()).join('\n').trim();
+}
+
+// Word puts list items on the clipboard as paragraphs with the marker in a span of its own
+function wordListItem(paragraph) {
+  const marker = Array.from(paragraph.querySelectorAll('[style]')).find((x) => /mso-list:\s*ignore/i.test(x.getAttribute('style')));
+  const type = marker && /[0-9a-z]+[.)]/i.test(marker.textContent) ? 'ol' : 'ul';
+  return { type, list: 'word-' + type };
+}
+
+// Reads what the browser or the clipboard put in an element back into the small markup PIAno stores
+function markupOf(root) {
+  const blocks = [];
+  let runs = [];
+  const end = (type, list) => {
+    const text = runsMarkup(runs);
+    runs = [];
+    if (!text) return;
+    const last = blocks[blocks.length - 1];
+    // A marker typed or pasted inside a list item would otherwise show twice
+    const line = type === 'p' ? text : text.replace(/\n/g, ' ').replace(list ? /^([-*]|\d{1,3}[.)]) +/ : '', '');
+    if (list && last && last.list === list) last.lines.push(line);
+    else blocks.push({ type, list, lines: [line] });
+  };
+  const walk = (node, style, block) => {
+    for (const child of node.childNodes) {
+      if (child.nodeType === 3) {
+        const text = child.data.replace(HIDDEN_CHARS, '').replace(/[\s\u00a0]+/g, ' ');
+        const parts = text.split(CARET);
+        parts.forEach((part, n) => {
+          if (n) runs.push({ text: CARET, b: false, i: false });
+          if (part) runs.push({ text: part, b: style.b, i: style.i });
+        });
+        continue;
+      }
+      if (child.nodeType !== 1 || SKIPPED_TAGS.has(child.nodeName.toUpperCase())) continue;
+      const tag = child.nodeName.toUpperCase();
+      if (tag === 'BR') { runs.push({ br: true }); continue; }
+      const css = child.getAttribute('style') || '';
+      if (/mso-list:\s*ignore/i.test(css)) continue;
+      const weight = child.style ? child.style.fontWeight : '';
+      const slant = child.style ? child.style.fontStyle : '';
+      const isHeading = /^H[1-6]$/.test(tag);
+      const next = {
+        b: weight ? weight === 'bold' || Number(weight) >= 600 : style.b || tag === 'B' || tag === 'STRONG',
+        i: slant ? slant === 'italic' : style.i || tag === 'I' || tag === 'EM'
+      };
+      if (!BLOCK_TAGS.has(tag)) { walk(child, next, block); continue; }
+      end(block.type, block.list);
+      if (tag === 'TR') {
+        runs.push({ text: Array.from(child.children).map((x) => x.textContent.replace(/[\s\u00a0]+/g, ' ').trim()).filter(Boolean).join(' | '), b: false, i: false });
+        end('p');
+        continue;
+      }
+      const list = tag === 'LI' ? block.list || child.parentNode : block.list;
+      const inner = isHeading ? { type: 'h' } : tag === 'LI' ? { type: list.nodeName === 'OL' ? 'ol' : 'ul', list } : /mso-list:\s*l\d/i.test(css) ? wordListItem(child) : block;
+      walk(child, isHeading ? { b: false, i: false } : next, inner);
+      end(inner.type, inner.list);
+    }
+  };
+  walk(root, { b: false, i: false }, { type: 'p' });
+  end('p');
+  return blocks.map((b) => {
+    if (b.type === 'ul') return b.lines.map((x) => '- ' + x).join('\n');
+    if (b.type === 'ol') return b.lines.map((x, i) => (i + 1) + '. ' + x).join('\n');
+    return (b.type === 'h' ? '### ' : '') + b.lines[0];
+  }).join('\n\n');
+}
+
+let activeEditor = null;
+
+function markSelection(el) {
+  const selection = window.getSelection();
+  if (!selection.rangeCount || !el.contains(selection.anchorNode)) return false;
+  const range = selection.getRangeAt(0);
+  const [start, end] = [range.cloneRange(), range.cloneRange()];
+  end.collapse(false);
+  end.insertNode(document.createTextNode(CARET));
+  if (!range.collapsed) {
+    start.collapse(true);
+    start.insertNode(document.createTextNode(CARET));
+  }
+  return true;
+}
+
+function selectMarks(el) {
+  const spots = [];
+  const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+  for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+    for (let at = node.data.indexOf(CARET); at >= 0; at = node.data.indexOf(CARET)) {
+      node.deleteData(at, 1);
+      spots.push([node, at]);
+    }
+  }
+  if (!spots.length) return;
+  const range = document.createRange();
+  range.setStart(...spots[0]);
+  range.setEnd(...spots[spots.length - 1]);
+  const selection = window.getSelection();
+  selection.removeAllRanges();
+  selection.addRange(range);
+}
+
+function richText(get, set, o) {
+  const el = h('div', { class: 'rich', contenteditable: 'true', role: 'textbox', 'aria-multiline': 'true', 'aria-label': o.label, 'data-placeholder': o.placeholder, 'aria-placeholder': o.placeholder, id: o.id, lang: A.lang, spellcheck: 'true' });
+  const editor = { el, range: null };
+  const steps = [];
+  let done = 0;
+  const show = (markup) => {
+    put(el, markupNodes(markup));
+    el.classList.toggle('is-empty', !markup.trim());
+  };
+  editor.store = () => {
+    const markup = markupOf(el);
+    el.classList.toggle('is-empty', !markup);
+    if (markup.length > o.max) toast(t('tooLong', { n: o.max }), 'error');
+    if (markup !== get()) set(markup.slice(0, o.max));
+  };
+  // Redrawing clears the browser's own undo, so these changes keep a history of their own
+  const rewrite = (before, marked) => {
+    show(marked);
+    selectMarks(el);
+    editor.store();
+    steps.length = done;
+    steps.push([before, get()]);
+    done = steps.length;
+    refreshFormatBar();
+  };
+  const stepBack = (isRedo) => {
+    const step = steps[isRedo ? done : done - 1];
+    if (!step || markupOf(el) !== step[isRedo ? 0 : 1]) return false;
+    show(step[isRedo ? 1 : 0] + CARET);
+    selectMarks(el);
+    editor.store();
+    done += isRedo ? 1 : -1;
+    return true;
+  };
+  const insert = (markup) => {
+    const isBlock = markup.includes('\n') || /^\s*([-*]|\d{1,3}[.)]|#{1,3}) /.test(markup);
+    if (!isBlock && !/\*\*|_/.test(markup)) { document.execCommand('insertText', false, markup); return; }
+    const old = get();
+    if (!document.execCommand('insertText', false, CARET)) return;
+    const [before, after = ''] = markupOf(el).split(CARET);
+    if (!isBlock) { rewrite(old, before + markup + CARET + after); return; }
+    // Pasting at the start of a list item leaves its marker with the text that follows, if there is any
+    const opened = /^([\s\S]*\n)?(- |\d{1,3}\. |### )$/.exec(before);
+    const kept = opened ? opened[1] || '' : before;
+    const rest = opened && after && !after.startsWith('\n') ? opened[2] + after : after;
+    rewrite(old, [kept.trim(), markup + CARET, rest.trim()].filter(Boolean).join('\n\n'));
+  };
+  editor.toggle = (kind) => {
+    const old = markupOf(el);
+    if (markSelection(el)) rewrite(old, P.toggleBlocks(markupOf(el), kind, CARET));
+  };
+  el.addEventListener('focus', () => {
+    activeEditor = editor;
+    if (!el.firstChild) {
+      const line = h('p', null, h('br'));
+      el.append(line);
+      window.getSelection().collapse(line, 0);
+    }
+    refreshFormatBar();
+  });
+  el.addEventListener('blur', (e) => {
+    if (isWindowSwitch()) return;
+    const selection = window.getSelection();
+    editor.range = selection.rangeCount && el.contains(selection.anchorNode) ? selection.getRangeAt(0).cloneRange() : null;
+    if (e.relatedTarget && e.relatedTarget.closest && e.relatedTarget.closest('#format-bar')) return;
+    if (activeEditor === editor) activeEditor = null;
+    refreshFormatBar();
+    afterClick(() => { if (el.isConnected && document.activeElement !== el) show(get()); });
+    if (o.after) o.after();
+  });
+  el.addEventListener('input', editor.store);
+  el.addEventListener('paste', (e) => {
+    e.preventDefault();
+    const html = e.clipboardData.getData('text/html');
+    insert(html ? markupOf(new DOMParser().parseFromString(html, 'text/html').body) : P.cleanText(e.clipboardData.getData('text/plain').replace(/\r\n?/g, '\n').trim(), o.max));
+  });
+  el.addEventListener('drop', (e) => e.preventDefault());
+  el.addEventListener('beforeinput', (e) => { if (BLOCKED_FORMATS.has(e.inputType)) e.preventDefault(); });
+  el.addEventListener('keydown', (e) => {
+    if (!(e.ctrlKey || e.metaKey)) return;
+    const kind = e.shiftKey && e.code === 'Digit8' ? 'ul' : e.shiftKey && e.code === 'Digit7' ? 'ol' : e.altKey && e.code === 'Digit3' ? 'h' : '';
+    if (kind) { e.preventDefault(); format(kind); return; }
+    const key = e.key.toLowerCase();
+    if ((key === 'z' || key === 'y') && stepBack(key === 'y' || e.shiftKey)) e.preventDefault();
+  });
+  show(get() || '');
+  return el;
+}
+
+const ASSESSMENT_TEXT = {
+  summary: { owner: () => A.conclusion, max: 20000 },
+  conditions: { owner: () => A.conclusion, max: 20000 },
+  description: { owner: () => A.project, max: 20000 },
+  purpose: { owner: () => A.project, max: 4000 }
+};
+
+function assessmentText(key, label, after) {
+  const { owner, max } = ASSESSMENT_TEXT[key];
+  const set = (v) => {
+    owner()[key] = P.cleanText(v, max);
+    touch();
+  };
+  return richText(() => owner()[key], set, { label, id: 'text-' + key, max, placeholder: t('ph_' + key), after });
+}
+
+const FORMATS = [['bold', 'bold', 'bold', 'Ctrl+B'], ['italic', 'italic', 'italic', 'Ctrl+I'], ['h', 'heading', 'subheading', 'Ctrl+Alt+3'], ['ul', 'bullets', 'bullets', 'Ctrl+Shift+8'], ['ol', 'numbers', 'numbers', 'Ctrl+Shift+7']];
+
+function hasFormat(command) {
+  if (!activeEditor) return false;
+  if (command === 'bold' || command === 'italic') return document.queryCommandState(command);
+  const at = window.getSelection().anchorNode;
+  const el = at && (at.nodeType === 1 ? at : at.parentElement);
+  return !!el && activeEditor.el.contains(el) && !!el.closest(command === 'h' ? 'h4' : command);
+}
+
+function format(command) {
+  if (!activeEditor) return;
+  if (document.activeElement !== activeEditor.el) {
+    const range = activeEditor.range;
+    activeEditor.el.focus();
+    if (range) {
+      window.getSelection().removeAllRanges();
+      window.getSelection().addRange(range);
+    }
+  }
+  if (command === 'bold' || command === 'italic') {
+    document.execCommand(command);
+    activeEditor.store();
+  } else activeEditor.toggle(command);
+  refreshFormatBar();
+}
+
+function formatBar() {
+  return h('div', { class: 'format-bar', id: 'format-bar', role: 'toolbar', 'aria-label': t('formatBar') }, FORMATS.map(([command, iconName, key, shortcut]) => {
+    const b = btn('', { icon: iconName, kind: 'ghost sm', label: t(key), title: t(key) + ' (' + shortcut + ')', disabled: true, pressed: 'false', onclick: () => format(command) });
+    b.dataset.command = command;
+    b.addEventListener('mousedown', (e) => e.preventDefault());
+    return b;
+  }));
+}
+
+function refreshFormatBar() {
+  const bar = document.getElementById('format-bar');
+  if (!bar) return;
+  for (const b of bar.children) {
+    b.disabled = !activeEditor;
+    b.setAttribute('aria-pressed', hasFormat(b.dataset.command) ? 'true' : 'false');
+  }
+}
+
+document.addEventListener('selectionchange', () => { if (activeEditor) refreshFormatBar(); });
+
+function headingField(get, set, o) {
+  const el = growing(h('textarea', { class: 'head-in ' + (o.class || ''), rows: 1, maxlength: 200, 'aria-label': o.label, placeholder: o.placeholder, id: o.id, lang: A.lang }));
+  el.value = get();
+  el.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); el.blur(); } });
+  el.addEventListener('input', () => {
+    if (/[\r\n]/.test(el.value)) el.value = el.value.replace(/[\r\n]+/g, ' ');
+    set(el.value);
+  });
+  el.addEventListener('blur', () => {
+    if (isWindowSwitch()) return;
+    afterClick(() => {
+      if (!el.isConnected || document.activeElement === el) return;
+      el.value = get();
+      fitHeight(el);
+    });
+    if (o.after) o.after();
+  });
+  return el;
+}
+
 const BUILTIN = (() => {
   try {
     return JSON.parse(document.getElementById('builtin-frameworks').textContent)
@@ -2760,44 +3470,96 @@ function availablePacks() {
 
 const isCustom = (id) => !BUILTIN.some((f) => f.id === id);
 
+function loadDefaults() {
+  try {
+    const v = JSON.parse(LS.get('piano.defaults') || 'null');
+    return v ? P.cleanDefaults(v) : null;
+  } catch (e) { return null; }
+}
+
 function createAssessment() {
   const name = P.cleanText(newDraft.name, 200).trim();
   if (!name) { toast(t('nameFirst'), 'error'); return; }
   const picks = availablePacks().filter((f) => newDraft.picks.has(f.id));
   if (!picks.length) { toast(t('pickOne'), 'error'); return; }
-  A = P.newAssessment({ frameworks: picks, name, lang, now: now(), custom: picks.filter((f) => isCustom(f.id)).map((f) => f.id) });
+  A = P.newAssessment({ frameworks: picks, name, lang, now: now(), custom: picks.filter((f) => isCustom(f.id)).map((f) => f.id), defaults: loadDefaults() });
   persist(A);
   newDraft.name = '';
   go('project');
 }
 
-async function importFramework(file) {
+function keepPack(pack) {
+  customPacks = customPacks.filter((f) => f.id !== pack.id).concat([pack]);
+  LS.set('piano.packs', JSON.stringify(customPacks));
+}
+
+async function importFramework(data) {
+  const r = P.validateFramework(data);
+  if (!r.ok) { await errorList(t('problemsFramework'), r.errors); return; }
+  keepPack(r.framework);
+  newDraft.picks.add(r.framework.id);
+  toast(t('frameworkAdded', { name: tx(r.framework.title) }));
+  rerender();
+}
+
+async function importAssessment(data) {
+  const r = P.sanitizeAssessment(data);
+  if (!r.ok) { await errorList(t('problemsAssessment'), r.errors); return; }
+  if (loadIndex().some((x) => x.id === r.assessment.id)) {
+    const ok = await confirmDialog(t('replaceTitle'), t('replaceText'), t('replace'), 'danger');
+    if (!ok) return;
+  }
+  persist(r.assessment);
+  toast(t('imported', { name: r.assessment.project.name || t('untitled') }));
+  openAssessment(r.assessment.id);
+}
+
+async function restoreBackup(data) {
+  const r = P.readBackup(data);
+  if (!r.ok) { await errorList(t('problemsBackup'), r.errors.length ? r.errors : [t('emptyBackup')]); return; }
+  const here = new Set(loadIndex().map((x) => x.id));
+  const known = r.assessments.filter((a) => here.has(a.id));
+  const choice = await openDialog(t('restoreTitle'), h('div', { class: 'stack' },
+    h('p', null, t('restoreText', { n: r.assessments.length, m: known.length })),
+    r.errors.length ? h('div', null, h('p', { class: 'strong' }, t('restoreSkipped')), h('ul', { class: 'errs' }, r.errors.slice(0, 8).map((e) => h('li', null, e)))) : null),
+  known.length
+    ? [{ label: t('cancel'), value: null }, { label: t('restoreReplace'), value: 'replace', kind: 'danger' }, { label: t('restoreKeep'), value: 'keep', kind: 'primary' }]
+    : [{ label: t('cancel'), value: null }, { label: t('restore'), value: 'keep', kind: 'primary' }]);
+  if (!choice) return;
+  const wanted = r.assessments.filter((a) => choice === 'replace' || !here.has(a.id));
+  wanted.forEach(persist);
+  r.packs.forEach(keepPack);
+  if (r.defaults && !loadDefaults()) LS.set('piano.defaults', JSON.stringify(r.defaults));
+  toast(t('restored', { n: wanted.length }));
+  rerender();
+}
+
+async function importAny(file) {
   try {
-    const r = P.validateFramework(JSON.parse(await readFile(file, 2 * 1024 * 1024)));
-    if (!r.ok) { await errorList(t('problemsFramework'), r.errors); return; }
-    customPacks = customPacks.filter((f) => f.id !== r.framework.id).concat([r.framework]);
-    LS.set('piano.packs', JSON.stringify(customPacks));
-    newDraft.picks.add(r.framework.id);
-    toast(t('frameworkAdded', { name: tx(r.framework.title) }));
-    rerender();
+    const data = JSON.parse(await readFile(file, 64 * 1024 * 1024));
+    const schema = data && data.schema;
+    if (schema === P.BACKUP_SCHEMA) await restoreBackup(data);
+    else if (schema === P.FRAMEWORK_SCHEMA) await importFramework(data);
+    else await importAssessment(data);
   } catch (e) {
     toast(e instanceof SyntaxError ? t('badJson') : e.message, 'error');
   }
 }
 
-async function importAssessment(file) {
+function backUpAll() {
+  const saved = loadIndex().map((x) => LS.get('piano.a.' + x.id)).filter(Boolean).map((raw) => JSON.parse(raw));
+  download('piano-backup-' + new Date(now()).toISOString().slice(0, 10) + '.json', 'application/json', P.buildBackup(saved, customPacks, loadDefaults(), now()));
+}
+
+function duplicateSaved(x) {
   try {
-    const r = P.sanitizeAssessment(JSON.parse(await readFile(file)));
-    if (!r.ok) { await errorList(t('problemsAssessment'), r.errors); return; }
-    if (loadIndex().some((x) => x.id === r.assessment.id)) {
-      const ok = await confirmDialog(t('replaceTitle'), t('replaceText'), t('replace'), 'danger');
-      if (!ok) return;
-    }
-    persist(r.assessment);
-    toast(t('imported', { name: r.assessment.project.name || t('untitled') }));
-    openAssessment(r.assessment.id);
+    const r = P.sanitizeAssessment(JSON.parse(LS.get('piano.a.' + x.id)));
+    if (!r.ok) { errorList(t('badSaved'), r.errors); return; }
+    const copy = P.duplicateAssessment(r.assessment, { name: t('copyOf', { name: x.name || t('untitled') }), now: now() });
+    persist(copy);
+    openAssessment(copy.id);
   } catch (e) {
-    toast(e instanceof SyntaxError ? t('badJson') : e.message, 'error');
+    toast(t('gone'), 'error');
   }
 }
 
@@ -2825,18 +3587,20 @@ function homeView() {
     h('td', { class: 'muted small' }, x.updated ? new Date(x.updated).toLocaleString(lang === 'fr' ? 'fr-CA' : 'en-CA') : ''),
     h('td', { class: 'right nowrap' },
       btn(t('open'), { onclick: () => openAssessment(x.id) }),
-      btn('', { icon: 'download', label: t('downloadName', { name: x.name || t('untitled') }), kind: 'ghost', onclick: () => exportSaved(x.id) }),
-      btn('', { icon: 'trash', label: t('deleteName', { name: x.name || t('untitled') }), kind: 'ghost', onclick: () => deleteSaved(x) }))));
+      btn('', { icon: 'copy', label: t('duplicateName', { name: x.name || t('untitled') }), title: t('duplicate'), kind: 'ghost', onclick: () => duplicateSaved(x) }),
+      btn('', { icon: 'download', label: t('downloadName', { name: x.name || t('untitled') }), title: t('downloadCopy'), kind: 'ghost', onclick: () => exportSaved(x.id) }),
+      btn('', { icon: 'trash', label: t('deleteName', { name: x.name || t('untitled') }), title: t('delete'), kind: 'ghost', onclick: () => deleteSaved(x) }))));
 
   return h('div', { class: 'home stack' },
     h('section', { class: 'card' },
-      h('h2', null, t('newTitle')),
+      h('div', { class: 'card-head' }, h('h2', null, t('newTitle')), LIBRARY.sample ? btn(t('openSample'), { icon: 'sample', kind: 'ghost', onclick: openSample }) : null),
       h('p', { class: 'muted' }, t('chooseFrameworks')),
       h('div', { class: 'packs' }, availablePacks().map(packOption)),
       h('div', { class: 'rowline' }, h('div', { class: 'grow' }, nameEl), btn(t('create'), { kind: 'primary', icon: 'plus', onclick: createAssessment })),
-      h('div', { class: 'rowline small muted sub-row' }, h('span', { class: 'grow' }, t('frameworkFileHelp')), filePicker(t('importFramework'), importFramework, { kind: 'ghost' }))),
+      h('div', { class: 'rowline small muted sub-row' }, h('span', { class: 'grow' }, t('frameworkFileHelp')), filePicker(t('importFramework'), importAny, { kind: 'ghost' }))),
     h('section', { class: 'card' },
-      h('div', { class: 'card-head' }, h('h2', null, t('saved')), filePicker(t('importAssessment'), importAssessment, { kind: 'ghost' })),
+      h('div', { class: 'card-head' }, h('h2', null, t('saved')), h('span', { class: 'chips' },
+        filePicker(t('importAssessment'), importAny, { kind: 'ghost' }), rows.length ? btn(t('backupAll'), { icon: 'download', kind: 'ghost', onclick: backUpAll }) : null)),
       rows.length ? tableWrap([t('colAssessment'), t('colOrg'), t('colStatus'), t('colUpdated'), ''], rows) : h('p', { class: 'muted' }, t('nothingSaved'))),
     h('p', { class: 'foot muted small' }, t('footer', { v: P.VERSION })));
 }
@@ -2860,7 +3624,80 @@ async function deleteSaved(x) {
   rerender();
 }
 
+const LIBRARY = (() => {
+  try {
+    return JSON.parse(document.getElementById('builtin-library').textContent);
+  } catch (e) {
+    return { elements: [], risks: [], sample: null };
+  }
+})();
+
+function pickDialog(title, groups) {
+  const chosen = new Set();
+  const refreshAdd = () => {
+    const add = document.getElementById('pick-add');
+    add.disabled = chosen.size === 0;
+    add.querySelector('span').textContent = chosen.size ? t('addCount', { n: chosen.size }) : t('add');
+  };
+  const pickRow = (x) => {
+    const row = h('label', { class: 'pick' + (x.isListed ? ' is-listed' : '') },
+      h('input', { type: 'checkbox', checked: x.isListed, disabled: x.isListed, onchange: (e) => { if (e.target.checked) chosen.add(x.id); else chosen.delete(x.id); refreshAdd(); } }),
+      h('span', { class: 'pick-text' }, h('span', null, x.name), x.detail ? h('span', { class: 'muted small' }, x.detail) : null),
+      x.isListed ? chip(t('alreadyListed')) : x.mark ? chip(x.mark) : null);
+    row.dataset.text = P.fold(x.name + ' ' + (x.detail || ''));
+    return row;
+  };
+  const body = () => {
+    const lists = groups.map((g) => h('fieldset', { class: 'pick-group' }, h('legend', null, g.name), g.items.map(pickRow)));
+    const none = h('p', { class: 'muted', hidden: true }, t('nothingFound'));
+    const search = h('input', { type: 'search', placeholder: t('search'), 'aria-label': t('search'), 'data-focus': '' });
+    search.addEventListener('input', () => {
+      const wanted = P.fold(search.value).trim();
+      for (const list of lists) {
+        const rows = Array.from(list.querySelectorAll('.pick'));
+        rows.forEach((r) => { r.hidden = !r.dataset.text.includes(wanted); });
+        list.hidden = rows.every((r) => r.hidden);
+      }
+      none.hidden = lists.some((x) => !x.hidden);
+    });
+    return h('div', { class: 'picker' }, search, h('div', { class: 'pick-lists' }, lists, none));
+  };
+  return openDialog(title, body, [{ label: t('cancel'), value: null }, { label: t('add'), value: () => Array.from(chosen), kind: 'primary', id: 'pick-add', disabled: true }]);
+}
+
+async function pickCommonData() {
+  const listed = new Set(A.data.map((x) => P.fold(x.element)));
+  const groups = P.CATEGORIES.map((c) => ({
+    name: lbl('category', c),
+    items: LIBRARY.elements.filter((x) => x.category === c).map((x) => ({ id: x.id, name: tx(x.name), mark: x.sensitive ? t('sensitive') : '', isListed: listed.has(P.fold(tx(x.name))) }))
+  })).filter((g) => g.items.length);
+  const ids = await pickDialog(t('commonData'), groups);
+  if (!ids || !ids.length) return;
+  const picked = LIBRARY.elements.filter((x) => ids.includes(x.id));
+  if (act(() => { picked.forEach((x) => P.addData(A, { element: tx(x.name), category: x.category, sensitive: x.sensitive })); })) rerender();
+}
+
+async function pickCommonRisks() {
+  const listed = new Set(A.risks.map((r) => P.fold(r.title)));
+  const groups = LIBRARY.risks.map((g) => ({
+    name: tx(g.name),
+    items: g.items.map((x) => ({ id: x.id, name: tx(x.risk), detail: P.plainText(tx(x.measures)).replace(/\n- /g, '; ').replace(/^- /, ''), isListed: listed.has(P.fold(tx(x.risk))) }))
+  }));
+  const ids = await pickDialog(t('commonRisks'), groups);
+  if (!ids || !ids.length) return;
+  const picked = LIBRARY.risks.flatMap((g) => g.items).filter((x) => ids.includes(x.id));
+  if (act(() => { picked.forEach((x) => P.addRisk(A, { title: tx(x.risk), measures: tx(x.measures) })); })) rerender();
+}
+
+function openSample() {
+  const a = P.sampleAssessment(LIBRARY.sample, BUILTIN, lang, now());
+  persist(a);
+  openAssessment(a.id);
+}
+
 let addPick = '';
+
+const richField = (key) => h('div', { class: 'field' }, h('span', { class: 'lbl' }, t(key)), assessmentText(key, t(key)));
 
 function projectView() {
   const p = A.project;
@@ -2880,15 +3717,14 @@ function projectView() {
 
   return h('div', { class: 'stack' },
     h('section', { class: 'card' }, h('h2', null, t('projectCard')),
-      h('div', { class: 'grid2' },
-        field(t('name'), input(p, 'name', { max: 200, label: t('projectName'), after: renderHeader })),
+      h('div', { class: 'grid2 trio' },
+        field(t('name'), input(p, 'name', { max: 200, label: t('projectName'), id: 'p-name', after: renderHeader })),
         field(t('org'), input(p, 'org', { max: 200 })),
         field(t('owner'), input(p, 'owner', { max: 200 })),
         field(t('privacyOfficer'), input(p, 'privacyOfficer', { max: 200 })),
         field(t('launch'), input(p, 'launch', { type: 'date', max: 10 }))),
-      h('div', { class: 'grid2' },
-        field(t('description'), area(p, 'description', { rows: 5, max: 20000, label: t('description') }), t('descriptionHint')),
-        field(t('purpose'), area(p, 'purpose', { rows: 5, max: 4000, label: t('purpose') }), t('purposeHint')))),
+      formatBar(),
+      h('div', { class: 'grid2' }, richField('description'), richField('purpose'))),
     h('section', { class: 'card', id: 'frameworks' }, h('h2', null, t('frameworksCard')),
       fwRows.length ? h('div', { class: 'rows' }, fwRows) : h('p', { class: 'muted' }, t('noFrameworks')),
       options.length
@@ -2903,7 +3739,7 @@ function projectView() {
 
 function screeningQuestion(f, s) {
   const store = A.screening[f.id];
-  return h('div', { class: 'req' },
+  return h('div', { class: 'req', id: 'sc-' + f.id + '-' + s.id },
     h('p', { class: 'req-q' }, tx(s.q)),
     tx(s.help) ? h('p', { class: 'muted small' }, tx(s.help)) : null,
     seg(P.SCREEN.map((v) => [v, lbl('screen', v)]), () => store[s.id], (v) => { store[s.id] = v; }, {
@@ -2923,72 +3759,85 @@ function screeningView() {
     tx(f.data.disclaimer) ? h('p', { class: 'muted small' }, tx(f.data.disclaimer)) : null)));
 }
 
-const dataDraft = { element: '', category: 'contact', sensitive: false, purpose: '', source: '', retention: '', location: '', access: '', recipients: '' };
+const dataDraft = { element: '', category: 'contact', sensitive: false };
 const transferDraft = { recipient: '', country: '' };
+
+const DATA_COLUMNS = [['element', 17], ['category', 12], ['sensitive', 8], ['purpose', 14], ['source', 11], ['retention', 12], ['location', 11], ['access', 10], ['recipients', 10]];
+
+function dataCell(x, key) {
+  const label = t(key) + ', ' + x.element;
+  if (key === 'category') return select(P.CATEGORIES.map((c) => [c, lbl('category', c)]), x.category, (v) => { x.category = v; touch(); }, { label });
+  if (key === 'sensitive') return h('input', { type: 'checkbox', checked: x.sensitive, 'aria-label': label, onchange: (e) => { x.sensitive = e.target.checked; touch(); refreshDataCount(); } });
+  return cell(x, key, { label, isRequired: key === 'element', class: key === 'element' ? 'strong' : '', placeholder: key === 'element' ? '' : t('eg_' + key) });
+}
+
+function dataTable() {
+  const columns = h('colgroup', null, DATA_COLUMNS.map((c) => c[1]).concat(5).map((w) => { const col = h('col'); col.style.width = w + '%'; return col; }));
+  return h('div', { class: 'tblwrap' }, h('table', { class: 'tbl grid-table' }, columns,
+    h('thead', null, h('tr', null, DATA_COLUMNS.map((c) => h('th', { scope: 'col' }, t(c[0]))), h('th', null, h('span', { class: 'sr' }, t('remove'))))),
+    h('tbody', null, A.data.map((x) => h('tr', null,
+      DATA_COLUMNS.map((c) => h('td', { class: 'cell-' + c[0], 'data-label': t(c[0]) }, dataCell(x, c[0]))),
+      h('td', { class: 'right' }, btn('', { icon: 'trash', kind: 'ghost sm', label: t('removeName', { name: x.element }), onclick: () => removeWithUndo('data', x, x.element) })))))));
+}
+
+const dataCountText = () => t('dataCount', { n: A.data.length, s: A.data.filter((x) => x.sensitive).length });
+
+function refreshDataCount() {
+  const el = document.getElementById('data-count');
+  if (el) el.textContent = dataCountText();
+}
 
 function dataView() {
   const p = A.project;
   const d = dataDraft;
   const add = () => {
     if (act(() => P.addData(A, d))) {
-      Object.assign(d, { element: '', sensitive: false, purpose: '', source: '', retention: '', location: '', access: '', recipients: '' });
+      Object.assign(d, { element: '', sensitive: false });
       rerender('#d-element');
     }
   };
-  const enter = (e) => { if (e.key === 'Enter') { e.preventDefault(); add(); } };
-  const elementEl = input(d, 'element', { max: 200, id: 'd-element', placeholder: t('elementPlaceholder'), label: t('element') });
-  elementEl.addEventListener('keydown', enter);
-  const rows = A.data.map((x) => h('tr', null,
-    h('td', null, h('strong', null, x.element), x.source ? h('div', { class: 'muted small' }, t('source') + ': ' + x.source) : null),
-    h('td', null, lbl('category', x.category)),
-    h('td', null, x.sensitive ? chip(t('sensitive'), 'lvl high') : ''),
-    h('td', null, x.purpose),
-    h('td', null, x.retention),
-    h('td', null, x.location, x.access ? h('div', { class: 'muted small' }, t('access') + ': ' + x.access) : null),
-    h('td', null, x.recipients),
-    h('td', { class: 'right' }, btn('', { icon: 'trash', kind: 'ghost', label: t('removeName', { name: x.element }), onclick: () => { if (act(() => P.removeItem(A, 'data', x.id))) rerender(); } }))));
-  const sens = A.data.filter((x) => x.sensitive).length;
+  const elementEl = input(d, 'element', { max: 200, id: 'd-element', placeholder: t('elementPlaceholder'), label: t('element'), isDraft: true });
+  elementEl.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); add(); } });
   return h('div', { class: 'stack' },
     h('section', { class: 'card' }, h('h2', null, t('proportionality')),
       h('div', { class: 'grid3' },
         field(t('people'), input(p, 'people', { max: 200, inputmode: 'numeric' })),
         field(t('medium'), select([['', ''], ...P.MEDIUM.map((m) => [m, lbl('medium', m)])], p.medium, (v) => { p.medium = v; touch(); }, { label: t('medium') })),
-        field(t('storage'), area(p, 'storage', { rows: 2, max: 2000, label: t('storage') })))),
+        field(t('storage'), growing(area(p, 'storage', { rows: 2, max: 2000, label: t('storage') }))))),
     h('section', { class: 'card', id: 'inventory' },
-      h('div', { class: 'card-head' }, h('h2', null, t('inventory')), A.data.length ? chip(t('dataCount', { n: A.data.length, s: sens })) : null),
-      rows.length ? tableWrap([t('element'), t('category'), t('sensitive'), t('purpose'), t('retention'), t('location'), t('recipients'), ''], rows) : h('p', { class: 'muted' }, t('noData')),
-      h('div', { class: 'addform' },
-        h('div', { class: 'grid3' },
-          field(t('element'), elementEl),
-          field(t('category'), select(P.CATEGORIES.map((c) => [c, lbl('category', c)]), d.category, (v) => { d.category = v; }, { label: t('category') })),
-          h('label', { class: 'check field-check' }, h('input', { type: 'checkbox', checked: d.sensitive, onchange: (e) => { d.sensitive = e.target.checked; } }), h('span', null, t('sensitive')))),
-        h('div', { class: 'grid3' },
-          field(t('purpose'), input(d, 'purpose', { max: 200 })),
-          field(t('source'), input(d, 'source', { max: 200 })),
-          field(t('retention'), input(d, 'retention', { max: 200 })),
-          field(t('location'), input(d, 'location', { max: 200 })),
-          field(t('access'), input(d, 'access', { max: 200 })),
-          field(t('recipients'), input(d, 'recipients', { max: 200 }))),
-        h('div', { class: 'rowline end' }, btn(t('addData'), { kind: 'primary', icon: 'plus', onclick: add })))));
+      h('div', { class: 'card-head' }, h('h2', null, t('inventory')), h('span', { class: 'chips' },
+        A.data.length ? h('span', { class: 'chip', id: 'data-count' }, dataCountText()) : null,
+        btn(t('chooseFromList'), { icon: 'list', id: 'pick-data', onclick: pickCommonData }))),
+      A.data.length ? dataTable() : null,
+      h('div', { class: 'addline' },
+        h('div', { class: 'grow' }, field(t('element'), elementEl)),
+        h('div', { class: 'grow' }, field(t('category'), select(P.CATEGORIES.map((c) => [c, lbl('category', c)]), d.category, (v) => { d.category = v; }, { label: t('category') }))),
+        h('label', { class: 'check field-check' }, h('input', { type: 'checkbox', checked: d.sensitive, onchange: (e) => { d.sensitive = e.target.checked; } }), h('span', null, t('sensitive'))),
+        btn(t('addData'), { kind: 'primary', icon: 'plus', onclick: add }))));
 }
 
 function transferCard(x) {
-  return h('article', { class: 'card sub' },
-    h('div', { class: 'card-head' },
-      h('h3', null, x.recipient + (x.country ? ', ' + x.country : '')),
-      btn('', { icon: 'trash', kind: 'ghost', label: t('removeName', { name: x.recipient }), onclick: () => { if (act(() => P.removeItem(A, 'transfers', x.id))) rerender(); } })),
+  const title = h('h3');
+  const refresh = () => { title.textContent = [x.recipient, x.country].filter(Boolean).join(', '); };
+  refresh();
+  return h('article', { class: 'card sub', id: 'transfer-' + x.id },
+    h('div', { class: 'card-head' }, title,
+      btn('', { icon: 'trash', kind: 'ghost', label: t('removeName', { name: x.recipient }), onclick: () => removeWithUndo('transfers', x, x.recipient) })),
+    h('div', { class: 'grid2' },
+      field(t('recipient'), cell(x, 'recipient', { label: t('recipient') + ', ' + x.id, isRequired: true, after: refresh })),
+      field(t('country'), input(x, 'country', { max: 200, label: t('country') + ', ' + x.id, after: refresh }))),
     h('div', { class: 'grid3' },
-      field(t('purpose'), input(x, 'purpose', { max: 200 })),
-      field(t('dataSent'), input(x, 'data', { max: 200 })),
+      field(t('purpose'), cell(x, 'purpose', { label: t('purpose') })),
+      field(t('dataSent'), cell(x, 'data', { label: t('dataSent') })),
       field(t('sensitivity'), select(P.SENSITIVITY.map((v) => [v, lbl('sensitivity', v)]), x.sensitivity, (v) => { x.sensitivity = v; touch(); }, { label: t('sensitivity') }))),
     h('div', { class: 'grid2' },
-      field(t('measures'), area(x, 'measures', { rows: 3, max: 2000, label: t('measures') })),
-      field(t('legal'), area(x, 'legal', { rows: 3, max: 2000, label: t('legal') }))),
+      field(t('measures'), growing(area(x, 'measures', { rows: 3, max: 2000, label: t('measures'), placeholder: t('eg_measures') }))),
+      field(t('legal'), growing(area(x, 'legal', { rows: 3, max: 2000, label: t('legal'), placeholder: t('eg_legal') })))),
     h('div', { class: 'rowline' },
       h('label', { class: 'check' }, h('input', { type: 'checkbox', checked: x.agreement, onchange: (e) => { x.agreement = e.target.checked; touch(); } }), h('span', null, t('agreement'))),
       h('span', { class: 'spacer' }),
       h('span', { class: 'lbl' }, t('conclusionLbl')),
-      seg([['yes', lbl('adequate', 'yes')], ['no', lbl('adequate', 'no')]], () => x.adequate, (v) => { x.adequate = v; }, { label: t('conclusionLbl') + ', ' + x.recipient })));
+      seg([['yes', lbl('adequate', 'yes')], ['no', lbl('adequate', 'no')]], () => x.adequate, (v) => { x.adequate = v; }, { label: t('conclusionLbl') + ', ' + x.recipient, after: refreshStatus })));
 }
 
 function transfersView() {
@@ -3007,9 +3856,9 @@ function transfersView() {
   };
   return h('div', { class: 'stack' },
     h('section', { class: 'card' }, h('h2', null, t('transfersCard')),
-      h('div', { class: 'rowline' },
-        h('div', { class: 'grow' }, field(t('recipient'), input(d, 'recipient', { max: 200, id: 't-recipient' }))),
-        h('div', { class: 'grow' }, field(t('country'), input(d, 'country', { max: 200 }))),
+      h('div', { class: 'addline' },
+        h('div', { class: 'grow' }, field(t('recipient'), input(d, 'recipient', { max: 200, id: 't-recipient', isDraft: true }))),
+        h('div', { class: 'grow' }, field(t('country'), input(d, 'country', { max: 200, isDraft: true }))),
         btn(t('addTransfer'), { kind: 'primary', icon: 'plus', onclick: add }))),
     A.transfers.length ? A.transfers.map(transferCard) : h('p', { class: 'muted' }, t('noTransfers')));
 }
@@ -3035,6 +3884,41 @@ function refreshProgress(f) {
   if (el && pg) el.textContent = t('answered', { a: pg.answered, t: pg.total });
 }
 
+let answerFilter = 'all';
+
+const isGap = (status) => status === 'no' || status === 'partly';
+const inFilter = (status, filter) => filter === 'all' || (filter === 'open' ? !status : isGap(status));
+
+function openQuestions() {
+  return A.frameworks.filter((f) => P.inScope(A, f.id)).flatMap((f) => P.items(f.data).filter((it) => !A.answers[f.id][it.id].status).map((it) => 'req-' + f.id + '-' + it.id));
+}
+
+function showNextUnanswered() {
+  const open = openQuestions();
+  if (!open.length) return;
+  const from = document.activeElement && document.activeElement.closest ? document.activeElement.closest('.req') : null;
+  const all = Array.from(document.querySelectorAll('#main .req')).map((x) => x.id);
+  const next = open.find((id) => !from || all.indexOf(id) > all.indexOf(from.id)) || open[0];
+  if (!document.getElementById(next)) { answerFilter = 'all'; rerender(); }
+  focusOn('#' + next);
+}
+
+function answerTools() {
+  const all = A.frameworks.filter((f) => P.inScope(A, f.id)).flatMap((f) => P.items(f.data).map((it) => A.answers[f.id][it.id].status));
+  const open = all.filter((s) => !s).length;
+  return h('section', { class: 'card tools', id: 'answer-tools' },
+    h('div', { class: 'seg', role: 'group', 'aria-label': t('filterLabel') }, ['all', 'open', 'gaps'].map((v) => h('button', {
+      type: 'button', class: 'seg-b', id: 'filter-' + v, 'aria-pressed': answerFilter === v ? 'true' : 'false', onclick: () => { answerFilter = v; rerender('#filter-' + v); }
+    }, t('filter_' + v) + ' ' + all.filter((s) => inFilter(s, v)).length))),
+    h('span', { class: 'spacer' }),
+    btn(t('nextUnanswered'), { icon: 'down', disabled: open === 0, id: 'next-open', onclick: showNextUnanswered }));
+}
+
+function refreshAnswerTools() {
+  const el = document.getElementById('answer-tools');
+  if (el) el.replaceWith(answerTools());
+}
+
 function requirementItem(f, it) {
   const ans = A.answers[f.id][it.id];
   const help = tx(it.help);
@@ -3044,9 +3928,9 @@ function requirementItem(f, it) {
     h('div', { class: 'rowline' },
       seg(P.ANSWERS.map((v) => [v, lbl('answer', v)]), () => ans.status, (v) => { ans.status = v; }, {
         label: t('answerFor', { ref: tx(it.ref) }),
-        after: () => { refreshRiskAction(f, it); refreshProgress(f); refreshStatus(); }
+        after: () => { refreshRiskAction(f, it); refreshProgress(f); refreshAnswerTools(); refreshStatus(); }
       }),
-      h('div', { class: 'grow' }, input(ans, 'note', { max: 2000, placeholder: t('notePlaceholder'), label: t('notePlaceholder') + ', ' + tx(it.ref) })),
+      h('div', { class: 'grow' }, cell(ans, 'note', { max: 2000, hasLines: true, placeholder: t('notePlaceholder'), label: t('notePlaceholder') + ', ' + tx(it.ref) })),
       h('span', { id: 'ra-' + f.id + '-' + it.id }, riskAction(f, it))));
 }
 
@@ -3057,14 +3941,17 @@ function requirementsView() {
   if (!scoped.length) {
     return h('section', { class: 'card empty' }, h('p', null, A.frameworks.length ? t('noneApplies') : t('noFrameworks')));
   }
-  return h('div', { class: 'stack' },
-    scoped.map((f) => h('section', { class: 'card' },
+  const shown = (f, s) => s.items.filter((it) => inFilter(A.answers[f.id][it.id].status, answerFilter));
+  const visible = scoped.filter((f) => answerFilter === 'all' || f.data.sections.some((s) => shown(f, s).length));
+  return h('div', { class: 'stack' }, answerTools(),
+    visible.length ? null : h('section', { class: 'card empty' }, h('p', null, t(answerFilter === 'open' ? 'noneOpen' : 'noneGaps'))),
+    visible.map((f) => h('section', { class: 'card' },
       h('div', { class: 'card-head' },
         h('h2', null, tx(f.data.title)),
         h('span', { class: 'chips' }, chip(lbl('obligation', f.data.obligation), 'ob ' + f.data.obligation), appliesChip(A, f.id), h('span', { class: 'chip', id: 'pg-' + f.id }, t('answered', { a: prog[f.id].answered, t: prog[f.id].total })))),
       h('p', { class: 'muted small' }, tx(f.data.law)),
       P.applicability(A, f.id) === 'unknown' ? h('p', { class: 'note' }, t('screeningOpen')) : null,
-      f.data.sections.map((s) => h('div', { class: 'section' }, h('h3', null, tx(s.title)), h('div', { class: 'reqs' }, s.items.map((it) => requirementItem(f, it))))))),
+      f.data.sections.filter((s) => shown(f, s).length).map((s) => h('div', { class: 'section' }, h('h3', null, tx(s.title)), h('div', { class: 'reqs' }, shown(f, s).map((it) => requirementItem(f, it))))))),
     out.length ? h('p', { class: 'muted small' }, t('notApplicableList', { list: out.map((f) => tx(f.data.title)).join(', ') })) : null);
 }
 
@@ -3082,7 +3969,7 @@ function matrixGrid(residual) {
   grid.forEach((row, k) => {
     const l = 3 - k;
     cells.push(h('span', { class: 'mx-head' }, lbl('likelihood', l)));
-    row.forEach((n, j) => cells.push(h('span', { class: 'mx-cell ' + P.riskLevel(l * (j + 1)), 'aria-label': lbl('likelihood', l) + ', ' + lbl('impact', j + 1) + ': ' + n }, n ? String(n) : '')));
+    row.forEach((n, j) => cells.push(h('span', { class: 'mx-cell ' + P.riskLevel(l * (j + 1)), role: 'img', 'aria-label': lbl('likelihood', l) + ', ' + lbl('impact', j + 1) + ': ' + n }, n ? String(n) : '')));
   });
   return h('div', { class: 'matrix-wrap' }, h('h3', null, residual ? t('after') : t('before')), h('div', { class: 'matrix' }, cells));
 }
@@ -3105,20 +3992,20 @@ function riskCard(r) {
   paint();
   const lv = (key, kind, blank) => select(levelOptions(kind, blank), r[key] ? String(r[key]) : '', (v) => { r[key] = v ? Number(v) : 0; touch(); paint(); }, { label: (key.startsWith('residual') ? t('after') + ', ' : '') + t(kind) + ', ' + r.id });
   const src = P.sourceLabel(A, r.source, lang);
-  return h('article', { class: 'card sub risk' },
+  return h('article', { class: 'card sub risk', id: 'risk-' + r.id },
     h('div', { class: 'card-head' },
       h('span', { class: 'chips' }, chip(r.id, 'ref'), src ? chip(t('fromRequirement', { ref: src })) : null),
       head,
-      btn('', { icon: 'trash', kind: 'ghost', label: t('removeRisk', { id: r.id }), onclick: () => { if (act(() => P.removeItem(A, 'risks', r.id))) rerender(); } })),
+      btn('', { icon: 'trash', kind: 'ghost', label: t('removeRisk', { id: r.id }), onclick: () => removeWithUndo('risks', r, r.id) })),
     field(t('riskTitle'), input(r, 'title', { max: 400, label: t('riskTitle') + ' ' + r.id })),
     h('div', { class: 'grid4' },
       field(t('likelihood'), lv('likelihood', 'likelihood', false)),
       field(t('impact'), lv('impact', 'impact', false)),
       field(t('after') + ': ' + t('likelihood').toLowerCase(), lv('residualLikelihood', 'likelihood', true)),
       field(t('after') + ': ' + t('impact').toLowerCase(), lv('residualImpact', 'impact', true))),
-    field(t('riskMeasures'), area(r, 'measures', { rows: 2, max: 2000, label: t('riskMeasures') + ' ' + r.id })),
+    field(t('riskMeasures'), growing(area(r, 'measures', { rows: 2, max: 2000, label: t('riskMeasures') + ' ' + r.id }))),
     h('div', { class: 'grid3' },
-      field(t('riskOwner'), input(r, 'owner', { max: 200, label: t('riskOwner') + ' ' + r.id })),
+      field(t('riskOwner'), input(r, 'owner', { max: 200, label: t('riskOwner') + ' ' + r.id, id: 'owner-' + r.id })),
       field(t('due'), input(r, 'due', { type: 'date', max: 10, label: t('due') + ' ' + r.id })),
       field(t('status'), select(P.RISK_STATUS.map((v) => [v, lbl('riskStatus', v)]), r.status, (v) => { r.status = v; touch(); }, { label: t('status') + ' ' + r.id }))));
 }
@@ -3135,14 +4022,14 @@ function risksView() {
   return h('div', { class: 'stack' },
     A.risks.length ? h('section', { class: 'card' }, h('h2', null, t('matrix')), h('div', { class: 'matrices', id: 'matrix' }, matrixGrid(false), matrixGrid(true))) : null,
     A.risks.length ? A.risks.map(riskCard) : h('section', { class: 'card' }, h('p', { class: 'muted' }, t('noRisks'))),
-    h('section', { class: 'card' }, h('h2', null, t('addRisk')),
-      field(t('riskTitle'), input(d, 'title', { max: 400, id: 'r-title' })),
+    h('section', { class: 'card' }, h('div', { class: 'card-head' }, h('h2', null, t('addRisk')), btn(t('chooseFromList'), { icon: 'list', id: 'pick-risks', onclick: pickCommonRisks })),
+      field(t('riskTitle'), input(d, 'title', { max: 400, id: 'r-title', isDraft: true })),
       h('div', { class: 'grid4' },
         field(t('likelihood'), select(levelOptions('likelihood', false), d.likelihood, (v) => { d.likelihood = v; }, { label: t('likelihood') })),
         field(t('impact'), select(levelOptions('impact', false), d.impact, (v) => { d.impact = v; }, { label: t('impact') })),
-        field(t('riskOwner'), input(d, 'owner', { max: 200 })),
-        field(t('due'), input(d, 'due', { type: 'date', max: 10 }))),
-      field(t('riskMeasures'), area(d, 'measures', { rows: 2, max: 2000, label: t('riskMeasures') })),
+        field(t('riskOwner'), input(d, 'owner', { max: 200, isDraft: true })),
+        field(t('due'), input(d, 'due', { type: 'date', max: 10, isDraft: true }))),
+      field(t('riskMeasures'), area(d, 'measures', { rows: 2, max: 2000, label: t('riskMeasures'), isDraft: true })),
       h('div', { class: 'rowline end' }, btn(t('addRisk'), { kind: 'primary', icon: 'plus', onclick: add }))));
 }
 
@@ -3162,40 +4049,300 @@ async function approveNow() {
     missing.length ? h('div', null, h('p', { class: 'strong' }, t('stillOpen')), h('ul', null, missing.map((m) => h('li', null, m)))) : null);
   const ok = await openDialog(t('approveTitle', { n }), body, [{ label: t('cancel'), value: false }, { label: t('approve'), value: true, kind: 'primary' }]);
   if (ok !== true) return;
-  const entry = act(() => P.approve(A, now()));
+  const entry = act(() => {
+    const privacy = A.approvals.find((x) => x.role === 'privacy');
+    if (privacy && !privacy.date) privacy.date = localDay(now());
+    return P.approve(A, now());
+  });
   if (entry && entry.n) {
     toast(t('approvedToast', { n: entry.n }));
     rerender();
   }
 }
 
+// The approver types a name on purpose; this only saves retyping one given on the Project tab
+function approverField(x) {
+  const known = x.role === 'owner' ? A.project.owner : A.project.privacyOfficer;
+  const id = 'approver-' + x.role;
+  const fill = btn(t('useName', { name: known }), { kind: 'sm', onclick: () => { if (act(() => { x.name = known; if (!x.date) x.date = localDay(now()); })) rerender('#' + id); } });
+  const refresh = () => { fill.hidden = !known || !!x.name.trim(); };
+  refresh();
+  return h('div', { class: 'grid2 tight' },
+    h('div', { class: 'with-fill' }, field(lbl('role', x.role), input(x, 'name', { max: 200, label: lbl('role', x.role), id, after: refresh })), fill),
+    field(t('date'), input(x, 'date', { type: 'date', max: 10, label: lbl('role', x.role) + ', ' + t('date') })));
+}
+
+const readyList = () => P.readiness(A).map((r) => h('li', { class: r.ok ? 'ok' : 'todo' }, icon(r.ok ? 'check' : 'circle', 14),
+  r.ok ? h('span', null, t('r_' + r.key)) : h('button', { type: 'button', class: 'link', onclick: () => goToOpen(r.key) }, t('r_' + r.key))));
+
+function approvalCard() {
+  const status = P.status(A);
+  return h('section', { class: 'card', id: 'approval' }, h('h2', null, t('approveCard')),
+    h('p', { class: status === 'changed' ? 'warn' : 'muted' }, approvalStatusText()),
+    btn(t('approveBtn', { n: A.revisions.length + 1 }), { kind: 'primary', icon: 'lock', disabled: status === 'approved', onclick: approveNow }));
+}
+
+// What still blocks an approval, and whether there is anything to approve, change with every answer on this tab
+function refreshApproval() {
+  const ready = document.getElementById('ready');
+  const card = document.getElementById('approval');
+  if (ready) redraw(ready, readyList());
+  if (card) redraw(card, Array.from(approvalCard().childNodes));
+}
+
 function conclusionView() {
   const c = A.conclusion;
-  const ready = P.readiness(A);
-  const st = P.status(A);
   const history = A.revisions.slice().reverse().map((r) => h('tr', null,
     h('td', null, String(r.n)), h('td', null, r.at.slice(0, 16).replace('T', ' ') + ' UTC'), h('td', null, lbl('decision', r.decision)), h('td', null, r.by), h('td', null, h('code', null, r.hash.slice(0, 16)))));
   return h('div', { class: 'conclusion' },
     h('div', { class: 'stack' },
-      h('section', { class: 'card' }, h('h2', null, t('summary')),
-        area(c, 'summary', { rows: 6, max: 20000, label: t('summary') }),
-        h('div', { class: 'rowline gap-top' }, h('span', { class: 'lbl' }, t('decision')),
-          seg(P.DECISIONS.map((v) => [v, lbl('decision', v)]), () => c.decision, (v) => { c.decision = v; }, { label: t('decision') })),
+      h('section', { class: 'card' }, h('div', { class: 'card-head' }, h('h2', null, t('summary')), formatBar()),
+        assessmentText('summary', t('summary')),
+        h('div', { class: 'rowline gap-top', id: 'decision' }, h('span', { class: 'lbl' }, t('decision')),
+          seg(P.DECISIONS.map((v) => [v, lbl('decision', v)]), () => c.decision, (v) => { c.decision = v; }, { label: t('decision'), after: refreshStatus })),
         h('div', { class: 'grid2 gap-top' },
-          field(t('conditions'), area(c, 'conditions', { rows: 3, max: 20000, label: t('conditions') })),
+          richField('conditions'),
           field(t('reviewDate'), input(c, 'reviewDate', { type: 'date', max: 10, label: t('reviewDate') })))),
       h('section', { class: 'card' }, h('h2', null, t('approvalsCard')),
-        A.approvals.map((x) => h('div', { class: 'grid2 tight' },
-          field(lbl('role', x.role), input(x, 'name', { max: 200, label: lbl('role', x.role) })),
-          field(t('date'), input(x, 'date', { type: 'date', max: 10, label: lbl('role', x.role) + ', ' + t('date') }))))),
+        A.approvals.map(approverField)),
       history.length ? h('section', { class: 'card' }, h('h2', null, t('history')),
         tableWrap([t('version'), t('date'), t('decision'), t('approvedBy'), 'SHA-256'], history)) : null),
     h('aside', { class: 'side stack' },
       h('section', { class: 'card' }, h('h2', null, t('readinessCard')),
-        h('ul', { class: 'ready' }, ready.map((r) => h('li', { class: r.ok ? 'ok' : 'todo' }, icon(r.ok ? 'check' : 'circle', 14), t('r_' + r.key))))),
-      h('section', { class: 'card' }, h('h2', null, t('approveCard')),
-        h('p', { class: st === 'changed' ? 'warn' : 'muted' }, approvalStatusText()),
-        btn(t('approveBtn', { n: A.revisions.length + 1 }), { kind: 'primary', icon: 'lock', disabled: st === 'approved', onclick: approveNow }))));
+        h('ul', { class: 'ready', id: 'ready' }, readyList())),
+      approvalCard()));
+}
+
+const SECTION_VIEW = { summary: 'conclusion', project: 'project', proportionality: 'data', frameworks: 'screening', data: 'data', requirements: 'requirements', transfers: 'transfers', risks: 'risks', matrix: 'risks', actions: 'risks', decision: 'conclusion', approvals: 'conclusion', history: 'conclusion' };
+const STARTER_PLACE = { consulted: 'project', flow: 'data', alternatives: 'proportionality', security: 'requirements', appendix: 'notes' };
+const WORD_TYPE = 'application/vnd.openxmlformats-officedocument.wordprocessingml.document';
+const EXCEL_TYPE = 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet';
+
+const openNotes = new Set();
+let currentSection = '';
+let draggedSection = '';
+const folded = {};
+
+// On a narrow screen the cards sit above the page, so all but the exports start closed
+function foldCard(name, title, isOpenWhenNarrow, ...content) {
+  const isOpen = name in folded ? !folded[name] : isOpenWhenNarrow || window.matchMedia('(min-width:1101px)').matches;
+  return h('details', { class: 'card fold', id: 'card-' + name, open: isOpen },
+    h('summary', { onclick: (e) => { folded[name] = e.currentTarget.parentNode.open; } }, h('h2', null, title)), content);
+}
+
+function documentText(key) {
+  const [part, id] = key.split(':');
+  const d = P.documentOf(A);
+  const own = d.sections.find((x) => x.id === id);
+  if (part === 'note') return d.notes[id] || '';
+  if (part === 'section') return own ? own.text : '';
+  if (part === 'heading') return own ? own.title : d.headings[id] || '';
+  return d[part];
+}
+
+function setText(key, value) {
+  P.setDocumentText(A, key, value);
+  touch();
+}
+
+function textEditor(key, name, kind) {
+  if (ASSESSMENT_TEXT[key]) return assessmentText(key, name, refreshPaper);
+  return richText(() => documentText(key), (v) => setText(key, v), {
+    label: name, id: 'text-' + key.replace(':', '-'), max: key.startsWith('note:') ? 4000 : 20000, placeholder: t('ph_' + (kind || 'blank')), after: refreshPaper
+  });
+}
+
+function cellNodes(cell) {
+  if (cell === null || typeof cell !== 'object') return paras(cell);
+  return [
+    cell.lead ? h('b', { class: 'lead' }, cell.lead + ' ') : null,
+    cell.markup !== undefined ? markupNodes(cell.markup) : cell.isCode ? h('code', null, cell.text) : cell.lead ? cell.text : paras(cell.text),
+    cell.note ? h('div', { class: 'cell-note' }, cell.note.split(/(\d{4}-\d\d-\d\d)/).map((part, i) => (i % 2 ? h('span', { class: 'nowrap' }, part) : part))) : null
+  ];
+}
+
+function blockNode(b, section) {
+  if (b.type === 'heading') return h('h3', null, b.text);
+  if (b.type === 'plain') return h('p', { class: b.isQuiet ? 'quiet' : '' }, b.text);
+  if (b.type === 'text') {
+    const isNote = b.key.startsWith('note:');
+    if (isNote && !b.markup && !openNotes.has(section.id)) return null;
+    return [b.title ? h('h3', null, b.title) : null, textEditor(b.key, b.title || t('textFor', { name: section.title }), section.kind)];
+  }
+  if (b.type === 'facts') {
+    return b.rows.length ? h('table', { class: 'facts' }, h('tbody', null, b.rows.map((r) => h('tr', null, h('th', { scope: 'row' }, r[0]), h('td', null, cellNodes(r[1])))))) : null;
+  }
+  const cls = (c) => (c && c.level ? 'lv-' + c.level + (c.isCentred ? ' c' : '') : '');
+  return h('div', { class: 'paper-table' }, h('table', { class: b.isMatrix ? 'matrix-table' : b.isTall ? 'tall' : '' },
+    h('colgroup', null, b.widths.map((w) => { const col = h('col'); col.style.width = w + '%'; return col; })),
+    h('thead', null, h('tr', null, b.heads.map((x) => h('th', { scope: 'col' }, x)))),
+    h('tbody', null, b.rows.map((r) => h('tr', null, r.map((c) => h('td', { class: cls(c) }, cellNodes(c))))))));
+}
+
+function sectionNode(m, s) {
+  const key = 'heading:' + s.id;
+  const blocks = s.blocks.map((b) => blockNode(b, s)).flat().filter(Boolean);
+  const source = SECTION_VIEW[s.id];
+  const canAddText = !s.isOwn && !documentText('note:' + s.id) && !openNotes.has(s.id);
+  return h('section', { class: 'paper-section', id: 'doc-' + s.id, 'data-id': s.id, onfocusin: () => { currentSection = s.id; } },
+    h('div', { class: 'paper-head' },
+      m.layout.numbered ? h('span', { class: 'paper-number' }, s.number ? s.number + '.' : '') : null,
+      headingField(() => documentText(key) || s.defaultTitle, (v) => {
+        setText(key, v.trim() === s.defaultTitle ? '' : v);
+        refreshTitle(s.id, v.trim() || s.defaultTitle || P.rt('untitledSection', A.lang));
+      }, { label: t('headingFor', { name: s.defaultTitle || s.title }), placeholder: s.defaultTitle || P.rt('untitledSection', A.lang), class: 'h2', id: 'head-' + s.id, after: refreshPaper }),
+      h('div', { class: 'paper-tools' },
+        canAddText ? btn(t('addText'), { icon: 'plus', kind: 'ghost sm', label: t('addTextTo', { name: s.title }), onclick: () => { openNotes.add(s.id); rerender('#text-note-' + s.id); } }) : null,
+        source ? btn(t('edit'), { icon: 'edit', kind: 'ghost sm', label: t('editIn', { name: t(TAB_KEYS[source]) }), title: t('editIn', { name: t(TAB_KEYS[source]) }), onclick: () => go(source) }) : null)),
+    blocks.length ? blocks : h('p', { class: 'quiet no-print' }, t('nothingYet')));
+}
+
+function coverNode(m) {
+  const l = m.layout;
+  const text = (key, shown, label, cls, placeholder) => headingField(() => documentText(key) || shown, (v) => setText(key, v.trim() === shown ? '' : v), { label, placeholder: placeholder || shown, class: cls, id: 'cover-' + key, after: refreshPaper });
+  return h('header', { class: 'paper-cover', id: 'doc-cover' },
+    l.logo ? h('img', { class: 'paper-logo', src: l.logo, alt: '' }) : null,
+    text('marking', '', t('marking'), 'marking', t('markingPlaceholder')),
+    text('subtitle', P.rt('kicker', A.lang), t('docSubtitle'), 'kicker'),
+    text('title', A.project.name || P.rt('kicker', A.lang), t('docTitle'), 'h1'),
+    m.org ? h('p', { class: 'paper-org' }, m.org) : null,
+    l.cover ? h('table', { class: 'facts' }, h('tbody', null, m.cover.slice(m.org ? 1 : 0).map((r) => h('tr', null, h('th', { scope: 'row' }, r[0]), h('td', null, r[1]))))) : h('p', { class: 'quiet' }, m.status));
+}
+
+const contentsNode = (m) => (m.layout.contents ? h('nav', { class: 'paper-toc', id: 'doc-contents', 'aria-label': P.rt('contents', A.lang) }, h('h2', null, P.rt('contents', A.lang)),
+  h('ol', null, m.sections.filter((s) => s.number).map((s) => h('li', null, h('button', { type: 'button', onclick: () => showSection(s.id) },
+    m.layout.numbered ? h('span', { class: 'toc-number' }, s.number + '.') : null, h('span', { 'data-title': s.id }, s.title)))))) : null);
+
+const closingNode = (m) => h('footer', { class: 'paper-closing', id: 'doc-closing' }, m.closing.map((x) => h('p', null, x)));
+
+const editingModel = () => P.buildDocument(A, A.lang, { isEditing: true });
+
+function showAccent(el, layout) {
+  const accent = P.accentOf(layout);
+  el.style.setProperty('--accent', '#' + accent.line);
+  el.style.setProperty('--accent-text', '#' + accent.text);
+  return el;
+}
+
+const paper = (m) => showAccent(h('article', { class: 'paper', id: 'paper', lang: A.lang },
+  coverNode(m), contentsNode(m), m.sections.filter((s) => s.isOn).map((s) => sectionNode(m, s)), closingNode(m)), m.layout);
+
+function refreshTitle(id, title) {
+  document.querySelectorAll('[data-title="' + id + '"]').forEach((x) => { x.textContent = title; });
+}
+
+// Redraws the parts nobody is typing in
+function redrawPaper() {
+  if (!document.getElementById('paper') || view !== 'document' || !A) return;
+  saveNow();
+  const m = editingModel();
+  const swap = (id, make) => {
+    const old = document.getElementById(id);
+    if (!old || old.contains(document.activeElement)) return;
+    const fresh = make();
+    if (fresh) old.replaceWith(fresh);
+  };
+  swap('doc-cover', () => coverNode(m));
+  swap('doc-contents', () => contentsNode(m));
+  swap('doc-closing', () => closingNode(m));
+  for (const s of m.sections) if (s.isOn) swap('doc-' + s.id, () => sectionNode(m, s));
+  swap('outline-list', () => outlineList(m));
+  swap('card-integrity', integrityCard);
+  refreshStatus();
+}
+
+const refreshPaper = () => afterClick(redrawPaper);
+
+function showSection(id) {
+  const el = document.getElementById('doc-' + id);
+  if (!el) return;
+  currentSection = id;
+  el.scrollIntoView({ block: 'start', behavior: window.matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' });
+  const heading = el.querySelector('.head-in');
+  if (heading) heading.focus({ preventScroll: true });
+}
+
+function moveBy(id, step) {
+  const at = P.layoutOf(A).order.indexOf(id);
+  if (!act(() => P.moveSection(A, id, at + step))) return;
+  rerender();
+  const row = document.querySelector('.outline-row[data-id="' + id + '"]');
+  const wanted = row && row.querySelector(step < 0 ? '.go-up' : '.go-down');
+  const other = row && row.querySelector(step < 0 ? '.go-down' : '.go-up');
+  if (row) (wanted.disabled ? other : wanted).focus();
+}
+
+function dropMark(e, row) {
+  const box = row.getBoundingClientRect();
+  return e.clientY > box.top + box.height / 2 ? 'after' : 'before';
+}
+
+function outlineRow(s, i, count) {
+  const row = h('li', { class: 'outline-row' + (s.isOn ? '' : ' is-off') + (s.isEmpty ? ' is-empty' : ''), 'data-id': s.id, draggable: 'true' },
+    h('span', { class: 'grip', 'aria-hidden': 'true' }, icon('grip', 14)),
+    h('input', { type: 'checkbox', id: 'on-' + s.id, checked: s.isOn, 'aria-label': t('includeName', { name: s.title }), onchange: (e) => { if (act(() => P.includeSection(A, s.id, e.target.checked))) rerender('#on-' + s.id); } }),
+    h('button', { type: 'button', class: 'outline-name', disabled: !s.isOn, onclick: () => showSection(s.id) }, h('span', { 'data-title': s.id }, s.title)),
+    h('span', { class: 'outline-actions' },
+      s.isOwn ? btn('', { icon: 'trash', kind: 'ghost sm', label: t('removeName', { name: s.title }), onclick: () => removeOwnSection(s) }) : null,
+      btn('', { icon: 'up', kind: 'ghost sm go-up', label: t('moveUp', { name: s.title }), disabled: i === 0, onclick: () => moveBy(s.id, -1) }),
+      btn('', { icon: 'down', kind: 'ghost sm go-down', label: t('moveDown', { name: s.title }), disabled: i === count - 1, onclick: () => moveBy(s.id, 1) })));
+  const clear = () => document.querySelectorAll('.outline-row').forEach((x) => x.classList.remove('drop-before', 'drop-after', 'is-dragged'));
+  row.addEventListener('dragstart', (e) => {
+    draggedSection = s.id;
+    row.classList.add('is-dragged');
+    e.dataTransfer.effectAllowed = 'move';
+    e.dataTransfer.setData('text/plain', s.title);
+  });
+  row.addEventListener('dragend', () => { draggedSection = ''; clear(); });
+  row.addEventListener('dragover', (e) => {
+    if (!draggedSection || draggedSection === s.id) return;
+    e.preventDefault();
+    const mark = dropMark(e, row);
+    row.classList.toggle('drop-before', mark === 'before');
+    row.classList.toggle('drop-after', mark === 'after');
+  });
+  row.addEventListener('dragleave', () => row.classList.remove('drop-before', 'drop-after'));
+  row.addEventListener('drop', (e) => {
+    if (!draggedSection || draggedSection === s.id) return;
+    e.preventDefault();
+    const { order } = P.layoutOf(A);
+    const from = order.indexOf(draggedSection);
+    const to = order.indexOf(s.id) + (dropMark(e, row) === 'after' ? 1 : 0);
+    const id = draggedSection;
+    draggedSection = '';
+    if (act(() => P.moveSection(A, id, from < to ? to - 1 : to))) rerender();
+  });
+  return row;
+}
+
+function removeOwnSection(s) {
+  const removed = act(() => P.removeSection(A, s.id));
+  if (!removed || !removed.section) return;
+  rerender();
+  offerUndo(t('removed', { name: s.title }), () => { P.restoreSection(A, removed); });
+}
+
+async function addSectionFlow() {
+  const kind = await chooseDialog(t('addSection'), P.SECTION_KINDS.map((k) => [k, t('kind_' + k)]));
+  if (!kind) return;
+  const isBlank = kind === 'blank';
+  const section = act(() => P.addSection(A, { kind, title: isBlank ? '' : STR['kind_' + kind][A.lang === 'fr' ? 1 : 0], after: isBlank ? currentSection : STARTER_PLACE[kind] }));
+  if (!section || !section.id) return;
+  rerender(isBlank ? '#head-' + section.id : '#text-section-' + section.id);
+  const el = document.getElementById('doc-' + section.id);
+  if (el) el.scrollIntoView({ block: 'center' });
+}
+
+const outlineList = (m) => h('ol', { class: 'outline-list', id: 'outline-list' }, m.sections.map((s, i) => outlineRow(s, i, m.sections.length)));
+
+function outlineCard(m) {
+  const preset = P.presetOf(A);
+  return foldCard('outline', t('outlineCard'), false,
+    h('div', { class: 'seg wide-seg', role: 'group', 'aria-label': t('layoutLabel') }, ['full', 'short'].map((name) => h('button', {
+      type: 'button', class: 'seg-b', id: 'preset-' + name, 'aria-pressed': preset === name ? 'true' : 'false', onclick: () => { if (act(() => P.applyPreset(A, name))) rerender('#preset-' + name); }
+    }, t('layout_' + name)))),
+    outlineList(m),
+    btn(t('addSection'), { icon: 'plus', id: 'add-section', onclick: addSectionFlow }));
 }
 
 function hashRow(label, value) {
@@ -3203,50 +4350,121 @@ function hashRow(label, value) {
     h('div', { class: 'hashval' }, h('code', null, value), btn('', { icon: 'copy', kind: 'ghost sm', label: t('copyName', { name: label }), onclick: () => copyText(value) })));
 }
 
+function integrityCard() {
+  const last = P.lastRevision(A);
+  return foldCard('integrity', t('hashesCard'), false,
+    h('p', { class: P.status(A) === 'changed' ? 'warn' : 'muted' }, approvalStatusText()),
+    last ? hashRow(t('versionHash', { n: last.n }), last.hash) : null,
+    hashRow(t('contentHash'), P.contentHash(A)),
+    h('p', { class: 'muted small' }, t('hashAdvice')));
+}
+
 function printReport() {
-  const f = document.getElementById('report-frame');
+  saveNow();
+  const frame = h('iframe', { class: 'print-frame', id: 'print-frame', title: t('previewTitle'), sandbox: 'allow-same-origin allow-modals', 'aria-hidden': 'true', tabindex: '-1' });
+  frame.addEventListener('load', () => {
+    try {
+      frame.contentWindow.focus();
+      frame.contentWindow.print();
+    } catch (e) {
+      toast(t('printFailed'), 'error');
+    }
+  });
+  frame.srcdoc = P.renderReportHtml(A, A.lang);
+  const old = document.getElementById('print-frame');
+  if (old) old.remove();
+  document.body.append(frame);
+}
+
+function exportsCard() {
+  const base = P.slug(A.project.name);
+  const report = base + '-pia-' + A.lang;
+  const isApproved = P.status(A) === 'approved';
+  const row = (label, iconName, kind, save, isOff) => btn(label, { icon: iconName, kind, disabled: isOff, onclick: () => { saveNow(); save(); } });
+  return foldCard('exports', t('exportCard'), true,
+    h('div', { class: 'exports' },
+      row(t('word'), 'file', 'primary', () => download(report + '.docx', WORD_TYPE, P.renderDocx(A, A.lang, now()))),
+      row(t('print'), 'print', '', printReport),
+      row(t('excel'), 'sheet', '', () => download(base + '-registers-' + A.lang + '.xlsx', EXCEL_TYPE, P.renderXlsx(A, A.lang, now()))),
+      row(t('bundle'), 'download', '', () => download(base + '-pia.zip', 'application/zip', P.buildBundle(A, A.lang, now()))),
+      h('details', { class: 'more' }, h('summary', null, t('otherFormats')), h('div', { class: 'exports' },
+        row(t('reportHtml'), 'download', '', () => download(report + '.html', 'text/html', P.renderReportHtml(A, A.lang))),
+        row(t('reportMd'), 'download', '', () => download(report + '.md', 'text/markdown', P.renderReportMarkdown(A, A.lang))),
+        row(t('risksCsv'), 'download', '', () => download(base + '-risks.csv', 'text/csv', P.risksCsv(A, A.lang))),
+        row(t('dataCsv'), 'download', '', () => download(base + '-data-inventory.csv', 'text/csv', P.dataCsv(A))),
+        row(t('assessmentJson'), 'download', '', () => download(base + '.assessment.json', 'application/json', JSON.stringify(A, null, 2) + '\n')),
+        row(t('recordJson'), 'download', '', () => download(base + '-record.json', 'application/json', P.recordFile(A)), !isApproved),
+        isApproved ? null : h('p', { class: 'muted small' }, t('recordLater'))))));
+}
+
+const readAsDataUrl = (file) => new Promise((resolve, reject) => {
+  const reader = new FileReader();
+  reader.addEventListener('load', () => resolve(String(reader.result)));
+  reader.addEventListener('error', () => reject(new Error(t('badLogo'))));
+  reader.readAsDataURL(file);
+});
+
+const loadImage = (src) => new Promise((resolve, reject) => {
+  const image = new Image();
+  image.addEventListener('load', () => resolve(image));
+  image.addEventListener('error', () => reject(new Error(t('badLogo'))));
+  image.src = src;
+});
+
+// The logo is redrawn as a small PNG, so nothing from the original file but its pixels is kept
+async function chooseLogo(file) {
   try {
-    f.contentWindow.focus();
-    f.contentWindow.print();
+    if (file.size > 10 * 1024 * 1024) throw new Error(t('tooLarge'));
+    const image = await loadImage(await readAsDataUrl(file));
+    const [width, height] = [image.naturalWidth || 300, image.naturalHeight || 150];
+    let logo = '';
+    for (let limit = 720; limit >= 90 && (!logo || logo.length > P.LIMITS.logo); limit /= 2) {
+      const scale = Math.min(1, limit / width, limit / 2 / height);
+      const canvas = h('canvas');
+      canvas.width = Math.max(1, Math.round(width * scale));
+      canvas.height = Math.max(1, Math.round(height * scale));
+      canvas.getContext('2d').drawImage(image, 0, 0, canvas.width, canvas.height);
+      logo = canvas.toDataURL('image/png');
+    }
+    if (act(() => P.editLayout(A, (l) => { l.logo = logo; }))) rerender();
+    if (!P.layoutOf(A).logo) toast(t('badLogo'), 'error');
   } catch (e) {
-    toast(t('printFailed'), 'error');
+    toast(e.message, 'error');
   }
 }
 
-function exportList() {
-  const base = P.slug(A.project.name);
-  const rl = A.lang;
-  const approved = P.status(A) === 'approved';
-  return [
-    [t('bundle'), true, true, () => download(base + '-pia.zip', 'application/zip', P.buildBundle(A, rl, now()))],
-    [t('reportHtml'), false, true, () => download(base + '-pia-' + rl + '.html', 'text/html', P.renderReportHtml(A, rl, { verify: true }))],
-    [t('reportMd'), false, true, () => download(base + '-pia-' + rl + '.md', 'text/markdown', P.renderReportMarkdown(A, rl))],
-    [t('risksCsv'), false, true, () => download(base + '-risks.csv', 'text/csv', P.risksCsv(A, rl))],
-    [t('dataCsv'), false, true, () => download(base + '-data-inventory.csv', 'text/csv', P.dataCsv(A))],
-    [t('recordJson'), false, approved, () => download(base + '-record.json', 'application/json', P.recordFile(A))],
-    [t('assessmentJson'), false, true, () => download(base + '.assessment.json', 'application/json', JSON.stringify(A, null, 2) + '\n')]
-  ];
+function setupCard(m) {
+  const l = m.layout;
+  const change = (key, value, focus) => { if (act(() => P.editLayout(A, (x) => { x[key] = value; }))) rerender(focus); };
+  const tick = (key, label) => h('label', { class: 'check' }, h('input', { type: 'checkbox', id: 'set-' + key, checked: l[key], onchange: (e) => change(key, e.target.checked, '#set-' + key) }), h('span', null, label));
+  const colour = h('input', { type: 'color', id: 'set-accent', 'aria-label': t('accent') });
+  colour.value = '#' + (l.accent || '121213');
+  colour.addEventListener('input', () => {
+    const value = colour.value.replace('#', '').toLowerCase();
+    if (!/^[0-9a-f]{6}$/.test(value)) return;
+    P.editLayout(A, (x) => { x.accent = value === '121213' ? '' : value; });
+    touch();
+    showAccent(document.getElementById('paper'), P.layoutOf(A));
+  });
+  return foldCard('setup', t('setupCard'), false,
+    h('div', { class: 'setup' },
+      field(t('reportLang'), select([['en', t('english')], ['fr', t('french')]], A.lang, (v) => { A.lang = v; touch(); rerender('#report-lang'); }, { label: t('reportLang'), id: 'report-lang' })),
+      field(t('answersShown'), select(P.ANSWER_DETAIL.map((v) => [v, t('answers_' + v)]), l.answers, (v) => change('answers', v, '#set-answers'), { label: t('answersShown'), id: 'set-answers' })),
+      field(t('pageSize'), select(P.PAGE_SIZES.map((v) => [v, t('page_' + v)]), l.page, (v) => change('page', v, '#set-page'), { label: t('pageSize'), id: 'set-page' })),
+      tick('cover', t('coverPage')), tick('contents', t('contentsPage')), tick('numbered', t('numbered')), tick('signatures', t('signatures')), tick('landscape', t('landscape')),
+      h('div', { class: 'rowline' }, h('span', { class: 'lbl' }, t('accent')), colour),
+      h('div', { class: 'rowline' }, filePicker(l.logo ? t('changeLogo') : t('chooseLogo'), chooseLogo, { icon: 'image', accept: 'image/png,image/jpeg,image/gif,image/webp,image/svg+xml' }),
+        l.logo ? btn('', { icon: 'trash', kind: 'ghost', label: t('removeLogo'), onclick: () => change('logo', '') }) : null),
+      btn(t('saveDefaults'), { icon: 'check', kind: 'ghost', onclick: () => { LS.set('piano.defaults', JSON.stringify(P.defaultsFrom(A))); toast(t('defaultsSaved')); rerender(); } }),
+      loadDefaults() ? btn(t('clearDefaults'), { icon: 'x', kind: 'ghost', onclick: () => { LS.del('piano.defaults'); toast(t('defaultsCleared')); rerender(); } }) : null));
 }
 
-function reportView() {
-  const last = P.lastRevision(A);
-  const approved = P.status(A) === 'approved';
-  const frame = h('iframe', { class: 'report-frame', id: 'report-frame', title: t('previewTitle'), sandbox: 'allow-same-origin allow-modals', srcdoc: P.renderReportHtml(A, A.lang, { verify: true }) });
-  return h('div', { class: 'report' },
-    h('div', { class: 'report-main' }, frame),
-    h('aside', { class: 'report-side stack' },
-      h('section', { class: 'card' },
-        field(t('reportLang'), select([['en', t('english')], ['fr', t('french')]], A.lang, (v) => { A.lang = v; touch(); rerender(); }, { label: t('reportLang'), id: 'report-lang' }))),
-      h('section', { class: 'card' }, h('h2', null, t('exportCard')),
-        h('div', { class: 'exports' },
-          exportList().map(([label, primary, on, fn]) => btn(label, { icon: 'download', kind: primary ? 'primary' : '', disabled: !on, onclick: fn })),
-          btn(t('print'), { icon: 'print', onclick: printReport })),
-        approved ? null : h('p', { class: 'muted small' }, t('recordLater'))),
-      h('section', { class: 'card' }, h('h2', null, t('hashesCard')),
-        h('p', { class: P.status(A) === 'changed' ? 'warn' : 'muted' }, approvalStatusText()),
-        last ? hashRow(t('versionHash', { n: last.n }), last.hash) : null,
-        hashRow(t('contentHash'), P.contentHash(A)),
-        h('p', { class: 'muted small' }, t('hashAdvice')))));
+function documentView() {
+  const m = editingModel();
+  return h('div', { class: 'doc' },
+    h('div', { class: 'doc-outline' }, outlineCard(m)),
+    h('aside', { class: 'doc-side stack' }, exportsCard(), setupCard(m), integrityCard()),
+    h('div', { class: 'doc-main' }, formatBar(), paper(m)));
 }
 
 function checksCard(title, checks) {
@@ -3320,12 +4538,14 @@ function verifyView() {
 
 const $app = document.getElementById('app');
 let $header;
+let $nav;
 let $tabs;
 let $notice;
 let $main;
 
-const VIEWS = ['project', 'screening', 'data', 'requirements', 'transfers', 'risks', 'conclusion', 'report'];
-const TAB_KEYS = { project: 'tabProject', screening: 'tabScreening', data: 'tabData', requirements: 'tabRequirements', transfers: 'tabTransfers', risks: 'tabRisks', conclusion: 'tabConclusion', report: 'tabReport' };
+const VIEWS = ['project', 'screening', 'data', 'requirements', 'transfers', 'risks', 'conclusion', 'document'];
+const TAB_KEYS = { project: 'tabProject', screening: 'tabScreening', data: 'tabData', requirements: 'tabRequirements', transfers: 'tabTransfers', risks: 'tabRisks', conclusion: 'tabConclusion', document: 'tabDocument' };
+const DONE_WHEN = { project: ['project'], screening: ['screened'], data: ['data'], requirements: ['answered', 'gaps'], transfers: ['transfers'], risks: ['owners'], conclusion: ['decision', 'privacy'] };
 
 function initPrefs() {
   const savedTheme = LS.get('piano.theme');
@@ -3370,7 +4590,10 @@ async function openAssessment(id) {
   if (!r.ok) { await errorList(t('badSaved'), r.errors); return; }
   A = r.assessment;
   hasUnsavedChange = false;
-  view = P.status(A) === 'approved' ? 'report' : 'project';
+  answerFilter = 'all';
+  currentSection = '';
+  openNotes.clear();
+  view = P.status(A) === 'approved' ? 'document' : 'project';
   render(true);
 }
 
@@ -3378,8 +4601,12 @@ function inAssessment() {
   return !!A && VIEWS.includes(view);
 }
 
+const pageTitle = () => (view === 'verify' ? t('verifyTitle') : inAssessment() ? A.project.name || t('untitled') : 'PIAno');
+
 function renderHeader() {
   const inside = inAssessment();
+  const heading = document.getElementById('page-title');
+  if (heading) heading.textContent = pageTitle();
   redraw($header,
     h('button', { type: 'button', class: 'brand', onclick: toHome, 'aria-label': t('home') }, h('span', { class: 'logo' }, icon('logo', 22)), h('span', null, 'PIA', h('i', null, 'no'))),
     inside ? h('div', { class: 'ex' }, h('span', { class: 'ex-name' }, A.project.name || t('untitled')), statusChip(P.status(A))) : null,
@@ -3410,6 +4637,12 @@ function tabBadge(v) {
   return '';
 }
 
+function doneSteps() {
+  const ok = Object.fromEntries(P.readiness(A).map((r) => [r.key, r.ok]));
+  const isStarted = { transfers: A.transfers.length > 0, risks: A.risks.length > 0 };
+  return new Set(Object.keys(DONE_WHEN).filter((v) => isStarted[v] !== false && DONE_WHEN[v].every((k) => ok[k])));
+}
+
 function tabKey(e) {
   if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
   const tabs = Array.from($tabs.querySelectorAll('[role=tab]'));
@@ -3419,21 +4652,81 @@ function tabKey(e) {
 }
 
 function renderTabs() {
-  if (!inAssessment()) { $tabs.hidden = true; $tabs.replaceChildren(); return; }
-  $tabs.hidden = false;
+  $nav.hidden = !inAssessment();
+  $tabs.setAttribute('aria-label', t('tabsLabel'));
+  $nav.setAttribute('aria-label', t('tabsLabel'));
+  if ($nav.hidden) { $tabs.replaceChildren(); return; }
+  const done = doneSteps();
   redraw($tabs, VIEWS.map((v) => {
     const badge = tabBadge(v);
     return h('button', {
       type: 'button', role: 'tab', class: 'tab' + (view === v ? ' on' : ''), 'aria-selected': view === v ? 'true' : 'false', tabindex: view === v ? '0' : '-1',
       onclick: () => go(v), onkeydown: tabKey
-    }, t(TAB_KEYS[v]), badge ? h('span', { class: 'badge' }, badge) : null);
+    }, t(TAB_KEYS[v]), badge ? h('span', { class: 'badge' }, badge) : null, done.has(v) ? [icon('check', 13), h('span', { class: 'sr' }, t('stepDone'))] : null);
   }));
+}
+
+function stepBar() {
+  const isSkipped = (v) => v === 'transfers' && !A.frameworks.some((f) => f.id === 'law25-transfers' && P.inScope(A, f.id));
+  const at = VIEWS.indexOf(view);
+  const back = VIEWS.slice(0, at).reverse().find((v) => !isSkipped(v));
+  const next = VIEWS.slice(at + 1).find((v) => !isSkipped(v));
+  const step = (v, key, kind) => {
+    const name = t(TAB_KEYS[v]);
+    const b = btn(t(key, { name }), { kind, id: key, onclick: () => go(v) });
+    if (key === 'nextStep') b.append(icon('next', 16)); else b.prepend(icon('back', 16));
+    return b;
+  };
+  return h('nav', { class: 'steps', 'aria-label': t('stepsLabel') }, back ? step(back, 'backStep', 'ghost') : null, next ? step(next, 'nextStep', 'primary') : null);
+}
+
+function focusOn(selector) {
+  const el = document.querySelector(selector);
+  if (!el) return;
+  el.scrollIntoView({ block: 'center' });
+  const target = el.matches('input,textarea,select,button,[contenteditable]') ? el : el.querySelector('.seg-b,input:not([type=file]),textarea,select,button');
+  if (target) target.focus({ preventScroll: true });
+}
+
+// Opens the first thing a readiness line is still waiting for
+function goToOpen(key) {
+  const spots = {
+    project: () => ['project', A.project.name.trim() ? '#text-description' : '#p-name'],
+    screened: () => {
+      const f = A.frameworks.find((x) => P.applicability(A, x.id) === 'unknown');
+      if (!f) return ['project', '#frameworks'];
+      const q = f.data.screening.find((s) => !['yes', 'no'].includes(A.screening[f.id][s.id]));
+      return ['screening', '#sc-' + f.id + '-' + q.id];
+    },
+    data: () => ['data', '#d-element'],
+    answered: () => ['requirements', '#' + (openQuestions()[0] || 'answer-tools')],
+    gaps: () => {
+      const gap = A.frameworks.filter((f) => P.inScope(A, f.id)).flatMap((f) => P.items(f.data).map((it) => ({ f, it, answer: A.answers[f.id][it.id] })))
+        .find((x) => isGap(x.answer.status) && !x.answer.note.trim() && !A.risks.some((r) => r.source === x.f.id + ':' + x.it.id));
+      return ['requirements', gap ? '#req-' + gap.f.id + '-' + gap.it.id : '#answer-tools'];
+    },
+    transfers: () => {
+      const open = A.transfers.find((x) => !x.adequate);
+      return ['transfers', open ? '#transfer-' + open.id + ' .seg' : '#t-recipient'];
+    },
+    owners: () => {
+      const risk = A.risks.find((r) => !r.owner && P.riskLevel(P.riskScore(r.residualLikelihood || r.likelihood, r.residualImpact || r.impact)) === 'high');
+      return ['risks', risk ? '#owner-' + risk.id : '#r-title'];
+    },
+    decision: () => ['conclusion', '#decision'],
+    privacy: () => ['conclusion', '#approver-privacy']
+  };
+  const [v, selector] = spots[key]();
+  answerFilter = 'all';
+  if (view !== v) go(v);
+  focusOn(selector);
 }
 
 function refreshStatus() {
   if (!inAssessment()) return;
   renderHeader();
   renderTabs();
+  if (view === 'conclusion') refreshApproval();
 }
 
 function render(top) {
@@ -3447,12 +4740,14 @@ function render(top) {
   let node;
   if (view === 'verify') node = verifyView();
   else if (!inAssessment()) { view = 'home'; node = homeView(); }
-  else node = { project: projectView, screening: screeningView, data: dataView, requirements: requirementsView, transfers: transfersView, risks: risksView, conclusion: conclusionView, report: reportView }[view]();
-  $main.replaceChildren(node);
+  else node = { project: projectView, screening: screeningView, data: dataView, requirements: requirementsView, transfers: transfersView, risks: risksView, conclusion: conclusionView, document: documentView }[view]();
+  $main.className = 'view-' + view;
+  put($main, h('h1', { class: 'sr', id: 'page-title' }, pageTitle()), node, inAssessment() ? stepBar() : null);
   window.scrollTo(0, top ? 0 : y);
   if (top) {
-    const tab = fromTab ? $tabs.querySelector('[aria-selected="true"]') : null;
-    if (tab) tab.focus();
+    const tab = $tabs.querySelector('[aria-selected="true"]');
+    if (tab) $tabs.scrollLeft = tab.offsetLeft - ($tabs.clientWidth - tab.offsetWidth) / 2;
+    if (tab && fromTab) tab.focus({ preventScroll: true });
     else $main.focus({ preventScroll: true });
   }
 }
@@ -3475,20 +4770,36 @@ function followOtherTab(e) {
   rerender();
 }
 
+function shortcut(e) {
+  if (!(e.ctrlKey || e.metaKey) || e.altKey || e.shiftKey || !inAssessment()) return;
+  const key = e.key.toLowerCase();
+  if (key === 's') {
+    e.preventDefault();
+    saveNow();
+    toast(LS.durable ? t('savedNow') : t('storageFail'), LS.durable ? '' : 'error');
+  } else if (key === 'p' && view === 'document') {
+    e.preventDefault();
+    printReport();
+  }
+}
+
 function init() {
   initPrefs();
   $header = h('header', { class: 'top' });
-  $tabs = h('nav', { class: 'tabs', role: 'tablist', 'aria-label': t('tabsLabel') });
+  $tabs = h('div', { class: 'tabs', role: 'tablist' });
+  $nav = h('nav', null, $tabs);
   $notice = h('div', { class: 'notice', role: 'alert', hidden: true });
   $main = h('main', { id: 'main', tabindex: '-1' });
-  const chrome = h('div', { class: 'chrome' }, $header, $tabs, $notice);
+  const chrome = h('div', { class: 'chrome' }, $header, $nav, $notice);
   $app.append(chrome, $main, h('div', { id: 'toasts', 'aria-live': 'polite' }));
   const fit = () => document.documentElement.style.setProperty('--chrome', chrome.offsetHeight + 'px');
   if (window.ResizeObserver) new ResizeObserver(fit).observe(chrome);
   else window.addEventListener('resize', fit);
+  try { document.execCommand('defaultParagraphSeparator', false, 'p'); } catch (e) { /* the editor reads div paragraphs too */ }
   window.addEventListener('beforeunload', saveNow);
   window.addEventListener('pagehide', saveNow);
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') saveNow(); });
+  document.addEventListener('keydown', shortcut);
   const failed = (msg) => {
     try { saveNow(); } catch (err) { /* the message below still matters */ }
     toast(t('failed', { msg: msg || '?' }), 'error');

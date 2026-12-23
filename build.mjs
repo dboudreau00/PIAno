@@ -5,7 +5,7 @@ import path from 'node:path';
 const root = path.dirname(fileURLToPath(import.meta.url));
 const read = (p) => readFileSync(path.join(root, p), 'utf8').replace(/\r\n/g, '\n');
 
-const UI_FILES = ['base', 'i18n', 'home', 'project', 'data', 'reqs', 'risks', 'conclusion', 'report', 'main'];
+const UI_FILES = ['base', 'i18n', 'editor', 'home', 'library', 'project', 'data', 'reqs', 'risks', 'conclusion', 'document', 'verify', 'main'];
 
 export function build() {
   const frameworks = readdirSync(path.join(root, 'frameworks'))
