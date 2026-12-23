@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.6.0 - 2026-12-23
 
 A document builder, Word and Excel files, and steps that show what is left. Files
 from 0.4.4 to 0.5.1 open and verify as before. A file with text typed in the

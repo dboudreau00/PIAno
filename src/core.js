@@ -5,7 +5,7 @@
 })(typeof self !== 'undefined' ? self : this, function () {
   'use strict';
 
-  const VERSION = '0.5.1';
+  const VERSION = '0.6.0';
   const FRAMEWORK_SCHEMA = 'piano.framework/1';
   const ASSESSMENT_SCHEMA = 'piano.assessment/1';
   const ASSESSMENT_SCHEMA_2 = 'piano.assessment/2';
