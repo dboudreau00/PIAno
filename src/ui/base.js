@@ -25,8 +25,25 @@ function h(tag, attrs, ...kids) {
   return el;
 }
 
+const shown = (kids) => kids.flat(Infinity).filter((k) => k !== null && k !== undefined && k !== false);
+
 function put(el, ...kids) {
-  el.replaceChildren(...kids.flat(Infinity).filter((k) => k !== null && k !== undefined && k !== false));
+  el.replaceChildren(...shown(kids));
+}
+
+// Like put, for parts redrawn while someone works: an element that would look the same stays in place,
+// so a click on it is not lost, and an element that changes hands the focus on
+function redraw(el, ...kids) {
+  const next = shown(kids);
+  next.forEach((node, i) => {
+    const old = el.childNodes[i];
+    if (!old) { el.append(node); return; }
+    if (old.isEqualNode(node)) return;
+    const hadFocus = old === document.activeElement;
+    old.replaceWith(node);
+    if (hadFocus) node.focus({ preventScroll: true });
+  });
+  while (el.childNodes.length > next.length) el.lastChild.remove();
 }
 
 const ICONS = {

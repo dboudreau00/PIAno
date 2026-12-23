@@ -480,6 +480,37 @@ console.log('Independent flows');
     assert.equal(await savedOrganization(), 'Saved again');
   });
 
+  await step('a click or a Tab key right after typing is never lost', async () => {
+    // Work is saved and the bars redrawn 250 ms after the last key, here between the press and the release
+    const typeAndPress = async (target) => {
+      await organization(page).click();
+      await page.keyboard.type('x');
+      await page.waitForTimeout(100);
+      const box = await target.boundingBox();
+      await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+      await page.mouse.down();
+      await page.waitForTimeout(260);
+      await page.mouse.up();
+      await page.waitForTimeout(400);
+    };
+    await typeAndPress(tab('Data'));
+    assert.equal(await tab('Data').getAttribute('aria-selected'), 'true');
+    await tab('Project').click();
+    await page.getByLabel('Project name').focus();
+    await page.keyboard.type('x');
+    await page.keyboard.press('Shift+Tab');
+    await page.keyboard.press('Shift+Tab');
+    const focused = () => page.evaluate(() => document.activeElement.getAttribute('aria-label'));
+    const name = await focused();
+    assert.match(name, /^Switch to (dark|light) theme$/);
+    await page.waitForTimeout(400);
+    assert.equal(await focused(), name);
+    await typeAndPress(page.locator('.brand'));
+    await page.getByRole('heading', { name: 'New assessment' }).waitFor();
+    await page.getByRole('button', { name: 'Open', exact: true }).first().click();
+    await tab('Project').waitFor();
+  });
+
   await step('every control has an accessible name in both languages', async () => {
     const check = () => page.evaluate(() => {
       const bad = [];

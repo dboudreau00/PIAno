@@ -60,7 +60,7 @@ function inAssessment() {
 
 function renderHeader() {
   const inside = inAssessment();
-  put($header,
+  redraw($header,
     h('button', { type: 'button', class: 'brand', onclick: toHome, 'aria-label': t('home') }, h('span', { class: 'logo' }, icon('logo', 22)), h('span', null, 'PIA', h('i', null, 'no'))),
     inside ? h('div', { class: 'ex' }, h('span', { class: 'ex-name' }, A.project.name || t('untitled')), statusChip(P.status(A))) : null,
     h('span', { class: 'spacer' }),
@@ -72,7 +72,7 @@ function renderHeader() {
 function refreshStorageNotice() {
   if (!$notice) return;
   $notice.hidden = LS.durable || !A;
-  put($notice, $notice.hidden ? null : [icon('warning', 16), h('span', null, t('storageFail')),
+  redraw($notice, $notice.hidden ? null : [icon('warning', 16), h('span', null, t('storageFail')),
     btn(t('downloadCopy'), { icon: 'download', kind: 'sm', onclick: () => download(P.slug(A.project.name) + '.assessment.json', 'application/json', JSON.stringify(A, null, 2) + '\n') })]);
 }
 
@@ -101,7 +101,7 @@ function tabKey(e) {
 function renderTabs() {
   if (!inAssessment()) { $tabs.hidden = true; $tabs.replaceChildren(); return; }
   $tabs.hidden = false;
-  put($tabs, VIEWS.map((v) => {
+  redraw($tabs, VIEWS.map((v) => {
     const badge = tabBadge(v);
     return h('button', {
       type: 'button', role: 'tab', class: 'tab' + (view === v ? ' on' : ''), 'aria-selected': view === v ? 'true' : 'false', tabindex: view === v ? '0' : '-1',
@@ -112,10 +112,8 @@ function renderTabs() {
 
 function refreshStatus() {
   if (!inAssessment()) return;
-  const focusTab = document.activeElement && document.activeElement.getAttribute && document.activeElement.getAttribute('role') === 'tab';
   renderHeader();
   renderTabs();
-  if (focusTab) { const tb = $tabs.querySelector('[aria-selected="true"]'); if (tb) tb.focus(); }
 }
 
 function render(top) {
