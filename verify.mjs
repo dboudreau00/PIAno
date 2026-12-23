@@ -43,7 +43,7 @@ for (const f of files) {
   let obj;
   try { obj = JSON.parse(readFileSync(f, 'utf8')); } catch (e) { line(false, 'not valid JSON'); failed++; continue; }
   let good = true;
-  if (obj && obj.schema === P.ASSESSMENT_SCHEMA) {
+  if (obj && P.isAssessmentSchema(obj.schema)) {
     const r = P.sanitizeAssessment(obj);
     if (!r.ok) { r.errors.slice(0, 8).forEach((e) => line(false, e)); failed++; continue; }
     const v = P.verifyAssessment(r.assessment);

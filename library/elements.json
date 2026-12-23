@@ -1,0 +1,62 @@
+[
+  { "id": "full-name", "category": "identity", "sensitive": false, "name": { "en": "Full name", "fr": "Nom complet" } },
+  { "id": "birth-date", "category": "identity", "sensitive": false, "name": { "en": "Date of birth", "fr": "Date de naissance" } },
+  { "id": "gender", "category": "identity", "sensitive": false, "name": { "en": "Gender", "fr": "Genre" } },
+  { "id": "photo", "category": "identity", "sensitive": false, "name": { "en": "Photograph", "fr": "Photo" } },
+  { "id": "signature", "category": "identity", "sensitive": false, "name": { "en": "Handwritten signature", "fr": "Signature manuscrite" } },
+  { "id": "language", "category": "identity", "sensitive": false, "name": { "en": "Preferred language", "fr": "Langue de préférence" } },
+
+  { "id": "email", "category": "contact", "sensitive": false, "name": { "en": "Email address", "fr": "Adresse courriel" } },
+  { "id": "phone", "category": "contact", "sensitive": false, "name": { "en": "Phone number", "fr": "Numéro de téléphone" } },
+  { "id": "home-address", "category": "contact", "sensitive": false, "name": { "en": "Home address", "fr": "Adresse du domicile" } },
+  { "id": "emergency-contact", "category": "contact", "sensitive": false, "name": { "en": "Emergency contact", "fr": "Personne à joindre en cas d'urgence" } },
+
+  { "id": "social-insurance", "category": "government-id", "sensitive": true, "name": { "en": "Social insurance number", "fr": "Numéro d'assurance sociale" } },
+  { "id": "health-card", "category": "government-id", "sensitive": true, "name": { "en": "Health card number", "fr": "Numéro de carte d'assurance maladie" } },
+  { "id": "driving-licence", "category": "government-id", "sensitive": true, "name": { "en": "Driver's licence number", "fr": "Numéro de permis de conduire" } },
+  { "id": "passport", "category": "government-id", "sensitive": true, "name": { "en": "Passport number", "fr": "Numéro de passeport" } },
+
+  { "id": "bank-account", "category": "financial", "sensitive": true, "name": { "en": "Bank account details", "fr": "Coordonnées bancaires" } },
+  { "id": "payment-card", "category": "financial", "sensitive": true, "name": { "en": "Payment card details", "fr": "Renseignements de carte de paiement" } },
+  { "id": "income", "category": "financial", "sensitive": true, "name": { "en": "Income", "fr": "Revenu" } },
+  { "id": "credit-history", "category": "financial", "sensitive": true, "name": { "en": "Credit history", "fr": "Antécédents de crédit" } },
+  { "id": "purchases", "category": "financial", "sensitive": false, "name": { "en": "Purchase history", "fr": "Historique des achats" } },
+
+  { "id": "medical-history", "category": "health", "sensitive": true, "name": { "en": "Medical history", "fr": "Antécédents médicaux" } },
+  { "id": "diagnosis", "category": "health", "sensitive": true, "name": { "en": "Diagnosis and treatment", "fr": "Diagnostic et traitement" } },
+  { "id": "test-results", "category": "health", "sensitive": true, "name": { "en": "Test results", "fr": "Résultats d'examens" } },
+  { "id": "disability", "category": "health", "sensitive": true, "name": { "en": "Disability or accommodation needs", "fr": "Handicap ou besoins d'adaptation" } },
+  { "id": "insurance-claims", "category": "health", "sensitive": true, "name": { "en": "Insurance claims", "fr": "Demandes de règlement d'assurance" } },
+
+  { "id": "fingerprint", "category": "biometric", "sensitive": true, "name": { "en": "Fingerprint", "fr": "Empreinte digitale" } },
+  { "id": "face-template", "category": "biometric", "sensitive": true, "name": { "en": "Face template", "fr": "Gabarit facial" } },
+  { "id": "voiceprint", "category": "biometric", "sensitive": true, "name": { "en": "Voiceprint", "fr": "Empreinte vocale" } },
+
+  { "id": "precise-location", "category": "location", "sensitive": true, "name": { "en": "Precise location", "fr": "Position précise" } },
+  { "id": "travel-history", "category": "location", "sensitive": true, "name": { "en": "Travel history", "fr": "Historique des déplacements" } },
+
+  { "id": "ip-address", "category": "online", "sensitive": false, "name": { "en": "IP address", "fr": "Adresse IP" } },
+  { "id": "device-id", "category": "online", "sensitive": false, "name": { "en": "Device identifier", "fr": "Identifiant d'appareil" } },
+  { "id": "browsing", "category": "online", "sensitive": false, "name": { "en": "Cookies and browsing activity", "fr": "Témoins et activités de navigation" } },
+  { "id": "credentials", "category": "online", "sensitive": true, "name": { "en": "Username and password", "fr": "Nom d'utilisateur et mot de passe" } },
+
+  { "id": "job-title", "category": "employment", "sensitive": false, "name": { "en": "Job title and department", "fr": "Titre du poste et service" } },
+  { "id": "resume", "category": "employment", "sensitive": false, "name": { "en": "Resume", "fr": "Curriculum vitae" } },
+  { "id": "performance", "category": "employment", "sensitive": true, "name": { "en": "Performance reviews", "fr": "Évaluations du rendement" } },
+  { "id": "payroll", "category": "employment", "sensitive": true, "name": { "en": "Payroll information", "fr": "Renseignements sur la paie" } },
+  { "id": "background-check", "category": "employment", "sensitive": true, "name": { "en": "Background check results", "fr": "Résultats de la vérification des antécédents" } },
+  { "id": "attendance", "category": "employment", "sensitive": false, "name": { "en": "Attendance and leave", "fr": "Présences et congés" } },
+
+  { "id": "student-number", "category": "education", "sensitive": false, "name": { "en": "Student number", "fr": "Numéro d'étudiant" } },
+  { "id": "grades", "category": "education", "sensitive": false, "name": { "en": "Grades and transcripts", "fr": "Notes et relevés de notes" } },
+
+  { "id": "child-identity", "category": "children", "sensitive": true, "name": { "en": "Child's name and age", "fr": "Nom et âge de l'enfant" } },
+  { "id": "guardian-contact", "category": "children", "sensitive": false, "name": { "en": "Parent or guardian's contact details", "fr": "Coordonnées du parent ou du tuteur" } },
+
+  { "id": "ethnic-origin", "category": "other", "sensitive": true, "name": { "en": "Ethnic origin", "fr": "Origine ethnique" } },
+  { "id": "beliefs", "category": "other", "sensitive": true, "name": { "en": "Beliefs or affiliations", "fr": "Croyances ou affiliations" } },
+  { "id": "video", "category": "other", "sensitive": false, "name": { "en": "Video surveillance footage", "fr": "Images de vidéosurveillance" } },
+  { "id": "call-recordings", "category": "other", "sensitive": false, "name": { "en": "Call recordings", "fr": "Enregistrements d'appels" } },
+  { "id": "support-messages", "category": "other", "sensitive": false, "name": { "en": "Support messages", "fr": "Échanges avec le service à la clientèle" } },
+  { "id": "survey-answers", "category": "other", "sensitive": false, "name": { "en": "Survey answers", "fr": "Réponses à un sondage" } }
+]

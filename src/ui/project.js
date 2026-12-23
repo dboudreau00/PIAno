@@ -1,5 +1,7 @@
 let addPick = '';
 
+const richField = (key) => h('div', { class: 'field' }, h('span', { class: 'lbl' }, t(key)), assessmentText(key, t(key)));
+
 function projectView() {
   const p = A.project;
   const present = new Set(A.frameworks.map((f) => f.id));
@@ -18,15 +20,14 @@ function projectView() {
 
   return h('div', { class: 'stack' },
     h('section', { class: 'card' }, h('h2', null, t('projectCard')),
-      h('div', { class: 'grid2' },
-        field(t('name'), input(p, 'name', { max: 200, label: t('projectName'), after: renderHeader })),
+      h('div', { class: 'grid2 trio' },
+        field(t('name'), input(p, 'name', { max: 200, label: t('projectName'), id: 'p-name', after: renderHeader })),
         field(t('org'), input(p, 'org', { max: 200 })),
         field(t('owner'), input(p, 'owner', { max: 200 })),
         field(t('privacyOfficer'), input(p, 'privacyOfficer', { max: 200 })),
         field(t('launch'), input(p, 'launch', { type: 'date', max: 10 }))),
-      h('div', { class: 'grid2' },
-        field(t('description'), area(p, 'description', { rows: 5, max: 20000, label: t('description') }), t('descriptionHint')),
-        field(t('purpose'), area(p, 'purpose', { rows: 5, max: 4000, label: t('purpose') }), t('purposeHint')))),
+      formatBar(),
+      h('div', { class: 'grid2' }, richField('description'), richField('purpose'))),
     h('section', { class: 'card', id: 'frameworks' }, h('h2', null, t('frameworksCard')),
       fwRows.length ? h('div', { class: 'rows' }, fwRows) : h('p', { class: 'muted' }, t('noFrameworks')),
       options.length
@@ -41,7 +42,7 @@ function projectView() {
 
 function screeningQuestion(f, s) {
   const store = A.screening[f.id];
-  return h('div', { class: 'req' },
+  return h('div', { class: 'req', id: 'sc-' + f.id + '-' + s.id },
     h('p', { class: 'req-q' }, tx(s.q)),
     tx(s.help) ? h('p', { class: 'muted small' }, tx(s.help)) : null,
     seg(P.SCREEN.map((v) => [v, lbl('screen', v)]), () => store[s.id], (v) => { store[s.id] = v; }, {

@@ -7,7 +7,7 @@
 <p align="center">
   <b>Privacy impact assessments, one key at a time.</b><br>
   Quebec Law 25, PIPEDA and Ontario PHIPA from one offline HTML file, in English and French:<br>
-  screening, a data inventory, the questions each law asks, risks, a decision, and an approval you can verify.
+  guided steps, the questions each law asks, risks, a decision, and a report you build on the page and finish in Word.
 </p>
 
 <p align="center">
@@ -19,7 +19,7 @@
 </p>
 
 <p align="center">
-  <img src="docs/screenshots/05-requirements.png" width="900" alt="The PIAno Requirements tab under its black header: the Quebec Law 25 questions with their section references, Yes, Partly, No and N.A. answers, notes, and a button that turns a gap into a risk">
+  <img src="docs/screenshots/09-document.png" width="900" alt="The PIAno Document tab: the sections of the report on the left, the report itself as a page you can type on, and the Word, PDF and Excel exports with the page setup on the right">
 </p>
 
 <p align="center"><a href="README.fr.md">Lire en français</a></p>
@@ -31,6 +31,7 @@
 - [Quick start](#quick-start)
 - [A tour](#a-tour)
 - [How an assessment runs](#how-an-assessment-runs)
+- [Building the document](#building-the-document)
 - [Frameworks](#frameworks)
 - [What you get out](#what-you-get-out)
 - [Approvals and the record](#approvals-and-the-record)
@@ -58,11 +59,16 @@ name typed at the bottom. Nobody can say which version the privacy officer
 signed, or whether the answers changed after they did.
 
 PIAno makes the assessment the record. You work through it in one HTML file, in
-English or French, and what comes out is a report in either language, a risk
-register, a data inventory, and a hash-chained history of every approved
+English or French, and what comes out is a Word report in either language, a
+risk register, a data inventory, and a hash-chained history of every approved
 version that someone else can check.
 
 ## What it does
+
+**Steps that show what is left.** Each tab leads to the next, a check marks the
+ones that are complete, and the list before approval opens whatever is still
+missing. A finished sample, one click from the home page, shows what a complete
+assessment looks like.
 
 **Screening first.** Each framework starts with two or three questions that
 decide whether it applies. Quebec Law 25 for new systems applies only when all
@@ -73,13 +79,15 @@ that does not apply drops out of the requirements, and the report says why.
 four frameworks, each with its reference (s. 3.3, Sch. 1, 4.7, O. Reg. 329/04,
 s. 6(3)), a plain explanation, and the risk to record when the answer is No.
 Answer Yes, Partly, No or N.A., add a note, and turn any gap into a risk with
-one click.
+one click. Show only the unanswered questions or only the gaps, or jump to the
+next one that is open.
 
-**A data inventory that does the proportionality work.** List each element of
-personal information with its category, whether it is sensitive, its purpose,
-source, retention, location, who has access and who it is shared with. Record
-the number of people concerned, the medium and where the information is kept:
-the factors the depth of a Law 25 assessment has to match.
+**A data inventory that does the proportionality work.** Choose the usual kinds
+of personal information from a list or add your own, then type in the table: the
+category, whether it is sensitive, its purpose, source, retention, location, who
+has access and who it is shared with. Record the number of people concerned, the
+medium and where the information is kept: the factors the depth of a Law 25
+assessment has to match.
 
 **Communications outside Quebec, one destination at a time.** For each recipient
 record the purposes, the information sent, its sensitivity, the protection
@@ -89,13 +97,19 @@ These are the four factors and the two conditions of s. 17.
 
 **Risks before and after measures.** Rate likelihood and impact from 1 to 3,
 record the measures, an owner, a due date and the rating after measures. Two
-3 by 3 matrices show where the risks sit before and after.
+3 by 3 matrices show where the risks sit before and after. Common risks, with
+the measures that usually go with them, can be picked from a list and edited.
 
 **A conclusion and an approval.** Write the summary, choose Proceed, Proceed
 with conditions or Do not proceed, set the conditions and the next review date,
 and name the project owner and the privacy officer. A readiness list shows what
 is still open (unanswered questions, gaps without a risk or a note, high risks
 without an owner, destinations without a conclusion) before you approve.
+
+**A document you build, then keep editing.** The report is a page you type on.
+Reorder, rename, hide or add sections, write between the tables, and set the
+cover, logo and page size. Export it to Word with real headings, lists, contents
+and repeating table headers, or print it, or take the registers to Excel.
 
 **Versions you can verify.** Approving hashes the whole assessment into a new
 version that is chained to the one before it. Change anything afterwards and
@@ -113,11 +127,13 @@ both languages.
 1. Get `piano.html` from the root of this repository. Each tagged release also
    attaches it with `verify.mjs` and a `SHA256SUMS` file.
 2. Open it in a browser. There is nothing to install and no server.
-3. Name the project, keep the frameworks you need ticked, and press Create
+3. Press Open the sample to look around a finished assessment. To start your
+   own, name the project, keep the frameworks you need ticked, and press Create
    assessment.
 
-Assessments are saved in the browser as you go. Download a copy from the home
-page or the Report tab to keep it or move it to another machine.
+Assessments are saved in the browser as you go. Back up all, on the home page,
+puts every one of them in a single file, and Import assessment brings them back
+on any machine.
 
 ## A tour
 
@@ -125,39 +141,46 @@ The interface takes its look from a piano. The header is black lacquer in both
 themes, and the open tab stands out in ivory. Pressed answers invert like keys,
 with a small dot for Yes, Partly or No. Framework packs are drawn as keys, and
 the risk matrices are shaded from ivory to ebony. There are two themes, ivory
-and ebony, and apart from those dots the page is black and white.
+and ebony, and apart from those dots, and the colours a document needs, the page
+is black and white.
 
 <table>
   <tr>
-    <td width="50%"><img src="docs/screenshots/01-home.png" width="430" alt="Home"><br>Home: the frameworks to include, framework import, and the assessments saved on this device</td>
+    <td width="50%"><img src="docs/screenshots/01-home.png" width="430" alt="Home"><br>Home: the frameworks to include, the sample, and the assessments saved on this device, with import and backup</td>
     <td width="50%"><img src="docs/screenshots/02-project.png" width="430" alt="Project"><br>Project: the description, purposes, owner, privacy officer and the frameworks in this assessment</td>
   </tr>
   <tr>
     <td><img src="docs/screenshots/03-screening.png" width="430" alt="Screening"><br>Screening: a few questions per framework decide whether it applies</td>
-    <td><img src="docs/screenshots/04-data.png" width="430" alt="Data"><br>Data: proportionality factors and the inventory of personal information</td>
+    <td><img src="docs/screenshots/04-data.png" width="430" alt="Data"><br>Data: proportionality factors and an inventory you type in like a table</td>
   </tr>
   <tr>
-    <td><img src="docs/screenshots/05-requirements.png" width="430" alt="Requirements"><br>Requirements: every question in scope, with its section, help, answer, note and risk</td>
+    <td><img src="docs/screenshots/16-pick-list.png" width="430" alt="Choosing from a list"><br>Common kinds of information to choose from, with a search</td>
+    <td><img src="docs/screenshots/05-requirements.png" width="430" alt="Requirements"><br>Requirements: every question in scope, with its section, help, answer, note and risk, and filters for what is open</td>
+  </tr>
+  <tr>
     <td><img src="docs/screenshots/06-transfers.png" width="430" alt="Transfers"><br>Transfers: each destination outside Quebec with the four factors and a conclusion</td>
+    <td><img src="docs/screenshots/07-risks.png" width="430" alt="Risks"><br>Risks: matrices before and after measures, and each risk with its owner and due date</td>
   </tr>
   <tr>
-    <td><img src="docs/screenshots/07-risks.png" width="430" alt="Risks"><br>Risks: matrices before and after measures, cells shaped like keys, and each risk with its owner and due date</td>
-    <td><img src="docs/screenshots/08-conclusion.png" width="430" alt="Conclusion"><br>Conclusion: decision, conditions, approvals, readiness and the approved versions</td>
-  </tr>
-  <tr>
-    <td><img src="docs/screenshots/09-report.png" width="430" alt="Report"><br>Report: the preview, the report language, the exports and the hashes</td>
-    <td><img src="docs/screenshots/10-requirements-fr.png" width="430" alt="French interface"><br>The same assessment with the interface in French</td>
-  </tr>
-  <tr>
+    <td><img src="docs/screenshots/08-conclusion.png" width="430" alt="Conclusion"><br>Conclusion: the decision, the approvals, and a list that opens whatever is still missing</td>
     <td><img src="docs/screenshots/11-verify.png" width="430" alt="Verify"><br>Verify: every check passes, including a hash recorded elsewhere</td>
-    <td><img src="docs/screenshots/12-risks-light.png" width="430" alt="Ivory theme"><br>The ivory theme, with the risk matrices shaded in grays. The theme follows the operating system until you choose</td>
+  </tr>
+  <tr>
+    <td><img src="docs/screenshots/15-add-section.png" width="430" alt="Adding a section"><br>Adding a section to the document, blank or with a starting point</td>
+    <td><img src="docs/screenshots/17-document-fr.png" width="430" alt="The document in French"><br>The document in French. The interface and the report each have their own language</td>
+  </tr>
+  <tr>
+    <td><img src="docs/screenshots/10-requirements-fr.png" width="430" alt="French interface"><br>The questions in French, with the articles as the French text of each law cites them</td>
+    <td><img src="docs/screenshots/12-document-ebony.png" width="430" alt="Ebony theme"><br>The ebony theme. The page stays white, as it will print. The theme follows the operating system until you choose</td>
   </tr>
 </table>
 
-<p align="center"><img src="docs/screenshots/13-phone-home.png" width="220" alt="Phone width"><br>Phone width: every view works without sideways scrolling</p>
+<p align="center"><img src="docs/screenshots/13-phone-document.png" width="220" alt="Phone width"><br>Phone width: every view works without sideways scrolling</p>
 
-The screenshots come from a scripted run in headless Chromium with fictional
-names and data (`PIANO_SHOTS=docs/screenshots node test/e2e.mjs`).
+The screenshots come from a scripted run in headless Chromium with the sample,
+whose names and data are fictional
+(`PIANO_SHOTS=docs/screenshots node test/e2e.mjs`). The pages of the Word file
+further down are that sample, as exported.
 
 ## How an assessment runs
 
@@ -168,7 +191,7 @@ flowchart LR
   C --> D["Requirements<br/>and transfers"]
   D -->|gaps| E["Risks<br/>before and after"]
   E --> F["Conclusion<br/>decision and approval"]
-  F -->|version n| G["Report, export<br/>and verify"]
+  F -->|version n| G["Document<br/>build, export<br/>and verify"]
   G -.->|a change| F
 ```
 
@@ -184,8 +207,43 @@ flowchart LR
 6. **Risks.** Rate each risk before and after measures and give it an owner.
 7. **Conclusion.** Decide, set the conditions and the next review, and approve.
    The new version is chained to the last.
-8. **Report.** Preview it in English or French, print or save it as a PDF, and
-   export the bundle.
+8. **Document.** Arrange the report, write what the tables do not say, and
+   export it to Word, PDF or Excel in English or French.
+
+## Building the document
+
+The Document tab shows the report as a page. It is built from the assessment, so
+the tables are always current, and everything around them is yours to change.
+
+<p align="center"><img src="docs/screenshots/14-editing.png" width="860" alt="Editing the summary on the page, with the formatting toolbar above it"><br>Click any text to edit it. The toolbar sets bold, italic, subheadings and lists</p>
+
+- **Write on the page.** The summary, description, purposes and conditions are
+  the same text as on the other tabs. Every section also takes an introduction of
+  its own, and text pasted from Word or a web page keeps its lists and bold.
+- **Arrange the sections.** Drag them or use the arrows, untick the ones a reader
+  does not need, and rename any heading by typing over it. Full has the whole
+  assessment. Short is a few pages for the people who decide: the summary, the
+  project, the action plan, the decision and the approvals.
+- **Add sections.** Start from a blank one, or from People consulted, How the
+  information flows, Alternatives considered, Security measures or Appendix. Each
+  opens where it usually belongs, with a reminder of what to write.
+- **Set up the page.** Language, Letter or A4, cover, contents, numbered headings,
+  signature lines, landscape pages for wide tables, a colour, a logo and a marking
+  such as Confidential. Use for new assessments keeps those choices, with the
+  organization and privacy officer, for the next one.
+
+<p align="center"><img src="docs/screenshots/18-word.png" width="900" alt="Four pages of the exported Word file: the cover, the summary, the risks and the decision with signature lines"><br>The Word file, as Word lays it out</p>
+
+The Word file is meant to be worked on. Section headings are Heading 1, so the
+navigation pane, the numbering and one change of style reach all of them. Lists
+are Word lists, table headers repeat on every page, spelling is checked in the
+language of the report, and the footer carries the approval status and page
+numbers. The contents are links. To add page numbers to them, click the contents
+and choose Update Table: a file that did it by itself would make Word stop and
+ask on opening.
+
+A document says what it leaves out. If you hide the risks before sending the
+report, its last line names them as left out.
 
 ## Frameworks
 
@@ -207,17 +265,20 @@ with counsel. What each pack covers is in [docs/FRAMEWORKS.md](docs/FRAMEWORKS.m
 
 | File | What it is |
 |---|---|
-| `report.html` | The report, print-ready, in the language you chose, with every value you typed escaped |
-| `report.md` | The same report as Markdown |
-| `risks.csv` | One row per risk: ratings before and after, measures, owner, due date, status, source requirement |
+| `report.docx` | The document as you built it, for Word, in the language you chose |
+| `registers.xlsx` | Data inventory, requirements, transfers and risks, one Excel sheet each, with filters and real dates |
+| `report.html` | The same document as a page, print-ready, with every value you typed escaped |
+| `report.md` | The same document as Markdown |
+| `risks.csv` | One row per risk, for import into another tool: ratings before and after, measures, owner, due date, status, source requirement |
 | `data-inventory.csv` | One row per element of personal information |
 | `record.json` | The approval record of the current version and its SHA-256 |
 | `assessment.json` | The whole assessment, to reopen, move or verify |
 | `VERIFY.txt` | How to check the bundle |
 
-The Report tab downloads each file, or all of them as one `.zip`, and prints the
-report or saves it as a PDF. A record exists only for an approved version. CSV
-cells that a spreadsheet would read as a formula are prefixed so they stay text.
+The Document tab downloads each file, or all of them as one `.zip`, and prints
+the report or saves it as a PDF. A record exists only for an approved version.
+CSV cells that a spreadsheet would read as a formula are prefixed so they stay
+text.
 
 ## Approvals and the record
 
@@ -239,16 +300,19 @@ Verification recomputes, from the file alone:
 - the version chain, so an edited, removed or reordered version is found;
 - the content hash of the last version, so anything changed after approval is found.
 
-The content hash covers everything you entered and the framework packs. It
-leaves out the version history itself, the last saved time, and the report
-language, so switching the report to French does not reopen an approval.
+The content hash covers everything you entered, including the text and headings
+typed in the document, and the framework packs. It leaves out the version history
+itself, the last saved time, the report language and the layout of the document,
+so switching the report to French or moving a section does not reopen an
+approval. Files approved in earlier versions still verify.
 
 **What the approval does not do.** This is tamper evidence, not tamper
 proofing. Someone who can rewrite the file can also rewrite every hash in it.
 The chain is worth something when the version hash is kept somewhere else, such
 as the ticket, the register or the minutes where the decision was recorded, and
-checked against it later. Timestamps come from the device clock, and the names
-are what was typed. The details are in [docs/RECORD.md](docs/RECORD.md).
+checked against it later. The hash covers the assessment, not a Word file made
+from it, which anyone can edit. Timestamps come from the device clock, and the
+names are what was typed. The details are in [docs/RECORD.md](docs/RECORD.md).
 
 ## Verifying
 
@@ -282,17 +346,20 @@ The format is in [docs/FRAMEWORKS.md](docs/FRAMEWORKS.md).
 ## Privacy and security
 
 - **No network.** The page carries a content security policy that blocks every
-  request, and the build test fails if the file contains a URL or any call that
-  could make one.
+  request, and the build test fails if the file contains a web address or any call
+  that could make one. The only addresses in it are the XML names that SVG and
+  Office files have to carry, and nothing requests them.
 - **Your data stays in your browser.** Assessments live in the browser's local
-  storage until you delete them. PIAno says so if the browser refuses to save,
-  and warns you if the same assessment is changed in a second tab.
-- **Typed text is never treated as markup.** The interface writes text nodes,
-  the report escapes every value, and the report preview runs in a frame that
-  cannot run scripts.
-- **Imported files are rebuilt, not trusted.** Assessment and framework files
+  storage until you delete them. If the browser stops saving, PIAno keeps your
+  latest changes in the page, says so, and offers a copy to download. An
+  assessment open in two tabs stays the same in both.
+- **Typed text is never treated as markup.** The interface writes text nodes, the
+  report escapes every value, and the report prints from a frame that cannot run
+  scripts. Pasted text is read for its words, lists and bold, and nothing else of
+  it is kept.
+- **Imported files are rebuilt, not trusted.** Assessments, frameworks and backups
   are copied field by field with size and nesting limits, and keys such as
-  `__proto__` are refused.
+  `__proto__` are refused. A logo is redrawn as a small PNG.
 - **What you put in is yours to protect.** An assessment describes personal
   information. It should not contain any. Use the data inventory for the kinds
   of information, not for real records.
@@ -308,15 +375,19 @@ the system's reduced motion setting, and the light and dark themes keep text
 contrast above 4.5 to 1. Phone and tablet widths are tested for sideways
 scrolling.
 
-PIAno is tested in Chromium. It uses nothing newer than the `dialog` element and
-`replaceChildren`, so current Firefox and Safari should work, but they have not
-been tried.
+Every browser test runs in Chromium, Firefox and WebKit, the engine Safari is
+built on. Safari itself has not been tried. PIAno uses nothing newer than the
+`dialog` element and `replaceChildren`.
 
 ## Limits
 
 - One person at one screen. There is no live sharing between devices.
 - Saved assessments live in one browser's storage. Some browsers give a local
-  file separate storage or none, so download what matters.
+  file separate storage or none, so back up what matters.
+- The Word file is a copy. Changes made in Word do not come back to the
+  assessment, and text you want in the approved version belongs in PIAno.
+- The Word and Excel files are tested in Microsoft Word and Excel. Other editors
+  have not been tried.
 - The clock and the timestamps are the device's, and approvals carry the names
   that were typed. PIAno does not sign anything.
 - The packs ask the questions. PIAno records the answers. It does not decide
@@ -342,8 +413,15 @@ since version N, the report says so, and approving again creates version N+1
 chained to the last. Earlier versions stay in the history.
 
 **How do I move an assessment to another machine?** Download it (the arrow on
-the home page, or Assessment (.json) on the Report tab), then Import assessment
-on the other machine.
+the home page, or Assessment (.json) on the Document tab), then Import assessment
+on the other machine. Back up all does it for every assessment at once.
+
+**Can someone without PIAno edit the report?** Yes. Send them the Word file. The
+assessment and its approval stay with you.
+
+**How do I reuse an assessment for a similar project?** Duplicate it on the home
+page. The copy keeps the answers, inventory, risks and layout, and starts as a
+draft with no decision and no approval.
 
 **Can I add BC PIPA, Alberta PIPA or the Quebec public sector act?** Not in this
 release. Write a pack: the format is documented, and an imported pack works like
@@ -352,24 +430,30 @@ a built-in one.
 ## Development
 
 ```
-node build.mjs            # builds piano.html from src/ and frameworks/
+node build.mjs            # builds piano.html from src/, frameworks/ and library/
 node build.mjs --check    # fails if piano.html is out of date
 node --test "test/*.test.mjs"
-node test/e2e.mjs         # headless Chromium drives the whole flow in both languages
+node test/e2e.mjs         # a headless browser drives every flow in both languages
 ```
 
 There are no dependencies. The unit and build tests need Node 20 or later. The
-browser run needs `playwright-core` and a Chromium it can launch; set
+browser run needs `playwright-core` and a browser it can launch; set
 `PIANO_PLAYWRIGHT` to its folder if it is not installed where Node can find it.
+`PIANO_BROWSER` picks `chromium`, `firefox` or `webkit`, and `PIANO_FLOWS` runs
+some of the flows (`assessment`, `builder`, `safety`, `access`), so they can run
+side by side.
 
 ```
 piano.html             the app, built and committed
 verify.mjs             command-line verifier
 build.mjs              inlines the sources into piano.html
-src/core.js            logic with no DOM: screening, hashing, approvals, reports, import checks
+src/core.js            logic with no DOM: screening, hashing, approvals, layout, import checks
+src/document.js        the document as a list of sections, and its HTML and Markdown
+src/office.js          the Word and Excel files
 src/ui/                the interface, one file per view, and the English and French strings
 src/style.css          styles
 frameworks/            the four framework packs
+library/               common information, common risks and the sample, in both languages
 test/                  unit, framework, build and browser tests
 docs/                  design notes, the framework format, the record format, screenshots
 ```

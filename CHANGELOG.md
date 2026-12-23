@@ -1,5 +1,56 @@
 # Changelog
 
+## Unreleased
+
+A document builder, Word and Excel files, and steps that show what is left. Files
+from 0.4.4 to 0.5.1 open and verify as before. A file with text typed in the
+document uses the new schema `piano.assessment/2`, which earlier versions refuse.
+
+### Added
+
+- Document tab in place of Report: the report as a page to type on, with sections
+  to reorder, rename, hide and add, introductions, a short version, a cover,
+  contents, a marking, a colour, a logo, Letter or A4, and landscape pages for wide
+  tables. Those choices can be kept for new assessments.
+- Word export with built-in headings, lists, contents, repeating table headers,
+  page numbers and the right spelling language, and an Excel workbook with a sheet
+  for each register.
+- Text can be bold or italic and hold lists and subheadings, on the page and on the
+  other tabs. Text pasted from Word or a web page keeps its lists and bold.
+- Next and Back on every step, a check on the ones that are complete, and a list
+  before approval that opens what is missing.
+- Common information and common risks to choose from, in English and French.
+- Filters for unanswered questions and gaps, and Next unanswered.
+- A finished sample, in English or French.
+- Duplicate an assessment, back up all of them in one file, and restore it. The
+  import buttons take an assessment, a framework or a backup.
+- Undo after removing information, a destination, a risk or a section.
+
+### Changed
+
+- The data inventory is a table to type in. Before, an entry could only be removed
+  and added again.
+- The approval covers the text typed in the document. It leaves out the layout, and
+  the document names the sections it leaves out.
+- The report starts with the summary and an overview, lists each destination in its
+  own table, and shows which risks sit in each cell of the matrix.
+
+### Fixed
+
+- Closing a second tab with the same assessment put its older copy back over newer
+  work. A tab now writes only what changed in it, and follows the other one.
+- When the browser's storage was full, reopening an assessment brought back the
+  last copy that fitted. The latest one stays in use, with a notice and a copy to
+  download.
+- After an edit on the Conclusion tab, the approval card still said that nothing had
+  changed and could not approve it.
+- A click on a tab or a header button within a moment of typing could do nothing, and
+  the keyboard could lose its place there.
+- CSV files opened in Excel showed accents as other characters.
+- The owner of a risk was headed Project owner in the report, and the report of a
+  draft said that an integrity check had failed.
+- Header buttons lost their text under the pointer in the ivory theme.
+
 ## 0.5.1 - 2026-11-29
 
 - Removed the keyboard strip under the header and the row of small keys on the

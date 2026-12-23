@@ -8,7 +8,9 @@
   const VERSION = '0.5.1';
   const FRAMEWORK_SCHEMA = 'piano.framework/1';
   const ASSESSMENT_SCHEMA = 'piano.assessment/1';
+  const ASSESSMENT_SCHEMA_2 = 'piano.assessment/2';
   const RECORD_SCHEMA = 'piano.record/1';
+  const BACKUP_SCHEMA = 'piano.backup/1';
   const LANGS = ['en', 'fr'];
   const ANSWERS = ['yes', 'partly', 'no', 'na'];
   const SCREEN = ['yes', 'no', 'unsure'];
@@ -17,7 +19,12 @@
   const SENSITIVITY = ['low', 'medium', 'high'];
   const RISK_STATUS = ['open', 'treated', 'accepted'];
   const MEDIUM = ['electronic', 'paper', 'both'];
-  const LIMITS = { short: 200, text: 4000, note: 2000, long: 20000, list: 200, frameworks: 12 };
+  const LIMITS = { short: 200, text: 4000, note: 2000, long: 20000, list: 200, frameworks: 12, sections: 40, logo: 400000 };
+  const DOC_SECTIONS = ['summary', 'project', 'proportionality', 'frameworks', 'data', 'requirements', 'transfers', 'risks', 'matrix', 'actions', 'decision', 'approvals', 'history', 'integrity', 'notes'];
+  const SHORT_SECTIONS = ['summary', 'project', 'actions', 'decision', 'approvals'];
+  const SECTION_KINDS = ['blank', 'consulted', 'flow', 'alternatives', 'security', 'appendix'];
+  const PAGE_SIZES = ['letter', 'a4'];
+  const ANSWER_DETAIL = ['all', 'gaps', 'totals'];
 
   const LABELS = {
     answer: { yes: ['Yes', 'Oui'], partly: ['Partly', 'En partie'], no: ['No', 'Non'], na: ['N.A.', 'S. O.'], '': ['Not answered', 'Sans réponse'] },
@@ -120,9 +127,33 @@
     notAnswered: ['Not answered', 'Sans réponse'],
     noApplicable: ['No framework applies yet. Complete the screening.', "Aucun cadre ne s'applique encore. Remplissez le tri préliminaire."],
     yes: ['Yes', 'Oui'],
-    no: ['No', 'Non']
+    no: ['No', 'Non'],
+    contents: ['Contents', 'Table des matières'],
+    project: ['Project', 'Projet'],
+    glance: ['At a glance', 'En bref'],
+    lastChanged: ['Last changed', 'Dernière modification'],
+    laws: ['Frameworks that apply', "Cadres qui s'appliquent"],
+    listed: ['Information listed', 'Renseignements inscrits'],
+    listedCount: ['{n}, including {s} sensitive', '{n} (sensibles : {s})'],
+    answers: ['Answers', 'Réponses'],
+    answersCount: ['{yes} Yes, {partly} Partly, {no} No, {na} N.A., {open} not answered', '{yes} Oui, {partly} En partie, {no} Non, {na} S. O., {open} sans réponse'],
+    risksCount: ['{n}, with {b} high before measures and {a} high after', '{n} (élevés avant les mesures : {b}; après les mesures : {a})'],
+    destinations: ['Destinations outside Quebec', "Destinations à l'extérieur du Québec"],
+    destinationsCount: ['{n}, with {y} adequate, {x} not adequate and {u} not concluded', '{n} (adéquates : {y}; non adéquates : {x}; non conclues : {u})'],
+    dataSent: ['Information sent', 'Renseignements communiqués'],
+    actions: ['Action plan', "Plan d'action"],
+    signature: ['Signature', 'Signature'],
+    page: ['Page', 'Page'],
+    pageOf: ['of', 'sur'],
+    untitledSection: ['Untitled section', 'Section sans titre'],
+    noneRecorded: ['None recorded.', 'Aucun élément inscrit.'],
+    riskOwner: ['Owner', 'Responsable'],
+    gapsOnly: ['Only the requirements answered Partly or No, or not answered, are listed.', 'Seules les exigences dont la réponse est En partie ou Non, ou qui sont sans réponse, sont présentées.'],
+    leftOut: ['Left out of this document: {list}.', 'Sections omises de ce document : {list}.'],
+    hashScope: ['The hashes cover the assessment kept in PIAno. This document can be edited after it is exported, so it is not proof on its own.', "Les empreintes portent sur l'évaluation conservée dans PIAno. Ce document peut être modifié après son exportation; il ne constitue donc pas une preuve à lui seul."]
   };
 
+  const isAssessmentSchema = (v) => v === ASSESSMENT_SCHEMA || v === ASSESSMENT_SCHEMA_2;
   const isObj = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
   const has = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
   const iso = (ms) => new Date(ms).toISOString();
@@ -313,6 +344,8 @@
     return { name: '', org: '', description: '', purpose: '', owner: '', privacyOfficer: '', launch: '', people: '', storage: '', medium: '' };
   }
 
+  const blankApprovals = () => [{ role: 'owner', name: '', date: '' }, { role: 'privacy', name: '', date: '' }];
+
   function attachFramework(a, fw, custom) {
     if (a.frameworks.some((f) => f.id === fw.id)) throw new Error('That framework is already in this assessment');
     if (a.frameworks.length >= LIMITS.frameworks) throw new Error('Too many frameworks');
@@ -341,13 +374,40 @@
       transfers: [],
       risks: [],
       conclusion: { summary: '', decision: '', conditions: '', reviewDate: '' },
-      approvals: [{ role: 'owner', name: '', date: '' }, { role: 'privacy', name: '', date: '' }],
+      approvals: blankApprovals(),
       revisions: []
     };
     const custom = new Set(o.custom || []);
     for (const fw of o.frameworks || []) attachFramework(a, fw, custom.has(fw.id));
     if (o.name) a.project.name = cleanText(o.name, LIMITS.short);
+    const start = cleanDefaults(o.defaults);
+    a.project.org = start.org;
+    a.project.privacyOfficer = start.privacyOfficer;
+    if (start.layout) a.layout = start.layout;
     return a;
+  }
+
+  function cleanDefaults(input) {
+    const q = isObj(input) ? input : {};
+    return { org: cleanText(q.org || '', LIMITS.short), privacyOfficer: cleanText(q.privacyOfficer || '', LIMITS.short), layout: isObj(q.layout) ? cleanLayout(q.layout, []) : null };
+  }
+
+  const defaultsFrom = (a) => cleanDefaults({ org: a.project.org, privacyOfficer: a.project.privacyOfficer, layout: layoutOf(a) });
+
+  function duplicateAssessment(a, o) {
+    const copy = JSON.parse(JSON.stringify(a));
+    const at = iso(o.now == null ? Date.now() : o.now);
+    copy.id = o.id || randomId();
+    copy.tool = 'piano ' + VERSION;
+    copy.createdAt = at;
+    copy.updatedAt = at;
+    copy.project.name = cleanText(o.name, LIMITS.short);
+    copy.project.launch = '';
+    copy.conclusion.decision = '';
+    copy.conclusion.reviewDate = '';
+    copy.approvals = blankApprovals();
+    copy.revisions = [];
+    return copy;
   }
 
   function addFramework(a, fw, custom) { attachFramework(a, fw, custom); }
@@ -468,13 +528,137 @@
     return it ? L(f.data.title, lang) + ', ' + L(it.ref, lang) : '';
   }
 
+  const ITEM_PREFIX = { data: 'd', transfers: 't', risks: 'r' };
+
   function removeItem(a, listName, id) {
-    if (!['data', 'transfers', 'risks'].includes(listName)) throw new Error('Unknown list');
-    const i = a[listName].findIndex((x) => x.id === id);
-    if (i >= 0) a[listName].splice(i, 1);
+    if (!has(ITEM_PREFIX, listName)) throw new Error('Unknown list');
+    const at = a[listName].findIndex((x) => x.id === id);
+    return at < 0 ? null : { listName, at, item: a[listName].splice(at, 1)[0] };
   }
 
-  const contentHash = (a) => sha256Hex(canonical(Object.assign({}, a, { revisions: [], updatedAt: '', lang: '' })));
+  function restoreItem(a, removed) {
+    const list = a[removed.listName];
+    const item = Object.assign({}, removed.item);
+    if (list.some((x) => x.id === item.id)) item.id = nextId(list, ITEM_PREFIX[removed.listName]);
+    list.splice(Math.min(removed.at, list.length), 0, item);
+    return item;
+  }
+
+  const blankDocument = () => ({ title: '', subtitle: '', marking: '', headings: {}, notes: {}, sections: [] });
+  const documentOf = (a) => a.document || blankDocument();
+  const ownIds = (a) => documentOf(a).sections.map((x) => x.id);
+
+  // Typed document text is hashed, so it needs schema 2. Without any, the file stays schema 1 and older versions can read it.
+  function editDocument(a, change) {
+    const d = JSON.parse(JSON.stringify(documentOf(a)));
+    const result = change(d);
+    for (const texts of [d.headings, d.notes]) for (const id of Object.keys(texts)) if (!texts[id].trim()) delete texts[id];
+    const isBlank = !d.title.trim() && !d.subtitle.trim() && !d.marking.trim() && !Object.keys(d.headings).length && !Object.keys(d.notes).length && !d.sections.length;
+    if (isBlank) { delete a.document; a.schema = ASSESSMENT_SCHEMA; } else { a.document = d; a.schema = ASSESSMENT_SCHEMA_2; }
+    return result;
+  }
+
+  function setDocumentText(a, key, value) {
+    const [part, id] = String(key).split(':');
+    editDocument(a, (d) => {
+      const own = d.sections.find((x) => x.id === id);
+      if (part === 'title' || part === 'subtitle' || part === 'marking') d[part] = cleanText(value, LIMITS.short);
+      else if (part === 'heading' && own) own.title = cleanText(value, LIMITS.short);
+      else if (part === 'heading' && DOC_SECTIONS.includes(id)) d.headings[id] = cleanText(value, LIMITS.short);
+      else if (part === 'note' && DOC_SECTIONS.includes(id)) d.notes[id] = cleanText(value, LIMITS.text);
+      else if (part === 'section' && own) own.text = cleanText(value, LIMITS.long);
+      else throw new Error('Unknown document text');
+    });
+  }
+
+  const PNG_RE = /^data:image\/png;base64,iVBORw0KGgo[A-Za-z0-9+/]+={0,2}$/;
+
+  function cleanLayout(input, own) {
+    const q = isObj(input) ? input : {};
+    const known = DOC_SECTIONS.concat(own || []);
+    const listed = (v) => Array.from(new Set(Array.isArray(v) ? v : [])).filter((id) => known.includes(id));
+    const order = listed(q.order);
+    DOC_SECTIONS.forEach((id, i) => {
+      if (order.includes(id)) return;
+      const before = DOC_SECTIONS.slice(0, i).reverse().find((x) => order.includes(x));
+      order.splice(before ? order.indexOf(before) + 1 : 0, 0, id);
+    });
+    for (const id of own || []) if (!order.includes(id)) order.splice(order.indexOf('decision'), 0, id);
+    return {
+      order, off: Array.isArray(q.off) ? listed(q.off) : ['actions'],
+      cover: q.cover !== false, contents: q.contents !== false, numbered: q.numbered !== false, signatures: q.signatures !== false, landscape: q.landscape === true,
+      page: pick(q.page, PAGE_SIZES, 'letter'), answers: pick(q.answers, ANSWER_DETAIL, 'all'),
+      accent: /^[0-9a-f]{6}$/.test(q.accent) ? q.accent : '',
+      logo: typeof q.logo === 'string' && q.logo.length <= LIMITS.logo && PNG_RE.test(q.logo) ? q.logo : ''
+    };
+  }
+
+  const layoutOf = (a) => cleanLayout(a.layout, ownIds(a));
+
+  function editLayout(a, change) {
+    const l = layoutOf(a);
+    change(l);
+    a.layout = cleanLayout(l, ownIds(a));
+  }
+
+  const PRESETS = { full: { off: ['actions'], contents: true }, short: { off: DOC_SECTIONS.filter((id) => !SHORT_SECTIONS.includes(id)), contents: false } };
+
+  function applyPreset(a, name) {
+    if (!has(PRESETS, name)) throw new Error('Unknown layout');
+    editLayout(a, (l) => { Object.assign(l, PRESETS[name]); });
+  }
+
+  function presetOf(a) {
+    const off = layoutOf(a).off.slice().sort().join();
+    return Object.keys(PRESETS).find((name) => PRESETS[name].off.slice().sort().join() === off) || '';
+  }
+
+  function moveSection(a, id, to) {
+    editLayout(a, (l) => {
+      const from = l.order.indexOf(id);
+      if (from < 0) return;
+      l.order.splice(from, 1);
+      l.order.splice(Math.max(0, Math.min(to, l.order.length)), 0, id);
+    });
+  }
+
+  function includeSection(a, id, isOn) {
+    editLayout(a, (l) => { l.off = l.off.filter((x) => x !== id).concat(isOn ? [] : [id]); });
+  }
+
+  function addSection(a, o) {
+    const own = documentOf(a).sections;
+    if (own.length >= LIMITS.sections) throw new Error('Too many entries');
+    const section = { id: nextId(own, 'x'), kind: pick(o.kind, SECTION_KINDS, 'blank'), title: cleanText(o.title || '', LIMITS.short).trim(), text: cleanText(o.text || '', LIMITS.long) };
+    editDocument(a, (d) => { d.sections.push(section); });
+    const { order } = layoutOf(a);
+    const after = order.indexOf(o.after);
+    if (after >= 0) moveSection(a, section.id, order.indexOf(section.id) < after ? after : after + 1);
+    else editLayout(a, () => {});
+    return section;
+  }
+
+  function removeSection(a, id) {
+    const section = documentOf(a).sections.find((x) => x.id === id);
+    if (!section) return null;
+    const { order, off } = layoutOf(a);
+    const removed = { section: Object.assign({}, section), at: order.indexOf(id), isOn: !off.includes(id) };
+    editDocument(a, (d) => { d.sections = d.sections.filter((x) => x.id !== id); });
+    editLayout(a, () => {});
+    return removed;
+  }
+
+  function restoreSection(a, removed) {
+    const section = Object.assign({}, removed.section);
+    const own = documentOf(a).sections;
+    if (own.some((x) => x.id === section.id)) section.id = nextId(own, 'x');
+    editDocument(a, (d) => { d.sections.push(section); });
+    moveSection(a, section.id, removed.at);
+    includeSection(a, section.id, removed.isOn);
+    return section;
+  }
+
+  const contentHash = (a) => sha256Hex(canonical(Object.assign({}, a, { revisions: [], updatedAt: '', lang: '', layout: undefined })));
   const genesis = (id) => sha256Hex('piano/1:' + id);
   const lastRevision = (a) => (a.revisions.length ? a.revisions[a.revisions.length - 1] : null);
 
@@ -547,7 +731,7 @@
   function verifyAssessment(a) {
     const checks = [];
     const add = (key, ok, detail) => checks.push({ key, ok: !!ok, detail: detail || '' });
-    add('schema', a.schema === ASSESSMENT_SCHEMA, a.schema);
+    add('schema', isAssessmentSchema(a.schema), a.schema);
     const changed = a.frameworks.filter((f) => { try { return frameworkHash(f.data) !== f.hash; } catch (e) { return true; } }).map((f) => f.id);
     add('frameworks', changed.length === 0, changed.length ? changed.join(', ') : a.frameworks.map((f) => f.id + ' ' + f.version).join(', '));
     const last = lastRevision(a);
@@ -612,186 +796,15 @@
     return String(v == null ? '' : v).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   }
 
-  const block = (t) => String(t || '').split(/\n{2,}/).filter((x) => x.trim()).map((p) => '<p>' + esc(p).replace(/\n/g, '<br>') + '</p>').join('');
-
-  const REPORT_CSS = [
-    'body{margin:0;background:#fff;color:#121213;font:14px/1.55 ui-sans-serif,system-ui,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}',
-    'main{max-width:900px;margin:0 auto;padding:32px 28px 56px}',
-    '.kicker{margin:0;padding-top:10px;border-top:3px solid #121213;color:#5c584f;font-size:11px;letter-spacing:.1em;text-transform:uppercase}',
-    'h1,h2{font-family:"Iowan Old Style","Palatino Linotype","Book Antiqua",Palatino,Georgia,serif;font-weight:600}',
-    'h1{margin:6px 0 2px;font-size:30px;line-height:1.2}',
-    'h2{margin:32px 0 8px;padding-bottom:5px;border-bottom:1px solid #d9d5cc;font-size:20px}',
-    'h3{margin:18px 0 6px;font-size:14px}',
-    '.sub{margin:0 0 16px;color:#4e4a43}',
-    'table{width:100%;border-collapse:collapse;margin:8px 0;font-size:13px}',
-    'th,td{padding:6px 8px;border:1px solid #d9d5cc;text-align:left;vertical-align:top}',
-    'th{background:#f4f2ec;font-weight:600}',
-    'dl.glance{display:grid;grid-template-columns:220px 1fr;margin:8px 0;border:1px solid #d9d5cc}',
-    'dl.glance dt,dl.glance dd{margin:0;padding:6px 8px;border-bottom:1px solid #e7e4dd}',
-    'dl.glance dt{background:#f4f2ec;font-weight:600}',
-    'td.c{text-align:center}',
-    '.high{background:#f9dcd6}.medium{background:#f6e6c4}.low{background:#e1efe4}',
-    '.muted{color:#5c584f}',
-    'code{font:12px ui-monospace,Consolas,monospace;word-break:break-all}',
-    'tr{break-inside:avoid}',
-    '@media print{main{padding:0}h2{break-after:avoid}}'
-  ].join('\n');
-
-  function tableHtml(heads, rows) {
-    if (!rows.length) return '';
-    const cell = (c) => (c && c.cls !== undefined ? '<td class="' + esc(c.cls) + '">' + esc(c.text) + '</td>' : '<td>' + esc(c) + '</td>');
-    return '<table><thead><tr>' + heads.map((h) => '<th>' + esc(h) + '</th>').join('') + '</tr></thead><tbody>' +
-      rows.map((r) => '<tr>' + r.map(cell).join('') + '</tr>').join('') + '</tbody></table>';
-  }
-
-  function statusLine(a, lang) {
-    const st = status(a);
-    const last = lastRevision(a);
-    if (st === 'draft') return rt('draft', lang);
-    if (st === 'approved') return rt('approvedV', lang, { n: last.n, date: last.at.slice(0, 10) });
-    return rt('changedV', lang, { n: last.n });
-  }
-
-  const levelText = (l, i, lang) => {
-    const lv = riskLevel(riskScore(l, i));
-    return lv ? label('level', lv, lang) + ' (' + l + ' x ' + i + ')' : '';
-  };
-
-  function matrixHtml(a, lang, residual) {
-    const grid = [[0, 0, 0], [0, 0, 0], [0, 0, 0]];
-    for (const r of a.risks) {
-      const l = residual ? r.residualLikelihood || r.likelihood : r.likelihood;
-      const i = residual ? r.residualImpact || r.impact : r.impact;
-      if (l && i) grid[3 - l][i - 1]++;
-    }
-    const rows = grid.map((row, k) => {
-      const l = 3 - k;
-      return [label('likelihood', l, lang)].concat(row.map((n, j) => ({ cls: 'c ' + riskLevel(l * (j + 1)), text: n ? String(n) : '' })));
-    });
-    return tableHtml([rt('likelihood', lang) + ' / ' + rt('impact', lang), label('impact', 1, lang), label('impact', 2, lang), label('impact', 3, lang)], rows);
-  }
-
-  function renderReportHtml(a, lang, opts) {
-    const o = opts || {};
-    const g = (k, v) => rt(k, lang, v);
-    const out = [];
-    const sec = (title, body) => { if (body) out.push('<h2>' + esc(title) + '</h2>' + body); };
-    const prog = progress(a);
-    const last = lastRevision(a);
-    out.push('<!doctype html><html lang="' + (lang === 'fr' ? 'fr' : 'en') + '"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>' +
-      esc(a.project.name || 'PIA') + ' - ' + esc(g('kicker')) + '</title><style>' + REPORT_CSS + '</style></head><body><main>');
-    out.push('<p class="kicker">' + esc(g('kicker')) + '</p><h1>' + esc(a.project.name) + '</h1><p class="sub">' + esc([a.project.org, statusLine(a, lang)].filter(Boolean).join(' · ')) + '</p>');
-    const glance = [
-      [g('organization'), a.project.org], [g('owner'), a.project.owner], [g('privacyOfficer'), a.project.privacyOfficer], [g('launch'), a.project.launch],
-      [g('decision'), a.conclusion.decision ? label('decision', a.conclusion.decision, lang) : '']
-    ].filter((r) => r[1]);
-    out.push('<dl class="glance">' + glance.map((r) => '<dt>' + esc(r[0]) + '</dt><dd>' + esc(r[1]) + '</dd>').join('') + '</dl>');
-    sec(g('description'), block(a.project.description));
-    sec(g('purpose'), block(a.project.purpose));
-    const prop = [[g('people'), a.project.people], [g('storage'), a.project.storage], [g('medium'), label('medium', a.project.medium, lang)]].filter((r) => r[1]);
-    sec(g('proportionality'), prop.length ? '<dl class="glance">' + prop.map((r) => '<dt>' + esc(r[0]) + '</dt><dd>' + esc(r[1]) + '</dd>').join('') + '</dl>' : '');
-    sec(g('frameworks'), tableHtml([g('framework'), g('obligation'), g('applicability'), g('answered')],
-      a.frameworks.map((f) => [L(f.data.title, lang) + (f.custom ? ' *' : ''), label('obligation', f.data.obligation, lang), label('applies', prog[f.id].applies, lang), prog[f.id].answered + ' / ' + prog[f.id].total])));
-    sec(g('data'), tableHtml([g('element'), g('category'), g('sensitive'), g('purpose'), g('source'), g('retention'), g('location'), g('recipients')],
-      a.data.map((d) => [d.element, label('category', d.category, lang), d.sensitive ? g('yes') : g('no'), d.purpose, d.source, d.retention, d.location, d.recipients])));
-
-    const reqParts = [];
-    for (const f of a.frameworks) {
-      if (!inScope(a, f.id)) continue;
-      reqParts.push('<h3>' + esc(L(f.data.title, lang)) + '</h3><p class="muted">' + esc(L(f.data.law, lang)) + '</p>');
-      for (const s of f.data.sections) {
-        reqParts.push(tableHtml([L(s.title, lang), g('answer'), g('note')], s.items.map((it) => {
-          const ans = (a.answers[f.id] || {})[it.id] || {};
-          return [L(it.ref, lang) + ': ' + L(it.q, lang), label('answer', ans.status || '', lang), ans.note || ''];
-        })));
-      }
-    }
-    sec(g('requirements'), reqParts.length ? reqParts.join('') : '<p>' + esc(g('noApplicable')) + '</p>');
-
-    if (a.transfers.length) {
-      sec(g('transfers'), tableHtml([g('recipient'), g('country'), g('purpose'), g('sensitivity'), g('measures'), g('legal'), g('agreement'), g('adequate')],
-        a.transfers.map((t) => [t.recipient, t.country, t.purpose + (t.data ? ' (' + t.data + ')' : ''), label('sensitivity', t.sensitivity, lang), t.measures, t.legal, t.agreement ? g('yes') : g('no'), label('adequate', t.adequate, lang)])));
-    }
-    if (a.risks.length) {
-      sec(g('risks'), tableHtml([g('risk'), g('ref'), g('before'), g('mitigation'), g('owner'), g('due'), g('after'), g('status')],
-        a.risks.map((r) => [r.id + '. ' + r.title, sourceLabel(a, r.source, lang), { cls: riskLevel(riskScore(r.likelihood, r.impact)), text: levelText(r.likelihood, r.impact, lang) }, r.measures, r.owner, r.due,
-          r.residualLikelihood && r.residualImpact ? { cls: riskLevel(riskScore(r.residualLikelihood, r.residualImpact)), text: levelText(r.residualLikelihood, r.residualImpact, lang) } : '', label('riskStatus', r.status, lang)])));
-      sec(g('matrix'), '<h3>' + esc(g('before')) + '</h3>' + matrixHtml(a, lang, false) + '<h3>' + esc(g('after')) + '</h3>' + matrixHtml(a, lang, true));
-    }
-    const concl = block(a.conclusion.summary) +
-      (a.conclusion.decision ? '<p><strong>' + esc(g('decision')) + ':</strong> ' + esc(label('decision', a.conclusion.decision, lang)) + '</p>' : '') +
-      (a.conclusion.conditions ? '<h3>' + esc(g('conditions')) + '</h3>' + block(a.conclusion.conditions) : '') +
-      (a.conclusion.reviewDate ? '<p><strong>' + esc(g('review')) + ':</strong> ' + esc(a.conclusion.reviewDate) + '</p>' : '');
-    sec(g('conclusion'), concl);
-    sec(g('approvals'), tableHtml([g('role'), g('name'), g('date')], a.approvals.map((x) => [label('role', x.role, lang), x.name, x.date])));
-    if (a.revisions.length) {
-      sec(g('history'), tableHtml([g('version'), g('approvedAt'), g('decision'), g('name'), g('contentHash')],
-        a.revisions.map((r) => [String(r.n), r.at.slice(0, 16).replace('T', ' ') + ' UTC', label('decision', r.decision, lang), r.by, r.contentHash.slice(0, 16)])));
-    }
-    let integrity = '<p>' + esc(g('currentHash')) + ': <code>' + esc(contentHash(a)) + '</code>';
-    if (last) integrity += '<br>' + esc(g('lastHash')) + ' (' + last.n + '): <code>' + esc(last.hash) + '</code>';
-    integrity += '</p>';
-    if (o.verify) {
-      const v = verifyAssessment(a);
-      integrity += '<p>' + (v.ok ? esc(g('checksOk')) : esc(g('checksBad', { list: v.checks.filter((c) => !c.ok).map((c) => c.key).join(', ') }))) + '</p>';
-    }
-    integrity += '<p class="muted">' + esc(g('hashNote')) + '</p>';
-    sec(g('integrity'), integrity);
-    const notes = a.frameworks.map((f) => L(f.data.disclaimer, lang)).filter(Boolean);
-    sec(g('notes'), notes.length ? '<p class="muted">' + Array.from(new Set(notes)).map(esc).join('<br>') + '</p>' : '');
-    out.push('<p class="muted">' + esc(g('generated', { v: VERSION })) + '</p></main></body></html>');
-    return out.join('');
-  }
-
-  const mdc = (v) => String(v == null ? '' : v).replace(/[\\`*_{}\[\]<>|]/g, '\\$&').replace(/\r?\n/g, ' ');
-
-  function renderReportMarkdown(a, lang) {
-    const g = (k, v) => rt(k, lang, v);
-    const prog = progress(a);
-    const out = [];
-    const table = (heads, rows) => {
-      if (!rows.length) return;
-      out.push('| ' + heads.map(mdc).join(' | ') + ' |', '| ' + heads.map(() => '---').join(' | ') + ' |');
-      for (const r of rows) out.push('| ' + r.map(mdc).join(' | ') + ' |');
-      out.push('');
-    };
-    out.push('# ' + mdc(a.project.name), '', mdc(g('kicker')) + '. ' + mdc(statusLine(a, lang)), '');
-    table([g('organization'), g('owner'), g('privacyOfficer'), g('decision')], [[a.project.org, a.project.owner, a.project.privacyOfficer, a.conclusion.decision ? label('decision', a.conclusion.decision, lang) : '']]);
-    if (a.project.description) out.push('## ' + mdc(g('description')), '', mdc(a.project.description), '');
-    if (a.project.purpose) out.push('## ' + mdc(g('purpose')), '', mdc(a.project.purpose), '');
-    out.push('## ' + mdc(g('frameworks')), '');
-    table([g('framework'), g('obligation'), g('applicability'), g('answered')], a.frameworks.map((f) => [L(f.data.title, lang), label('obligation', f.data.obligation, lang), label('applies', prog[f.id].applies, lang), prog[f.id].answered + ' / ' + prog[f.id].total]));
-    if (a.data.length) { out.push('## ' + mdc(g('data')), ''); table([g('element'), g('category'), g('sensitive'), g('purpose'), g('retention')], a.data.map((d) => [d.element, label('category', d.category, lang), d.sensitive ? g('yes') : g('no'), d.purpose, d.retention])); }
-    for (const f of a.frameworks) {
-      if (!inScope(a, f.id)) continue;
-      out.push('## ' + mdc(L(f.data.title, lang)), '');
-      table([g('ref'), g('question'), g('answer'), g('note')], items(f.data).map((it) => {
-        const ans = (a.answers[f.id] || {})[it.id] || {};
-        return [L(it.ref, lang), L(it.q, lang), label('answer', ans.status || '', lang), ans.note || ''];
-      }));
-    }
-    if (a.transfers.length) { out.push('## ' + mdc(g('transfers')), ''); table([g('recipient'), g('country'), g('sensitivity'), g('agreement'), g('adequate')], a.transfers.map((t) => [t.recipient, t.country, label('sensitivity', t.sensitivity, lang), t.agreement ? g('yes') : g('no'), label('adequate', t.adequate, lang)])); }
-    if (a.risks.length) {
-      out.push('## ' + mdc(g('risks')), '');
-      table([g('risk'), g('before'), g('mitigation'), g('owner'), g('after')], a.risks.map((r) => [r.id + '. ' + r.title, levelText(r.likelihood, r.impact, lang), r.measures, r.owner, r.residualLikelihood && r.residualImpact ? levelText(r.residualLikelihood, r.residualImpact, lang) : '']));
-    }
-    out.push('## ' + mdc(g('conclusion')), '');
-    if (a.conclusion.summary) out.push(mdc(a.conclusion.summary), '');
-    if (a.conclusion.decision) out.push('**' + mdc(g('decision')) + ':** ' + mdc(label('decision', a.conclusion.decision, lang)), '');
-    if (a.conclusion.conditions) out.push('**' + mdc(g('conditions')) + ':** ' + mdc(a.conclusion.conditions), '');
-    out.push('## ' + mdc(g('integrity')), '', mdc(g('currentHash')) + ': `' + contentHash(a) + '`', '');
-    const last = lastRevision(a);
-    if (last) out.push(mdc(g('lastHash')) + ' (' + last.n + '): `' + last.hash + '`', '');
-    return out.join('\n');
-  }
-
   function csvCell(v) {
     let t = v == null ? '' : String(v);
     if (/^[=+\-@\t\r]/.test(t)) t = "'" + t;
     return /[",\r\n]/.test(t) ? '"' + t.replace(/"/g, '""') + '"' : t;
   }
 
-  const csv = (rows) => rows.map((r) => r.map(csvCell).join(',')).join('\r\n') + '\r\n';
+  // Excel reads a UTF-8 file as the system code page unless it starts with a byte order mark
+  const BOM = String.fromCharCode(0xfeff);
+  const csv = (rows) => BOM + rows.map((r) => r.map(csvCell).join(',')).join('\r\n') + '\r\n';
 
   function risksCsv(a, lang) {
     const rows = [['id', 'risk', 'requirement', 'likelihood', 'impact', 'level_before', 'measures', 'owner', 'due', 'residual_likelihood', 'residual_impact', 'level_after', 'status', 'assessment', 'assessment_id']];
@@ -870,23 +883,11 @@
 
   const COMBINING = new RegExp('[' + String.fromCharCode(0x300) + '-' + String.fromCharCode(0x36f) + ']', 'g');
 
-  function slug(name) {
-    const t = String(name || '').toLowerCase().normalize('NFD').replace(COMBINING, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 40).replace(/-+$/g, '');
-    return t || 'assessment';
-  }
+  const fold = (text) => String(text || '').toLowerCase().normalize('NFD').replace(COMBINING, '');
 
-  function buildBundle(a, lang, now) {
-    const base = slug(a.project.name) + '-pia';
-    const files = [
-      { name: base + '/report.html', data: utf8(renderReportHtml(a, lang, { verify: true })) },
-      { name: base + '/report.md', data: utf8(renderReportMarkdown(a, lang)) },
-      { name: base + '/risks.csv', data: utf8(risksCsv(a, lang)) },
-      { name: base + '/data-inventory.csv', data: utf8(dataCsv(a)) }
-    ];
-    if (status(a) === 'approved') files.push({ name: base + '/record.json', data: utf8(recordFile(a)) });
-    files.push({ name: base + '/assessment.json', data: utf8(JSON.stringify(a, null, 2) + '\n') });
-    files.push({ name: base + '/VERIFY.txt', data: utf8('Open assessment.json on the Verify page of piano.html, or run: node verify.mjs assessment.json\n') });
-    return zip(files, now);
+  function slug(name) {
+    const t = fold(name).replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 40).replace(/-+$/g, '');
+    return t || 'assessment';
   }
 
   function poisoned(v, depth) {
@@ -906,7 +907,7 @@
     const fail = (m) => errors.push(m);
     if (!isObj(input)) return { ok: false, errors: ['The file is not an assessment'], assessment: null };
     if (poisoned(input, 0)) return { ok: false, errors: ['The file contains keys that are not allowed or is nested too deeply'], assessment: null };
-    if (input.schema !== ASSESSMENT_SCHEMA) return { ok: false, errors: ['Not a PIAno assessment file (schema is ' + String(input.schema).slice(0, 40) + ')'], assessment: null };
+    if (!isAssessmentSchema(input.schema)) return { ok: false, errors: ['Not a PIAno assessment file (schema is ' + String(input.schema).slice(0, 40) + ')'], assessment: null };
     const s = (v, max) => {
       if (v === undefined || v === null) return '';
       if (typeof v !== 'string') { fail('A text field has the wrong type'); return ''; }
@@ -920,7 +921,7 @@
       return v;
     };
     const obj = (v, what) => { if (!isObj(v)) { fail(what + ' is missing'); return {}; } return v; };
-    const out = { schema: ASSESSMENT_SCHEMA };
+    const out = { schema: input.schema };
     out.id = /^[a-z0-9-]{4,64}$/.test(input.id) ? input.id : (fail('The assessment id is not valid'), randomId());
     out.tool = s(input.tool, 40);
     out.createdAt = s(input.createdAt, 40);
@@ -984,15 +985,87 @@
       }
       return e;
     });
+    if (out.schema === ASSESSMENT_SCHEMA_2) {
+      const d = obj(input.document, 'document');
+      const texts = (v, max) => {
+        const kept = {};
+        if (isObj(v)) for (const id of DOC_SECTIONS) if (has(v, id)) kept[id] = s(v[id], max);
+        return kept;
+      };
+      const seen = new Set();
+      out.document = {
+        title: s(d.title, LIMITS.short), subtitle: s(d.subtitle, LIMITS.short), marking: s(d.marking, LIMITS.short),
+        headings: texts(d.headings, LIMITS.short), notes: texts(d.notes, LIMITS.text),
+        sections: arr(d.sections, LIMITS.sections, 'sections').map((x) => {
+          const q = isObj(x) ? x : {};
+          if (!/^x\d{1,6}$/.test(q.id) || seen.has(q.id)) fail('A document section has an id that is not valid');
+          seen.add(q.id);
+          return { id: s(q.id, 20), kind: pick(q.kind, SECTION_KINDS, 'blank'), title: s(q.title, LIMITS.short), text: s(q.text, LIMITS.long) };
+        })
+      };
+    }
+    if (input.layout !== undefined) out.layout = cleanLayout(input.layout, ownIds(out));
     return { ok: errors.length === 0, errors, assessment: out };
   }
 
+  const DAY = 86400000;
+
+  function sampleAssessment(sample, frameworks, lang, now) {
+    const text = (v) => (isObj(v) ? L(v, lang) : v || '');
+    const all = (o) => Object.fromEntries(Object.entries(o).map(([k, v]) => [k, isObj(v) ? L(v, lang) : v]));
+    const dayAfter = (days) => iso(now + days * DAY).slice(0, 10);
+    const a = newAssessment({ frameworks, lang, now });
+    const p = sample.project;
+    Object.assign(a.project, { name: text(p.name), org: p.org, owner: p.owner, privacyOfficer: p.privacyOfficer, launch: dayAfter(p.launchDays), people: text(p.people), medium: p.medium, storage: text(p.storage), description: text(p.description), purpose: text(p.purpose) });
+    for (const f of a.frameworks) {
+      Object.assign(a.screening[f.id], sample.screening[f.id]);
+      if (!inScope(a, f.id)) continue;
+      const given = (sample.answers || {})[f.id] || {};
+      for (const it of items(f.data)) a.answers[f.id][it.id] = given[it.id] ? { status: given[it.id].status, note: text(given[it.id].note) } : { status: 'yes', note: '' };
+    }
+    sample.data.forEach((x) => addData(a, all(x)));
+    sample.transfers.forEach((x) => addTransfer(a, all(x)));
+    sample.risks.forEach((x) => addRisk(a, Object.assign(all(x), { due: dayAfter(x.dueDays) })));
+    const c = sample.conclusion;
+    a.conclusion = { summary: text(c.summary), decision: c.decision, conditions: text(c.conditions), reviewDate: dayAfter(c.reviewDays) };
+    a.approvals = [{ role: 'owner', name: p.owner, date: dayAfter(0) }, { role: 'privacy', name: p.privacyOfficer, date: dayAfter(0) }];
+    setDocumentText(a, 'marking', text(sample.document.marking));
+    sample.document.sections.forEach((x) => addSection(a, Object.assign(all(x), { after: x.after })));
+    approve(a, now);
+    return a;
+  }
+
+  function buildBackup(assessments, packs, defaults, now) {
+    return JSON.stringify({ schema: BACKUP_SCHEMA, tool: 'piano ' + VERSION, at: iso(now), assessments, packs, defaults: defaults || null }) + '\n';
+  }
+
+  function readBackup(input) {
+    if (!isObj(input) || input.schema !== BACKUP_SCHEMA) return { ok: false, errors: ['Not a PIAno backup file'], assessments: [], packs: [], defaults: null };
+    const errors = [];
+    const assessments = [];
+    const packs = [];
+    for (const x of Array.isArray(input.assessments) ? input.assessments.slice(0, 2000) : []) {
+      const r = sanitizeAssessment(x);
+      if (r.ok) assessments.push(r.assessment);
+      else errors.push((isObj(x) && isObj(x.project) ? String(x.project.name).slice(0, 60) : '?') + ': ' + r.errors[0]);
+    }
+    for (const x of Array.isArray(input.packs) ? input.packs.slice(0, 200) : []) {
+      const r = validateFramework(x);
+      if (r.ok) packs.push(r.framework);
+      else errors.push((isObj(x) ? String(x.id).slice(0, 60) : '?') + ': ' + r.errors[0]);
+    }
+    return { ok: assessments.length + packs.length > 0, errors, assessments, packs, defaults: isObj(input.defaults) ? cleanDefaults(input.defaults) : null };
+  }
+
   return {
-    VERSION, FRAMEWORK_SCHEMA, ASSESSMENT_SCHEMA, RECORD_SCHEMA, LANGS, ANSWERS, SCREEN, DECISIONS, CATEGORIES, SENSITIVITY, RISK_STATUS, MEDIUM, LIMITS,
-    label, rt, L, cleanText, sha256Hex, sha256Bytes, canonical, randomId, esc, utf8, slug, crc32, zip,
+    VERSION, FRAMEWORK_SCHEMA, ASSESSMENT_SCHEMA, ASSESSMENT_SCHEMA_2, RECORD_SCHEMA, BACKUP_SCHEMA, isAssessmentSchema,
+    LANGS, ANSWERS, SCREEN, DECISIONS, CATEGORIES, SENSITIVITY, RISK_STATUS, MEDIUM, LIMITS, DOC_SECTIONS, SECTION_KINDS, PAGE_SIZES, ANSWER_DETAIL,
+    label, rt, L, fold, cleanText, sha256Hex, sha256Bytes, canonical, randomId, esc, utf8, slug, crc32, zip,
     validateFramework, frameworkHash, items, newAssessment, addFramework, removeFramework, findFramework, applicability, inScope, progress,
-    riskScore, riskLevel, addData, addTransfer, addRisk, riskFromItem, sourceLabel, removeItem,
+    riskScore, riskLevel, addData, addTransfer, addRisk, riskFromItem, sourceLabel, removeItem, restoreItem,
+    documentOf, setDocumentText, addSection, removeSection, restoreSection, moveSection, includeSection, layoutOf, editLayout, applyPreset, presetOf,
+    defaultsFrom, cleanDefaults, duplicateAssessment, sampleAssessment, buildBackup, readBackup,
     contentHash, status, lastRevision, readiness, approve, verifyChain, verifyAssessment, matchesRecorded, counts, buildRecord, recordFile,
-    renderReportHtml, renderReportMarkdown, csvCell, risksCsv, dataCsv, buildBundle, sanitizeAssessment
+    csvCell, risksCsv, dataCsv, sanitizeAssessment
   };
 });

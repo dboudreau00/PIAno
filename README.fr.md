@@ -7,7 +7,7 @@
 <p align="center">
   <b>Des évaluations des facteurs relatifs à la vie privée, une touche à la fois.</b><br>
   Loi 25 (Québec), LPRPDE et LPRPS de l'Ontario dans un seul fichier HTML hors ligne, en français et en anglais :<br>
-  tri préliminaire, inventaire des renseignements, questions de chaque loi, risques, décision et approbation vérifiable.
+  des étapes guidées, les questions de chaque loi, les risques, une décision et un rapport à monter sur la page, puis à terminer dans Word.
 </p>
 
 <p align="center">
@@ -18,7 +18,7 @@
 </p>
 
 <p align="center">
-  <img src="docs/screenshots/10-requirements-fr.png" width="900" alt="L'onglet Exigences de PIAno en français, sous l'en-tête noir : les questions de la Loi 25 avec leurs articles, les réponses Oui, En partie, Non et S. O., les notes et un bouton qui transforme un écart en risque">
+  <img src="docs/screenshots/17-document-fr.png" width="900" alt="L'onglet Document de PIAno en français : les sections du rapport à gauche, le rapport lui-même comme une page où l'on écrit, et à droite les exportations Word, PDF et Excel avec la mise en page">
 </p>
 
 <p align="center"><a href="README.md">Read in English</a></p>
@@ -29,6 +29,7 @@
 - [Ce que fait PIAno](#ce-que-fait-piano)
 - [Démarrage rapide](#démarrage-rapide)
 - [Déroulement d'une évaluation](#déroulement-dune-évaluation)
+- [Monter le document](#monter-le-document)
 - [Cadres](#cadres)
 - [Ce que vous obtenez](#ce-que-vous-obtenez)
 - [Approbations et preuve](#approbations-et-preuve)
@@ -49,7 +50,7 @@ thèmes, et l'onglet ouvert ressort en ivoire. Une réponse choisie s'inverse
 comme une touche enfoncée, avec un petit point pour Oui, En partie ou Non. Les
 cadres sont dessinés comme des touches, et les matrices de risques vont de
 l'ivoire à l'ébène. Il y a deux thèmes, ivoire et ébène, et en dehors de ces
-points la page est en noir et blanc.
+points et des couleurs propres au document, la page est en noir et blanc.
 
 ## Pourquoi
 
@@ -68,12 +69,17 @@ Personne ne peut dire quelle version le responsable de la protection des
 renseignements personnels a approuvée, ni si les réponses ont changé depuis.
 
 Avec PIAno, l'évaluation devient la preuve. Vous la remplissez dans un seul
-fichier HTML, en français ou en anglais, et vous obtenez un rapport dans l'une
-ou l'autre langue, un registre des risques, un inventaire des renseignements et
-un historique chaîné de chaque version approuvée, que quelqu'un d'autre peut
-vérifier.
+fichier HTML, en français ou en anglais, et vous obtenez un rapport Word dans
+l'une ou l'autre langue, un registre des risques, un inventaire des
+renseignements et un historique chaîné de chaque version approuvée, que
+quelqu'un d'autre peut vérifier.
 
 ## Ce que fait PIAno
+
+**Des étapes qui montrent ce qui reste à faire.** Chaque onglet mène au suivant,
+un crochet marque ceux qui sont terminés, et la liste avant l'approbation ouvre
+ce qui manque encore. Un exemple complet, à un clic de l'accueil, montre à quoi
+ressemble une évaluation terminée.
 
 **Le tri préliminaire d'abord.** Chaque cadre commence par deux ou trois
 questions qui déterminent s'il s'applique. Le cadre Loi 25 pour les systèmes ne
@@ -85,11 +91,13 @@ rapport l'indique.
 quatre cadres, chacune avec sa référence (art. 3.3, ann. 1, 4.7, Règl. de l'Ont.
 329/04, par. 6(3)), une explication en termes simples et le risque à inscrire si
 la réponse est Non. Répondez Oui, En partie, Non ou S. O., ajoutez une note et
-transformez un écart en risque d'un seul clic.
+transformez un écart en risque d'un seul clic. Affichez seulement les questions
+sans réponse ou les écarts, ou passez à la prochaine question ouverte.
 
-**Un inventaire qui sert à la proportionnalité.** Inscrivez chaque renseignement
-avec sa catégorie, sa sensibilité, sa finalité, sa source, sa durée de
-conservation, son emplacement, qui y a accès et à qui il est communiqué. Notez
+**Un inventaire qui sert à la proportionnalité.** Choisissez les renseignements
+courants dans une liste ou ajoutez les vôtres, puis écrivez dans le tableau : la
+catégorie, la sensibilité, la finalité, la source, la durée de conservation,
+l'emplacement, qui y a accès et à qui ils sont communiqués. Notez
 le nombre de personnes concernées, le support et le lieu de conservation : les
 facteurs auxquels la profondeur d'une évaluation selon la Loi 25 doit
 correspondre.
@@ -104,12 +112,20 @@ de l'article 17.
 **Les risques avant et après les mesures.** Cotez la probabilité et l'impact de
 1 à 3, inscrivez les mesures, un responsable, une échéance et la cote après les
 mesures. Deux matrices 3 sur 3 montrent la position des risques avant et après.
+Des risques courants, avec les mesures qui les accompagnent d'habitude, peuvent
+être choisis dans une liste, puis adaptés.
 
 **Une conclusion et une approbation.** Rédigez le sommaire, choisissez Aller de
 l'avant, Aller de l'avant sous conditions ou Ne pas aller de l'avant, précisez
 les conditions et la date de la prochaine révision, et nommez le responsable du
 projet et le responsable de la protection des renseignements personnels. Une
 liste indique ce qui reste à faire avant l'approbation.
+
+**Un document à monter, puis à modifier.** Le rapport est une page où l'on écrit.
+Déplacez, renommez, masquez ou ajoutez des sections, écrivez entre les tableaux,
+et réglez la page couverture, le logo et le format. Exportez-le dans Word avec de
+vrais titres, listes, table des matières et en-têtes de tableau répétés,
+imprimez-le, ou envoyez les registres dans Excel.
 
 **Des versions vérifiables.** L'approbation calcule l'empreinte de toute
 l'évaluation dans une nouvelle version chaînée à la précédente. Si quoi que ce
@@ -127,12 +143,13 @@ Commission d'accès à l'information.
 1. Prenez `piano.html` à la racine de ce dépôt. Chaque version publiée le joint
    aussi, avec `verify.mjs` et un fichier `SHA256SUMS`.
 2. Ouvrez-le dans un navigateur. Rien à installer, aucun serveur.
-3. Nommez le projet, gardez cochés les cadres utiles et appuyez sur Créer
-   l'évaluation.
+3. Appuyez sur Ouvrir l'exemple pour parcourir une évaluation terminée. Pour
+   commencer la vôtre, nommez le projet, gardez cochés les cadres utiles et
+   appuyez sur Créer l'évaluation.
 
-Les évaluations sont enregistrées dans le navigateur au fur et à mesure.
-Téléchargez-en une copie depuis l'accueil ou l'onglet Rapport pour la conserver
-ou la déplacer sur un autre poste.
+Les évaluations sont enregistrées dans le navigateur au fur et à mesure. Tout
+sauvegarder, à l'accueil, les réunit dans un seul fichier, et Importer une
+évaluation les ramène sur n'importe quel poste.
 
 ## Déroulement d'une évaluation
 
@@ -150,8 +167,47 @@ ou la déplacer sur un autre poste.
    responsable.
 7. **Conclusion.** Décidez, précisez les conditions et la prochaine révision, et
    approuvez. La nouvelle version est chaînée à la précédente.
-8. **Rapport.** Prévisualisez-le en français ou en anglais, imprimez-le ou
-   enregistrez-le en PDF, et exportez l'ensemble.
+8. **Document.** Disposez le rapport, écrivez ce que les tableaux ne disent pas,
+   et exportez-le vers Word, PDF ou Excel, en français ou en anglais.
+
+## Monter le document
+
+L'onglet Document présente le rapport comme une page. Il est monté à partir de
+l'évaluation : les tableaux sont donc toujours à jour, et tout ce qui les entoure
+vous appartient.
+
+- **Écrivez sur la page.** Le sommaire, la description, les finalités et les
+  conditions sont les mêmes textes que dans les autres onglets. Chaque section
+  accepte aussi une introduction, et le texte collé depuis Word ou une page Web
+  garde ses listes et son gras.
+- **Disposez les sections.** Glissez-les ou utilisez les flèches, décochez celles
+  dont le lecteur n'a pas besoin, et renommez un titre en écrivant par-dessus.
+  Complet contient toute l'évaluation. Abrégé tient en quelques pages pour les
+  personnes qui décident : le sommaire, le projet, le plan d'action, la décision
+  et les approbations.
+- **Ajoutez des sections.** Partez d'une section vide, ou de Personnes consultées,
+  Circulation des renseignements, Solutions de rechange examinées, Mesures de
+  sécurité ou Annexe. Chacune s'ouvre à sa place habituelle, avec un rappel de ce
+  qu'il faut y écrire.
+- **Réglez la mise en page.** La langue, le format Lettre ou A4, la page
+  couverture, la table des matières, les titres numérotés, les lignes de
+  signature, le format paysage pour les grands tableaux, une couleur, un logo et
+  une mention comme Confidentiel. Utiliser pour les prochaines évaluations garde
+  ces choix, avec l'organisation et le responsable.
+
+<p align="center"><img src="docs/screenshots/18-word.png" width="900" alt="Quatre pages du fichier Word exporté : la page couverture, le sommaire, les risques et la décision avec les lignes de signature"><br>Le fichier Word, tel que Word le met en page (exemple en anglais)</p>
+
+Le fichier Word est fait pour être travaillé. Les titres de section utilisent le
+style Titre 1 : le volet de navigation, la numérotation et un seul changement de
+style les atteignent tous. Les listes sont des listes Word, les en-têtes de
+tableau se répètent à chaque page, l'orthographe est vérifiée dans la langue du
+rapport, et le pied de page porte l'état d'approbation et les numéros de page. La
+table des matières est faite de liens. Pour y ajouter les numéros de page,
+cliquez dessus et choisissez Mettre à jour la table : un fichier qui le ferait
+seul obligerait Word à poser une question à l'ouverture.
+
+Un document dit ce qu'il omet. Si vous masquez les risques avant d'envoyer le
+rapport, sa dernière ligne l'indique.
 
 ## Cadres
 
@@ -174,9 +230,11 @@ décrit dans [docs/FRAMEWORKS.md](docs/FRAMEWORKS.md).
 
 | Fichier | Contenu |
 |---|---|
-| `report.html` | Le rapport, prêt à imprimer, dans la langue choisie, chaque valeur saisie étant échappée |
-| `report.md` | Le même rapport en Markdown |
-| `risks.csv` | Une ligne par risque : cotes avant et après, mesures, responsable, échéance, état, exigence d'origine |
+| `report.docx` | Le document tel que vous l'avez monté, pour Word, dans la langue choisie |
+| `registers.xlsx` | L'inventaire, les exigences, les communications et les risques, une feuille Excel chacun, avec des filtres et de vraies dates |
+| `report.html` | Le même document sous forme de page, prêt à imprimer, chaque valeur saisie étant échappée |
+| `report.md` | Le même document en Markdown |
+| `risks.csv` | Une ligne par risque, pour l'importer dans un autre outil : cotes avant et après, mesures, responsable, échéance, état, exigence d'origine |
 | `data-inventory.csv` | Une ligne par renseignement |
 | `record.json` | La preuve d'approbation de la version courante et son SHA-256 |
 | `assessment.json` | L'évaluation complète, pour la rouvrir, la déplacer ou la vérifier |
@@ -194,12 +252,20 @@ propre empreinte. La vérification recalcule, à partir du fichier seul,
 l'empreinte de chaque cadre, la chaîne des versions et l'empreinte du contenu de
 la dernière version.
 
+L'empreinte du contenu couvre tout ce que vous avez saisi, y compris les textes et
+les titres écrits dans le document, ainsi que les cadres. Elle laisse de côté la
+langue du rapport et la disposition du document : déplacer une section ne rouvre
+pas une approbation. Les fichiers approuvés dans les versions précédentes se
+vérifient toujours.
+
 **Ce que l'approbation ne fait pas.** Elle rend une modification décelable, elle
 ne l'empêche pas. Quiconque peut réécrire le fichier peut aussi en réécrire
 toutes les empreintes. La chaîne prend sa valeur quand l'empreinte de la version
 est consignée ailleurs, par exemple dans le billet, le registre ou le
-procès-verbal où la décision est notée, puis comparée plus tard. Les heures
-viennent de l'horloge de l'appareil et les noms sont ceux qui ont été saisis.
+procès-verbal où la décision est notée, puis comparée plus tard. L'empreinte porte
+sur l'évaluation, et non sur un fichier Word qui en est tiré et que n'importe qui
+peut modifier. Les heures viennent de l'horloge de l'appareil et les noms sont
+ceux qui ont été saisis.
 Les détails sont dans [docs/RECORD.md](docs/RECORD.md).
 
 ## Vérification
@@ -233,15 +299,21 @@ refusé. Le format est décrit dans [docs/FRAMEWORKS.md](docs/FRAMEWORKS.md).
 
 - **Aucun accès réseau.** La page porte une politique de sécurité du contenu qui
   bloque toute requête, et le test de construction échoue si le fichier contient
-  une adresse web ou un appel qui pourrait en faire une.
+  une adresse web ou un appel qui pourrait en faire une. Les seules adresses qui
+  s'y trouvent sont les noms XML que les fichiers SVG et Office doivent porter, et
+  rien ne les demande.
 - **Vos données restent dans votre navigateur.** Les évaluations restent dans le
-  stockage local du navigateur jusqu'à ce que vous les supprimiez.
+  stockage local du navigateur jusqu'à ce que vous les supprimiez. Si le
+  navigateur cesse d'enregistrer, PIAno garde vos dernières modifications dans la
+  page, le signale et propose une copie à télécharger. Une évaluation ouverte
+  dans deux onglets reste la même dans les deux.
 - **Le texte saisi n'est jamais interprété comme du balisage.** L'interface
-  écrit des nœuds de texte, le rapport échappe chaque valeur et l'aperçu du
-  rapport s'affiche dans un cadre qui ne peut pas exécuter de script.
+  écrit des nœuds de texte, le rapport échappe chaque valeur et s'imprime à partir
+  d'un cadre qui ne peut pas exécuter de script. Du texte collé, seuls les mots,
+  les listes et le gras sont gardés.
 - **Les fichiers importés sont reconstruits.** Ils sont copiés champ par champ,
   avec des limites de taille et d'imbrication, et les clés comme `__proto__`
-  sont refusées.
+  sont refusées. Un logo est redessiné en petite image PNG.
 - **Une évaluation décrit des renseignements personnels, elle ne devrait pas en
   contenir.** Inscrivez des types de renseignements dans l'inventaire, pas des
   dossiers réels.
@@ -253,15 +325,20 @@ La façon de signaler une vulnérabilité est décrite dans [SECURITY.md](SECURI
 Chaque commande a un nom accessible dans les deux langues, les onglets se
 parcourent avec les flèches, la langue de la page suit celle de l'interface pour
 que les lecteurs d'écran changent de voix, et les thèmes clair et sombre gardent
-un contraste supérieur à 4,5 pour 1. PIAno est testé dans Chromium. Les versions
-récentes de Firefox et de Safari devraient fonctionner, mais n'ont pas été
-essayées.
+un contraste supérieur à 4,5 pour 1. Chaque test de navigateur passe dans
+Chromium, Firefox et WebKit, le moteur de Safari. Safari lui-même n'a pas été
+essayé.
 
 ## Limites
 
 - Une personne à un écran. Aucun partage en direct entre appareils.
 - Les évaluations enregistrées restent dans le stockage d'un seul navigateur.
-  Téléchargez ce qui compte.
+  Sauvegardez ce qui compte.
+- Le fichier Word est une copie. Les changements faits dans Word ne reviennent pas
+  dans l'évaluation, et le texte qui doit faire partie de la version approuvée se
+  saisit dans PIAno.
+- Les fichiers Word et Excel sont testés dans Microsoft Word et Excel. Les autres
+  logiciels n'ont pas été essayés.
 - Les heures sont celles de l'appareil et les approbations portent les noms
   saisis. PIAno ne signe rien.
 - Les cadres posent les questions et PIAno consigne les réponses. Il ne décide
@@ -289,18 +366,26 @@ Modifiée depuis la version N, le rapport l'indique, et une nouvelle approbation
 crée la version N+1, chaînée à la précédente. Les versions antérieures restent
 dans l'historique.
 
+**Quelqu'un qui n'a pas PIAno peut-il modifier le rapport?** Oui. Envoyez-lui le
+fichier Word. L'évaluation et son approbation restent chez vous.
+
+**Comment réutiliser une évaluation pour un projet semblable?** Dupliquez-la à
+l'accueil. La copie garde les réponses, l'inventaire, les risques et la mise en
+page, et commence comme une ébauche sans décision ni approbation.
+
 ## Développement
 
 ```
-node build.mjs            # construit piano.html à partir de src/ et frameworks/
+node build.mjs            # construit piano.html à partir de src/, frameworks/ et library/
 node build.mjs --check    # échoue si piano.html n'est pas à jour
 node --test "test/*.test.mjs"
-node test/e2e.mjs         # Chromium sans interface parcourt tout le flux dans les deux langues
+node test/e2e.mjs         # un navigateur sans interface parcourt tous les flux dans les deux langues
 ```
 
 Aucune dépendance. Les tests unitaires et de construction demandent Node 20 ou
 plus récent. Le parcours dans le navigateur demande `playwright-core` et un
-Chromium; indiquez son dossier dans `PIANO_PLAYWRIGHT` au besoin.
+navigateur; indiquez son dossier dans `PIANO_PLAYWRIGHT` au besoin, et choisissez
+`chromium`, `firefox` ou `webkit` avec `PIANO_BROWSER`.
 
 ## Contribuer, sécurité et licence
 
