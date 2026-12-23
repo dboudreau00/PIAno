@@ -7,12 +7,13 @@ Report a vulnerability). Please do not open a public issue for a vulnerability.
 
 ## In scope
 
-- Anything that lets the contents of an assessment, a framework pack or an
-  imported file run as code in the page or in a report.
+- Anything that lets the contents of an assessment, a framework pack, a pasted
+  text, a logo or an imported file run as code in the page, in a report or in an
+  exported Word or Excel file.
 - Anything that sends data off the device.
 - A way to change an approved assessment so that verification still passes
   while the old hashes are left in place.
-- CSV output that a spreadsheet would read as a formula.
+- CSV or Excel output that a spreadsheet would read as a formula.
 - A flaw in `verify.mjs` that makes it accept a file it should reject.
 
 ## Out of scope
@@ -28,6 +29,6 @@ Report a vulnerability). Please do not open a public issue for a vulnerability.
 ## Design
 
 The page has a content security policy that blocks every network request, uses
-no `innerHTML`, shows the report in a sandboxed frame without scripts, and
+no `innerHTML`, prints the report from a sandboxed frame without scripts, and
 rebuilds every imported file field by field. The design notes are in
 [docs/DESIGN.md](docs/DESIGN.md).
