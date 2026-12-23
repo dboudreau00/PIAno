@@ -45,7 +45,8 @@ const ICONS = {
   copy: 'M8 8h11v12H8zM5 16V4h11',
   print: 'M7 9V4h10v5M7 17H5v-6h14v6h-2M7 14h10v6H7z',
   globe: 'M12 3a9 9 0 100 18 9 9 0 000-18zM3 12h18M12 3c2.5 2.6 3.5 5.6 3.5 9s-1 6.4-3.5 9c-2.5-2.6-3.5-5.6-3.5-9s1-6.4 3.5-9z',
-  flag: 'M5 21V4M5 4h11l-2 4 2 4H5'
+  flag: 'M5 21V4M5 4h11l-2 4 2 4H5',
+  warning: 'M12 4l9 16H3zM12 10v4M12 17h.01'
 };
 
 function icon(name, size) {
@@ -80,11 +81,11 @@ const LS = (() => {
   let durable = true;
   return {
     get(k) {
-      try { const v = localStorage.getItem(k); if (v !== null) return v; } catch (e) { durable = false; }
-      return mem.has(k) ? mem.get(k) : null;
+      if (mem.has(k)) return mem.get(k);
+      try { return localStorage.getItem(k); } catch (e) { durable = false; return null; }
     },
     set(k, v) {
-      try { localStorage.setItem(k, v); mem.delete(k); return true; } catch (e) { mem.set(k, v); durable = false; return false; }
+      try { localStorage.setItem(k, v); mem.delete(k); durable = mem.size === 0; return true; } catch (e) { mem.set(k, v); durable = false; return false; }
     },
     del(k) {
       try { localStorage.removeItem(k); } catch (e) { durable = false; }
@@ -101,17 +102,13 @@ function loadIndex() {
   } catch (e) { return []; }
 }
 
-let warnedStorage = false;
 function persist(a) {
-  const ok1 = LS.set('piano.a.' + a.id, JSON.stringify(a));
+  LS.set('piano.a.' + a.id, JSON.stringify(a));
   const idx = loadIndex().filter((x) => x.id !== a.id);
   idx.unshift({ id: a.id, name: a.project.name, org: a.project.org, status: P.status(a), updated: a.updatedAt });
   idx.sort((x, y) => String(y.updated).localeCompare(String(x.updated)));
-  const ok2 = LS.set('piano.index', JSON.stringify(idx));
-  if (!(ok1 && ok2) && !warnedStorage) {
-    warnedStorage = true;
-    toast(t('storageFail'), 'error');
-  }
+  LS.set('piano.index', JSON.stringify(idx));
+  refreshStorageNotice();
 }
 
 function removeAssessment(id) {
@@ -119,23 +116,34 @@ function removeAssessment(id) {
   LS.set('piano.index', JSON.stringify(loadIndex().filter((x) => x.id !== id)));
 }
 
+// Another tab may hold a newer copy, so this one is written only when something changed here
+let hasUnsavedChange = false;
 let saveTimer = 0;
-function touch() {
+
+function markChanged() {
   if (!A) return;
   A.updatedAt = new Date().toISOString();
+  hasUnsavedChange = true;
+}
+
+function touch() {
+  if (!A) return;
+  markChanged();
   clearTimeout(saveTimer);
-  saveTimer = setTimeout(() => { persist(A); refreshStatus(); }, 250);
+  saveTimer = setTimeout(() => { saveNow(); refreshStatus(); }, 250);
 }
 
 function saveNow() {
   clearTimeout(saveTimer);
-  if (A) persist(A);
+  if (!A || !hasUnsavedChange) return;
+  hasUnsavedChange = false;
+  persist(A);
 }
 
 function act(fn) {
   try {
     const r = fn();
-    if (A) A.updatedAt = new Date().toISOString();
+    markChanged();
     saveNow();
     return r === undefined ? true : r;
   } catch (e) {

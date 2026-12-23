@@ -65,6 +65,8 @@ function watch(p, label) {
 
 const tab = (name) => page.getByRole('tab', { name: new RegExp('^' + name) });
 const card = (title) => page.locator('section.card', { has: page.locator('h2', { hasText: title }) });
+const organization = (p) => p.getByLabel('Organization', { exact: true });
+const savedOrganization = () => page.evaluate(() => JSON.parse(localStorage.getItem('piano.a.' + JSON.parse(localStorage.getItem('piano.index'))[0].id)).project.org);
 
 const browser = await chromium.launch({ headless: true });
 const viewport = shots ? { width: 1440, height: 900 } : { width: 1360, height: 860 };
@@ -94,7 +96,7 @@ console.log('Main flow');
     await page.locator('.toast.error', { hasText: 'Name the project first' }).waitFor();
     await page.locator('#new-name').fill('Patient portal');
     await page.locator('#new-name').press('Enter');
-    await page.getByLabel('Project name').waitFor();
+    await tab('Project').waitFor();
     assert.equal(await page.getByLabel('Project name').inputValue(), 'Patient portal');
     assert.equal(await tab('Project').getAttribute('aria-selected'), 'true');
     assert.equal(await page.locator('#frameworks .fwrow').count(), 4);
@@ -431,7 +433,7 @@ console.log('Independent flows');
     await page.locator('dialog[open]').getByRole('button', { name: 'Delete' }).click();
     await page.waitForFunction((n) => document.querySelectorAll('table.tbl tbody tr').length === n, before - 1);
     await page.locator('section.card', { hasText: 'Assessments on this device' }).locator('input[type=file]').setInputFiles(file);
-    await page.getByLabel('Project name').waitFor();
+    await tab('Project').waitFor();
     assert.equal(await page.getByLabel('Project name').inputValue(), 'Custom only');
   });
 
@@ -439,6 +441,43 @@ console.log('Independent flows');
     const id = await page.evaluate(() => JSON.parse(localStorage.getItem('piano.index'))[0].id);
     await page.evaluate((x) => window.dispatchEvent(new StorageEvent('storage', { key: 'piano.a.' + x, newValue: '{}' })), id);
     await page.locator('.toast.error', { hasText: 'another tab' }).waitFor();
+  });
+
+  await step('a second tab follows the first, and closing a tab never brings old text back', async () => {
+    await tab('Project').click();
+    await organization(page).fill('Typed first');
+    await page.waitForTimeout(400);
+    const first = page;
+    page = await context.newPage();
+    watch(page, 'second tab');
+    await page.goto(url);
+    await page.getByRole('button', { name: 'Open', exact: true }).first().click();
+    await organization(page).fill('Typed second');
+    await page.waitForTimeout(400);
+    assert.equal(await organization(first).inputValue(), 'Typed second');
+    await first.close({ runBeforeUnload: true });
+    await page.waitForTimeout(500);
+    assert.equal(await savedOrganization(), 'Typed second');
+  });
+
+  await step('when the browser cannot save, the work stays and a copy is offered', async () => {
+    await page.evaluate(() => {
+      Storage.prototype.__setItem = Storage.prototype.setItem;
+      Storage.prototype.setItem = () => { throw new DOMException('full', 'QuotaExceededError'); };
+    });
+    await organization(page).fill('Typed while full');
+    await page.locator('.notice', { hasText: 'not saving your latest changes' }).waitFor();
+    const [dl] = await Promise.all([page.waitForEvent('download'), page.locator('.notice').getByRole('button', { name: 'Download a copy' }).click()]);
+    const file = path.join(out, 'copy.assessment.json');
+    await dl.saveAs(file);
+    assert.equal(JSON.parse(fs.readFileSync(file, 'utf8')).project.org, 'Typed while full');
+    await page.getByRole('button', { name: 'PIAno, all assessments' }).click();
+    await page.getByRole('button', { name: 'Open', exact: true }).first().click();
+    assert.equal(await organization(page).inputValue(), 'Typed while full');
+    await page.evaluate(() => { Storage.prototype.setItem = Storage.prototype.__setItem; });
+    await organization(page).fill('Saved again');
+    await page.locator('.notice').waitFor({ state: 'hidden' });
+    assert.equal(await savedOrganization(), 'Saved again');
   });
 
   await step('every control has an accessible name in both languages', async () => {

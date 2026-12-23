@@ -213,7 +213,8 @@ const STR = {
   problemsFramework: ['That framework file has problems', 'Ce fichier de cadre comporte des problèmes'],
   problemsAssessment: ['That assessment file has problems', "Ce fichier d'évaluation comporte des problèmes"],
   andMore: ['...and {n} more', '... et {n} de plus'],
-  storageFail: ['This browser is not keeping autosave data. Download the assessment before you close the tab.', "Ce navigateur ne conserve pas les données d'enregistrement automatique. Téléchargez l'évaluation avant de fermer l'onglet."],
+  storageFail: ['This browser is not saving your latest changes. Download a copy before you close the tab.', "Ce navigateur n'enregistre pas vos dernières modifications. Téléchargez une copie avant de fermer l'onglet."],
+  downloadCopy: ['Download a copy', 'Télécharger une copie'],
   otherTab: ['This assessment was changed in another tab or window. Keep it open in one place, or one copy will overwrite the other.', "Cette évaluation a été modifiée dans un autre onglet ou une autre fenêtre. Gardez-la ouverte à un seul endroit, sinon une copie écrasera l'autre."],
   failed: ['Something went wrong: {msg}. Your assessment was saved, but download a copy before you go on.', 'Un problème est survenu : {msg}. Votre évaluation a été enregistrée, mais téléchargez une copie avant de continuer.']
 };

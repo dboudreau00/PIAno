@@ -1,6 +1,7 @@
 const $app = document.getElementById('app');
 let $header;
 let $tabs;
+let $notice;
 let $main;
 
 const VIEWS = ['project', 'screening', 'data', 'requirements', 'transfers', 'risks', 'conclusion', 'report'];
@@ -48,6 +49,7 @@ async function openAssessment(id) {
   try { r = P.sanitizeAssessment(JSON.parse(raw)); } catch (e) { r = { ok: false, errors: [t('badJson')] }; }
   if (!r.ok) { await errorList(t('badSaved'), r.errors); return; }
   A = r.assessment;
+  hasUnsavedChange = false;
   view = P.status(A) === 'approved' ? 'report' : 'project';
   render(true);
 }
@@ -65,6 +67,13 @@ function renderHeader() {
     btn(t('langButton'), { icon: 'globe', kind: 'ghost', label: t('langLabel'), onclick: toggleLang }),
     btn(t('verify'), { icon: 'shield', kind: 'ghost', label: t('verify'), onclick: () => go('verify') }),
     btn('', { icon: theme === 'dark' ? 'sun' : 'moon', kind: 'ghost', label: theme === 'dark' ? t('toLight') : t('toDark'), onclick: toggleTheme }));
+}
+
+function refreshStorageNotice() {
+  if (!$notice) return;
+  $notice.hidden = LS.durable || !A;
+  put($notice, $notice.hidden ? null : [icon('warning', 16), h('span', null, t('storageFail')),
+    btn(t('downloadCopy'), { icon: 'download', kind: 'sm', onclick: () => download(P.slug(A.project.name) + '.assessment.json', 'application/json', JSON.stringify(A, null, 2) + '\n') })]);
 }
 
 function tabBadge(v) {
@@ -116,6 +125,7 @@ function render(top) {
   document.title = (inAssessment() ? (A.project.name || t('untitled')) + ' - ' : '') + 'PIAno';
   renderHeader();
   renderTabs();
+  refreshStorageNotice();
   let node;
   if (view === 'verify') node = verifyView();
   else if (!inAssessment()) { view = 'home'; node = homeView(); }
@@ -137,26 +147,37 @@ function rerender(focusSel) {
   }
 }
 
+function followOtherTab(e) {
+  if (view === 'home' && e.key === 'piano.index') { rerender(); return; }
+  if (!A || e.key !== 'piano.a.' + A.id || e.newValue === null) return;
+  let r;
+  try { r = P.sanitizeAssessment(JSON.parse(e.newValue)); } catch (err) { r = { ok: false }; }
+  if (hasUnsavedChange || !r.ok) { toast(t('otherTab'), 'error'); return; }
+  A = r.assessment;
+  rerender();
+}
+
 function init() {
   initPrefs();
   $header = h('header', { class: 'top' });
   $tabs = h('nav', { class: 'tabs', role: 'tablist', 'aria-label': t('tabsLabel') });
+  $notice = h('div', { class: 'notice', role: 'alert', hidden: true });
   $main = h('main', { id: 'main', tabindex: '-1' });
-  const chrome = h('div', { class: 'chrome' }, $header, $tabs);
+  const chrome = h('div', { class: 'chrome' }, $header, $tabs, $notice);
   $app.append(chrome, $main, h('div', { id: 'toasts', 'aria-live': 'polite' }));
   const fit = () => document.documentElement.style.setProperty('--chrome', chrome.offsetHeight + 'px');
   if (window.ResizeObserver) new ResizeObserver(fit).observe(chrome);
   else window.addEventListener('resize', fit);
   window.addEventListener('beforeunload', saveNow);
+  window.addEventListener('pagehide', saveNow);
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') saveNow(); });
   const failed = (msg) => {
     try { saveNow(); } catch (err) { /* the message below still matters */ }
     toast(t('failed', { msg: msg || '?' }), 'error');
   };
   window.addEventListener('error', (e) => failed(e.message));
   window.addEventListener('unhandledrejection', (e) => failed(e.reason && e.reason.message));
-  window.addEventListener('storage', (e) => {
-    if (A && e.key === 'piano.a.' + A.id && e.newValue !== null) toast(t('otherTab'), 'error');
-  });
+  window.addEventListener('storage', followOtherTab);
   render(true);
 }
 

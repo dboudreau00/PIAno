@@ -1,6 +1,7 @@
 :root{color-scheme:dark;--bg:#0c0c0d;--panel:#151517;--panel2:#1c1c1f;--line:#2b2b2f;--line2:#3e3e43;--text:#f4f2ec;--muted:#a6a298;--ink:#f4f2ec;--ink-text:#0c0c0d;--ok:#7fcf9f;--warn:#e7b964;--bad:#f08a7b;--dot-ok:#1f7a4a;--dot-warn:#9a6400;--dot-bad:#b8372a;--focus:#f4f2ec;--mx-low:#1c1c1f;--mx-low-t:#f4f2ec;--mx-med:#5b5852;--mx-med-t:#f4f2ec;--mx-high:#f4f2ec;--mx-high-t:#0c0c0d;--lacquer:#070708;--lac-2:#17171a;--lac-line:#2a2a2e;--lac-text:#f4f2ec;--lac-muted:#a19d94;--lac-ok:#7fcf9f;--lac-warn:#e7b964;--ivory:#f4f2ec;--ebony:#0c0c0d;--r:8px;--chrome:132px;--mono:ui-monospace,"Cascadia Mono",Consolas,Menlo,monospace;--sans:ui-sans-serif,system-ui,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;--serif:"Iowan Old Style","Palatino Linotype","Book Antiqua",Palatino,Georgia,serif}
 :root[data-theme=light]{color-scheme:light;--bg:#f0eee8;--panel:#fffefb;--panel2:#f7f5f0;--line:#e2dfd7;--line2:#cbc6bb;--text:#121213;--muted:#5c584f;--ink:#121213;--ink-text:#fffefb;--ok:#2b6e4b;--warn:#8a5a05;--bad:#ad3a2d;--dot-ok:#6fdc9c;--dot-warn:#f2c060;--dot-bad:#ff8c7c;--focus:#121213;--mx-low:#f4f2ec;--mx-low-t:#121213;--mx-med:#bab5aa;--mx-med-t:#121213;--mx-high:#121213;--mx-high-t:#fffefb}
 *{box-sizing:border-box}
+[hidden]{display:none!important}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--text);font:14px/1.55 var(--sans)}
 button,input,select,textarea{font:inherit;color:inherit}
@@ -42,6 +43,9 @@ code{font:12px var(--mono);word-break:break-all}
 .top :focus-visible,.tabs :focus-visible{outline-color:var(--lac-text)}
 .tabs{display:flex;gap:2px;padding:4px 28px 0;background:var(--lacquer);overflow-x:auto;scrollbar-width:none}
 .tabs[hidden]{display:none}
+.notice{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:9px 28px;background:var(--lac-2);border-top:1px solid var(--lac-line)}
+.notice>.i{color:var(--lac-warn)}
+.notice .btn{background:var(--ivory);border-color:var(--ivory);color:var(--ebony)}
 .tab{display:inline-flex;align-items:center;gap:8px;border:0;background:none;padding:10px 16px 11px;color:var(--lac-muted);cursor:pointer;white-space:nowrap;border-radius:8px 8px 0 0;font-weight:500;transition:background-color .12s,color .12s}
 .tab:hover{color:var(--lac-text);background:var(--lac-2)}
 .tab.on,.tab.on:hover{background:var(--ivory);color:var(--ebony)}
