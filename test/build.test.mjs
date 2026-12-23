@@ -27,7 +27,9 @@ test('the version is the same everywhere', () => {
 });
 
 test('the page makes no network requests and runs no dynamic code', () => {
-  const urls = (html.match(/https?:\/\/[^\s"'<>)]+/g) || []).filter((u) => u !== 'http://www.w3.org/2000/svg');
+  // XML namespace names that SVG and Office files must carry. They are identifiers: nothing requests them.
+  const names = new Set(['http://www.w3.org/2000/svg', 'http://www.w3.org/2001/XMLSchema-instance', 'http://schemas.openxmlformats.org/', 'http://schemas.microsoft.com/office/word', 'http://purl.org/dc/elements/1.1/', 'http://purl.org/dc/terms/']);
+  const urls = (html.match(/https?:\/\/[^\s"'<>)]+/g) || []).filter((u) => !names.has(u));
   assert.deepEqual(urls, []);
   for (const bad of [/\bfetch\s*\(/, /XMLHttpRequest/, /WebSocket/, /EventSource/, /sendBeacon/, /\beval\s*\(/, /new Function/, /importScripts/, /<script[^>]+src=/, /<link[^>]+href="https?:/, /\.innerHTML\s*=/, /outerHTML\s*=/, /insertAdjacentHTML/, /document\.write/, /allow-scripts/]) {
     assert.equal(bad.test(html), false, String(bad));
@@ -38,10 +40,9 @@ test('the page makes no network requests and runs no dynamic code', () => {
 
 const RISKY = new RegExp('[' + ch(0x2013, 0x2014, 0x2018, 0x2019, 0x201c, 0x201d, 0x200b, 0x200c, 0x200d, 0xfeff, 0x202a, 0x202b, 0x202c, 0x202d, 0x202e, 0x2066, 0x2067, 0x2068, 0x2069) + ch(0x300) + '-' + ch(0x36f) + ']');
 const DOCS = ['README.md', 'README.fr.md', 'CHANGELOG.md', 'CONTRIBUTING.md', 'SECURITY.md', 'docs/DESIGN.md', 'docs/FRAMEWORKS.md', 'docs/RECORD.md'];
-const SOURCES = () => ['src/core.js', 'src/style.css', 'src/template.html', 'build.mjs', 'verify.mjs']
-  .concat(readdirSync(path.join(root, 'src', 'ui')).map((f) => 'src/ui/' + f))
-  .concat(readdirSync(path.join(root, 'frameworks')).map((f) => 'frameworks/' + f))
-  .concat(readdirSync(path.join(root, 'test')).map((f) => 'test/' + f));
+const filesIn = (dir) => readdirSync(path.join(root, dir), { withFileTypes: true }).filter((f) => f.isFile()).map((f) => dir + '/' + f.name);
+const SOURCES = () => ['build.mjs', 'verify.mjs'].concat(...['src', 'src/ui', 'frameworks', 'library', 'test', 'test/fixtures'].map(filesIn));
+const isContent = (f) => /^(frameworks|library|test)\//.test(f);
 
 test('docs and sources have no dashes, curly quotes, hidden or combining characters', () => {
   for (const f of DOCS.concat(SOURCES())) {
@@ -53,7 +54,7 @@ test('docs and sources have no dashes, curly quotes, hidden or combining charact
 });
 
 test('English text uses the spelling program', () => {
-  for (const f of DOCS.filter((d) => d !== 'README.fr.md').concat(SOURCES().filter((s) => s !== 'src/ui/i18n.js' && !s.startsWith('frameworks/') && !s.startsWith('test/')))) {
+  for (const f of DOCS.filter((d) => d !== 'README.fr.md').concat(SOURCES().filter((s) => s !== 'src/ui/i18n.js' && !isContent(s)))) {
     assert.equal(/programme/i.test(read(f)), false, f);
   }
   const box = {};
@@ -65,7 +66,7 @@ test('English text uses the spelling program', () => {
 
 test('code files without French text are ASCII', () => {
   const skip = new Set(['src/ui/i18n.js', 'src/core.js']);
-  for (const f of SOURCES().filter((s) => !skip.has(s) && !s.startsWith('frameworks/') && !s.startsWith('test/'))) {
+  for (const f of SOURCES().filter((s) => !skip.has(s) && !isContent(s))) {
     const text = read(f);
     for (let i = 0; i < text.length; i++) assert.ok(text.charCodeAt(i) < 128, f + ' has a non-ASCII character near ' + JSON.stringify(text.slice(i, i + 12)));
   }
@@ -130,6 +131,19 @@ test('verify.mjs accepts an approved assessment and its record and rejects edits
   const recBadPath = path.join(dir, 'record-bad.json');
   writeFileSync(recBadPath, JSON.stringify(recBad));
   assert.equal(cli(recBadPath).status, 1);
+
+  const withText = JSON.parse(JSON.stringify(a));
+  P.setDocumentText(withText, 'marking', 'Confidential');
+  P.approve(withText, Date.UTC(2026, 11, 1));
+  P.applyPreset(withText, 'short');
+  const withTextPath = path.join(dir, 'with-text.json');
+  writeFileSync(withTextPath, JSON.stringify(withText));
+  const second = cli(withTextPath);
+  assert.equal(second.status, 0, second.stdout);
+  assert.match(second.stdout, /Format: piano\.assessment\/2/);
+  withText.document.marking = 'Public';
+  writeFileSync(withTextPath, JSON.stringify(withText));
+  assert.equal(cli(withTextPath).status, 1);
 
   assert.equal(cli().status, 2);
   const junk = path.join(dir, 'junk.json');

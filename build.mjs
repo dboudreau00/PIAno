@@ -13,9 +13,13 @@ export function build() {
     .sort()
     .map((f) => JSON.parse(read('frameworks/' + f)));
   const backslash = String.fromCharCode(92);
-  const json = JSON.stringify(frameworks).replace(/</g, backslash + 'u003c');
+  const inline = (value) => JSON.stringify(value).replace(/</g, backslash + 'u003c');
+  const library = Object.fromEntries(['elements', 'risks', 'sample'].map((name) => [name, JSON.parse(read('library/' + name + '.json'))]));
   const app = '(function () {\n\'use strict\';\n' + UI_FILES.map((f) => read('src/ui/' + f + '.js')).join('\n') + '\n})();';
-  const parts = { CSS: read('src/style.css').trim(), FRAMEWORKS: json, CORE: read('src/core.js').trim(), APP: app };
+  const parts = {
+    CSS: read('src/style.css').trim(), FRAMEWORKS: inline(frameworks), LIBRARY: inline(library),
+    CORE: read('src/core.js').trim(), DOCUMENT: read('src/document.js').trim(), OFFICE: read('src/office.js').trim(), APP: app
+  };
   for (const [k, v] of Object.entries(parts)) {
     if (/<\/script/i.test(v) && k !== 'CSS') throw new Error(k + ' contains a closing script tag');
     if (k === 'CSS' && /<\/style/i.test(v)) throw new Error('CSS contains a closing style tag');

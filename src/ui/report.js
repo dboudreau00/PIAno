@@ -66,7 +66,7 @@ async function verifyFile(file, out) {
   out.replaceChildren();
   try {
     const obj = JSON.parse(await readFile(file));
-    if (obj && obj.schema === P.ASSESSMENT_SCHEMA) {
+    if (obj && P.isAssessmentSchema(obj.schema)) {
       const r = P.sanitizeAssessment(obj);
       if (!r.ok) { out.append(checksCard(t('cantRead'), [{ name: t('c_file'), ok: false, detail: r.errors.slice(0, 6).join('; ') }])); return; }
       const a = r.assessment;

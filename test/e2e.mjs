@@ -267,7 +267,7 @@ console.log('Main flow');
     await dl.saveAs(zipPath);
     const files = readZip(new Uint8Array(fs.readFileSync(zipPath)));
     const names = Object.keys(files).map((k) => k.split('/').pop()).sort();
-    assert.deepEqual(names, ['VERIFY.txt', 'assessment.json', 'data-inventory.csv', 'record.json', 'report.html', 'report.md', 'risks.csv']);
+    assert.deepEqual(names, ['VERIFY.txt', 'assessment.json', 'data-inventory.csv', 'record.json', 'registers.xlsx', 'report.docx', 'report.html', 'report.md', 'risks.csv']);
     const a = JSON.parse(new TextDecoder().decode(files['patient-portal-pia/assessment.json']));
     const r = P.sanitizeAssessment(a);
     assert.equal(r.ok, true, r.errors.join());

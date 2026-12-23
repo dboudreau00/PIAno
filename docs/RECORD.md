@@ -12,7 +12,10 @@ are written as 64 lowercase hex characters.
 
 ## The assessment file
 
-`assessment.json` has the schema `piano.assessment/1`.
+`assessment.json` has the schema `piano.assessment/1`, or `piano.assessment/2` when
+text was typed in the document. The two differ only by the `document` key. Versions
+of PIAno that know only the first refuse the second, instead of dropping text that
+was approved.
 
 | Key | What it holds |
 |---|---|
@@ -28,18 +31,26 @@ are written as 64 lowercase hex characters.
 | `risks` | each risk, with its source question when it came from one |
 | `conclusion` | summary, decision (`proceed`, `conditions`, `stop`), conditions, next review date |
 | `approvals` | project owner and privacy officer, with names and dates |
+| `document` | in schema 2 only: the title, subtitle and marking, renamed headings, introductions, and added sections |
+| `layout` | optional: the order of the sections, the ones left out, the page setup and the logo |
 | `revisions` | the approved versions, oldest first |
+
+Longer typed fields hold a small markup: a blank line between paragraphs, `- ` and
+`1. ` for list items, `### ` for a subheading, `**bold**` and `_italic_`.
 
 ## Content hash
 
 The content hash is the SHA-256 of the canonical assessment with `revisions`
-set to an empty list and `updatedAt` and `lang` set to empty strings. It covers
-everything that was entered and every framework pack. It leaves out:
+set to an empty list, `updatedAt` and `lang` set to empty strings, and `layout`
+left out. It covers everything that was entered, including the text typed in the
+document, and every framework pack. It leaves out:
 
 - the version history, which is chained separately;
 - the last saved time, which changes on every save;
 - the report language, so a French report of an English assessment does not
-  reopen the approval.
+  reopen the approval;
+- the layout, so a short version for one reader does not reopen it either. The
+  document names the sections it leaves out.
 
 ## Versions
 
@@ -124,6 +135,10 @@ That gap closes when the version hash leaves the file. Copy it into the ticket,
 the register of assessments, or the minutes where the decision was made. Later,
 verify the file with that hash: a rewritten file cannot match a hash it never
 controlled.
+
+The hashes are about the assessment file. A Word, PDF or HTML report shows them,
+but it is a copy that can be edited, and it says so. To check what was approved,
+verify `assessment.json`.
 
 Times come from the device clock. Names are what was typed. PIAno does not sign
 anything and does not identify anyone.

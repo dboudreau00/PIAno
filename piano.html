@@ -227,7 +227,9 @@ h2.badh .i{color:var(--bad)}
 </head>
 <body>
 <div id="app"></div>
+<noscript>PIAno needs JavaScript. Open this file in a web browser, not in a preview. / PIAno a besoin de JavaScript. Ouvrez ce fichier dans un navigateur Web, et non dans un aper&ccedil;u.</noscript>
 <script id="builtin-frameworks" type="application/json">[{"schema":"piano.framework/1","id":"law25-systems","version":"1.0.0","title":{"en":"Quebec Law 25: new or changed systems","fr":"Loi 25 (Québec) : systèmes nouveaux ou modifiés"},"law":{"en":"Act respecting the protection of personal information in the private sector (CQLR c P-39.1)","fr":"Loi sur la protection des renseignements personnels dans le secteur privé (RLRQ, c. P-39.1)"},"obligation":"required","rule":"all","summary":{"en":"Under Quebec's private sector act, an enterprise must assess the privacy-related factors of any project to acquire, develop or overhaul an information system or an electronic service delivery system that involves personal information. The person in charge of the protection of personal information must be consulted from the start, and the depth of the assessment must match the sensitivity, purposes, quantity, distribution and medium of the information (s. 3.3).","fr":"Selon la loi québécoise sur le secteur privé, une entreprise doit évaluer les facteurs relatifs à la vie privée de tout projet d'acquisition, de développement ou de refonte d'un système d'information ou de prestation électronique de services impliquant des renseignements personnels. Le responsable de la protection des renseignements personnels doit être consulté dès le début, et l'évaluation doit être proportionnée à la sensibilité, à la finalité, à la quantité, à la répartition et au support des renseignements (art. 3.3)."},"screening":[{"id":"quebec","q":{"en":"Does your enterprise handle personal information about people in Quebec, so that Quebec's private sector act applies?","fr":"Votre entreprise traite-t-elle des renseignements personnels de personnes au Québec, de sorte que la loi québécoise sur le secteur privé s'applique?"}},{"id":"system","q":{"en":"Does the project acquire, develop or overhaul an information system or an electronic service delivery system?","fr":"Le projet vise-t-il l'acquisition, le développement ou la refonte d'un système d'information ou d'un système de prestation électronique de services?"}},{"id":"personal","q":{"en":"Will that system collect, use, communicate, keep or destroy personal information?","fr":"Ce système servira-t-il à recueillir, à utiliser, à communiquer, à conserver ou à détruire des renseignements personnels?"}}],"sections":[{"id":"governance","title":{"en":"Governance and approach","fr":"Gouvernance et démarche"},"items":[{"id":"consult","ref":{"en":"s. 3.3","fr":"art. 3.3"},"q":{"en":"Was the person in charge of the protection of personal information consulted from the start of the project?","fr":"Le responsable de la protection des renseignements personnels a-t-il été consulté dès le début du projet?"},"help":{"en":"The Act requires this consultation for the assessment. Note when and how it happened.","fr":"La loi exige cette consultation aux fins de l'évaluation. Notez quand et comment elle a eu lieu."},"risk":{"en":"Privacy requirements may be missed in the design because the person in charge of privacy was not involved early.","fr":"Des exigences de protection pourraient être oubliées dans la conception, faute d'avoir consulté tôt le responsable de la protection des renseignements personnels."}},{"id":"proportion","ref":{"en":"s. 3.3","fr":"art. 3.3"},"q":{"en":"Is the depth of this assessment proportionate to the sensitivity of the information, its purposes, its quantity, its distribution and the medium it is stored on?","fr":"La profondeur de cette évaluation est-elle proportionnée à la sensibilité des renseignements, à leur finalité, à leur quantité, à leur répartition et à leur support?"},"risk":{"en":"The assessment may be too light for the sensitivity or volume of the information involved.","fr":"L'évaluation pourrait être trop sommaire compte tenu de la sensibilité ou du volume des renseignements en cause."}},{"id":"policies","ref":{"en":"s. 3.2","fr":"art. 3.2"},"q":{"en":"Do the enterprise's governance policies cover this project, including roles, retention and destruction, and complaint handling?","fr":"Les politiques de gouvernance de l'entreprise couvrent-elles ce projet, y compris les rôles, la conservation et la destruction, et le traitement des plaintes?"},"risk":{"en":"Staff may handle the information without clear roles, retention rules or a complaints process.","fr":"Le personnel pourrait traiter les renseignements sans rôles clairs, sans règles de conservation ou sans processus de traitement des plaintes."}}]},{"id":"collection","title":{"en":"Collection","fr":"Collecte"},"items":[{"id":"necessity","ref":{"en":"s. 4 and 5","fr":"art. 4 et 5"},"q":{"en":"Are the purposes set before collection, and is each data element necessary for those purposes and collected by lawful means?","fr":"Les finalités sont-elles déterminées avant la collecte, et chaque renseignement est-il nécessaire à ces finalités et recueilli par des moyens licites?"},"help":{"en":"Check every element in the data inventory against a stated purpose.","fr":"Vérifiez chaque élément de l'inventaire des renseignements par rapport à une finalité déclarée."},"risk":{"en":"More information than needed may be collected, which increases exposure if there is an incident.","fr":"Des renseignements non nécessaires pourraient être recueillis, ce qui accroît l'exposition en cas d'incident."}},{"id":"inform","ref":{"en":"s. 8","fr":"art. 8"},"q":{"en":"At collection, are people told the purposes, the means of collection, their rights of access and correction, their right to withdraw consent and, where relevant, the third parties involved and that information may be communicated outside Quebec?","fr":"Au moment de la collecte, informe-t-on les personnes des finalités, des moyens de collecte, de leurs droits d'accès et de rectification, de leur droit de retirer leur consentement et, s'il y a lieu, des tiers concernés et de la possibilité que les renseignements soient communiqués à l'extérieur du Québec?"},"help":{"en":"The notice must be in clear and simple language, whatever the means of collection.","fr":"L'information doit être donnée en termes simples et clairs, quel que soit le moyen de collecte."},"risk":{"en":"People may not know how their information is used or what their rights are.","fr":"Les personnes pourraient ignorer comment leurs renseignements sont utilisés ou quels sont leurs droits."}},{"id":"profiling","ref":{"en":"s. 8.1","fr":"art. 8.1"},"q":{"en":"If the technology can identify, locate or profile people, are they told beforehand and given a way to activate those functions?","fr":"Si la technologie permet d'identifier, de localiser ou de profiler les personnes, en sont-elles informées au préalable et disposent-elles d'un moyen d'activer ces fonctions?"},"help":{"en":"Mark N.A. if the system has no such functions.","fr":"Indiquez S. O. si le système n'a pas de telles fonctions."},"risk":{"en":"People may be identified, located or profiled without knowing it.","fr":"Des personnes pourraient être identifiées, localisées ou profilées à leur insu."}},{"id":"policy","ref":{"en":"s. 8.2","fr":"art. 8.2"},"q":{"en":"If information is collected through technological means, is a confidentiality policy in clear and simple terms published and brought to people's attention?","fr":"Si des renseignements sont recueillis par un moyen technologique, une politique de confidentialité rédigée en termes simples et clairs est-elle publiée et portée à l'attention des personnes?"},"risk":{"en":"The public confidentiality policy may not describe this collection.","fr":"La politique de confidentialité publique pourrait ne pas décrire cette collecte."}},{"id":"default","ref":{"en":"s. 9.1","fr":"art. 9.1"},"q":{"en":"If a technological product or service offered to the public has privacy settings, do they give the highest level of confidentiality by default, without the person having to act?","fr":"Si un produit ou un service technologique offert au public comporte des paramètres de confidentialité, ceux-ci assurent-ils par défaut le plus haut niveau de confidentialité, sans intervention de la personne?"},"help":{"en":"Browser cookie settings are excluded. Mark N.A. if the product has no privacy settings.","fr":"Les paramètres des témoins de navigation sont exclus. Indiquez S. O. si le produit n'a pas de paramètres de confidentialité."},"risk":{"en":"Settings may expose more information than people expect unless they change them.","fr":"Les paramètres pourraient exposer plus de renseignements que prévu tant que la personne ne les modifie pas."}}]},{"id":"use","title":{"en":"Consent and use","fr":"Consentement et utilisation"},"items":[{"id":"purpose","ref":{"en":"s. 12","fr":"art. 12"},"q":{"en":"Is information used only for the purposes it was collected for, or for a secondary use the Act allows without consent, with express consent for sensitive information?","fr":"Les renseignements sont-ils utilisés uniquement aux fins pour lesquelles ils ont été recueillis, ou pour une utilisation secondaire que la loi permet sans consentement, avec un consentement exprès pour les renseignements sensibles?"},"help":{"en":"Sensitive information is information that, by its nature or context, carries a high reasonable expectation of privacy, such as medical or biometric information.","fr":"Un renseignement sensible est celui qui, par sa nature ou son contexte, suscite un haut degré d'attente raisonnable en matière de vie privée, comme un renseignement médical ou biométrique."},"risk":{"en":"Information may be reused for new purposes without valid consent.","fr":"Des renseignements pourraient être réutilisés à de nouvelles fins sans consentement valable."}},{"id":"consent","ref":{"en":"s. 14","fr":"art. 14"},"q":{"en":"Is consent manifest, free and informed, given for specific purposes, and requested separately for each purpose in clear and simple terms?","fr":"Le consentement est-il manifeste, libre et éclairé, donné à des fins spécifiques et demandé distinctement pour chacune de ces fins, en termes simples et clairs?"},"risk":{"en":"Consent may not be valid, for example if it is bundled into general terms.","fr":"Le consentement pourrait ne pas être valide, par exemple s'il est noyé dans des conditions générales."}},{"id":"minors","ref":{"en":"s. 4.1","fr":"art. 4.1"},"q":{"en":"If information about children under 14 is collected from them, is consent obtained from the person with parental authority or the tutor?","fr":"Si des renseignements sur des enfants de moins de 14 ans sont recueillis auprès d'eux, le consentement est-il obtenu du titulaire de l'autorité parentale ou du tuteur?"},"help":{"en":"Mark N.A. if the project does not involve children.","fr":"Indiquez S. O. si le projet ne concerne pas d'enfants."},"risk":{"en":"Information about young children may be collected without the required consent.","fr":"Des renseignements sur de jeunes enfants pourraient être recueillis sans le consentement requis."}},{"id":"automated","ref":{"en":"s. 12.1","fr":"art. 12.1"},"q":{"en":"If a decision is based exclusively on automated processing, are people told, can they learn the information, reasons and main factors used, and can they submit observations to someone who can review the decision?","fr":"Si une décision est fondée exclusivement sur un traitement automatisé, la personne en est-elle informée, peut-elle connaître les renseignements, les raisons et les principaux facteurs utilisés, et peut-elle présenter ses observations à une personne en mesure de réviser la décision?"},"help":{"en":"Mark N.A. if no decision is made by automated processing alone.","fr":"Indiquez S. O. si aucune décision n'est prise uniquement par traitement automatisé."},"risk":{"en":"People may be affected by automated decisions they cannot understand or contest.","fr":"Des personnes pourraient subir des décisions automatisées qu'elles ne peuvent ni comprendre ni contester."}},{"id":"deidentified","ref":{"en":"s. 12","fr":"art. 12"},"q":{"en":"Where de-identified information is used, are reasonable measures in place to limit the risk of re-identification?","fr":"Lorsque des renseignements dépersonnalisés sont utilisés, des mesures raisonnables limitent-elles le risque de réidentification?"},"risk":{"en":"De-identified information may be linked back to individuals.","fr":"Des renseignements dépersonnalisés pourraient être rattachés de nouveau à des personnes."}}]},{"id":"sharing","title":{"en":"Sharing and service providers","fr":"Communication et fournisseurs"},"items":[{"id":"providers","ref":{"en":"s. 18.3","fr":"art. 18.3"},"q":{"en":"If a service provider handles the information, is the mandate or contract in writing, and does it set confidentiality measures, limit use to the contract, forbid keeping the information afterwards, require prompt notice of any breach of confidentiality and allow verification?","fr":"Si un fournisseur de services traite les renseignements, le mandat ou le contrat est-il écrit, et prévoit-il les mesures de confidentialité, une utilisation limitée au contrat, l'interdiction de conserver les renseignements par la suite, un avis sans délai de toute violation de la confidentialité et la possibilité de vérification?"},"risk":{"en":"A provider may use, keep or lose the information without contractual safeguards.","fr":"Un fournisseur pourrait utiliser, conserver ou perdre les renseignements sans garanties contractuelles."}},{"id":"outside","ref":{"en":"s. 17","fr":"art. 17"},"q":{"en":"If information will be communicated outside Quebec, or handled for you by someone outside Quebec, has that communication been assessed?","fr":"Si des renseignements seront communiqués à l'extérieur du Québec, ou traités pour votre compte par une personne à l'extérieur du Québec, cette communication a-t-elle été évaluée?"},"help":{"en":"Other Canadian provinces count as outside Quebec. Add the Law 25 communications framework to this assessment to do it here.","fr":"Les autres provinces canadiennes sont à l'extérieur du Québec. Ajoutez le cadre de la Loi 25 sur les communications hors Québec à cette évaluation pour la faire ici."},"risk":{"en":"Information may leave Quebec without the assessment and written agreement the Act requires.","fr":"Des renseignements pourraient quitter le Québec sans l'évaluation et l'entente écrite exigées par la loi."}}]},{"id":"security","title":{"en":"Security and incidents","fr":"Sécurité et incidents"},"items":[{"id":"safeguards","ref":{"en":"s. 10","fr":"art. 10"},"q":{"en":"Are security measures reasonable given the sensitivity of the information, its purposes, its quantity, its distribution and its medium?","fr":"Les mesures de sécurité sont-elles raisonnables compte tenu de la sensibilité des renseignements, de leur finalité, de leur quantité, de leur répartition et de leur support?"},"risk":{"en":"Security may be weaker than the information requires.","fr":"La sécurité pourrait être insuffisante pour les renseignements en cause."}},{"id":"access","ref":{"en":"s. 20","fr":"art. 20"},"q":{"en":"Is access within the enterprise limited to people who need the information to perform their duties?","fr":"L'accès au sein de l'entreprise est-il limité aux personnes qui ont besoin des renseignements pour exercer leurs fonctions?"},"risk":{"en":"Staff may see information they do not need.","fr":"Des membres du personnel pourraient consulter des renseignements dont ils n'ont pas besoin."}},{"id":"incidents","ref":{"en":"s. 3.5 to 3.8","fr":"art. 3.5 à 3.8"},"q":{"en":"Can the project detect confidentiality incidents, and is there a process to reduce the risk, assess the risk of serious injury, notify the Commission d'accès à l'information and the people concerned, and record every incident in the register?","fr":"Le projet permet-il de détecter les incidents de confidentialité, et existe-t-il un processus pour réduire le risque, évaluer le risque de préjudice sérieux, aviser la Commission d'accès à l'information et les personnes concernées et inscrire chaque incident au registre?"},"risk":{"en":"An incident may go undetected, unreported or unrecorded.","fr":"Un incident pourrait ne pas être détecté, déclaré ou consigné."}}]},{"id":"retention","title":{"en":"Retention and rights","fr":"Conservation et droits"},"items":[{"id":"destroy","ref":{"en":"s. 23","fr":"art. 23"},"q":{"en":"Is information destroyed, or anonymized as the regulation requires, once its purposes are achieved, subject to any preservation period set by law?","fr":"Les renseignements sont-ils détruits, ou anonymisés selon les exigences du règlement, une fois leurs fins accomplies, sous réserve d'un délai de conservation prévu par une loi?"},"risk":{"en":"Information may be kept longer than needed.","fr":"Des renseignements pourraient être conservés plus longtemps que nécessaire."}},{"id":"portability","ref":{"en":"s. 3.3 and 27","fr":"art. 3.3 et 27"},"q":{"en":"Can computerized information collected from a person be given back to them, on request, in a structured and commonly used technological format?","fr":"Un renseignement informatisé recueilli auprès d'une personne peut-il lui être remis, à sa demande, dans un format technologique structuré et couramment utilisé?"},"risk":{"en":"The system may not be able to return people's information in a usable format.","fr":"Le système pourrait ne pas pouvoir remettre aux personnes leurs renseignements dans un format utilisable."}},{"id":"rights","ref":{"en":"s. 27 to 32","fr":"art. 27 à 32"},"q":{"en":"Can the system support requests to access and correct personal information within the time limits in the Act?","fr":"Le système permet-il de répondre aux demandes d'accès et de rectification dans les délais prévus par la loi?"},"risk":{"en":"Access or correction requests may not be answered in time.","fr":"Des demandes d'accès ou de rectification pourraient rester sans réponse dans les délais."}}]}],"disclaimer":{"en":"The questions paraphrase the Act in plain words and cite the sections. They are not legal advice. Check the current text of the Act and your obligations with counsel.","fr":"Les questions résument la loi dans nos propres mots et citent les articles. Elles ne constituent pas un avis juridique. Vérifiez le texte en vigueur de la loi et vos obligations auprès d'un conseiller juridique."}},{"schema":"piano.framework/1","id":"law25-transfers","version":"1.0.0","title":{"en":"Quebec Law 25: communications outside Quebec","fr":"Loi 25 (Québec) : communications à l'extérieur du Québec"},"law":{"en":"Act respecting the protection of personal information in the private sector (CQLR c P-39.1)","fr":"Loi sur la protection des renseignements personnels dans le secteur privé (RLRQ, c. P-39.1)"},"obligation":"required","rule":"any","summary":{"en":"Before communicating personal information outside Quebec, or entrusting someone outside Quebec with collecting, using, communicating or keeping it, an enterprise must assess the communication. The assessment weighs the sensitivity of the information, its purposes, the protection measures including contractual ones, and the legal framework of the destination. The information may go only if it would receive adequate protection, and the communication must be covered by a written agreement (s. 17).","fr":"Avant de communiquer un renseignement personnel à l'extérieur du Québec, ou de confier à une personne à l'extérieur du Québec la tâche de le recueillir, de l'utiliser, de le communiquer ou de le conserver, une entreprise doit évaluer cette communication. L'évaluation tient compte de la sensibilité du renseignement, de sa finalité, des mesures de protection, y compris contractuelles, et du régime juridique de l'État de destination. La communication n'est permise que si le renseignement bénéficierait d'une protection adéquate, et elle doit faire l'objet d'une entente écrite (art. 17)."},"screening":[{"id":"send","q":{"en":"Will personal information be communicated to a person or body outside Quebec, including in another Canadian province?","fr":"Des renseignements personnels seront-ils communiqués à une personne ou à un organisme à l'extérieur du Québec, y compris dans une autre province canadienne?"}},{"id":"entrust","q":{"en":"Will a person or body outside Quebec collect, use, communicate or keep personal information on your behalf, such as a cloud or software provider?","fr":"Une personne ou un organisme à l'extérieur du Québec recueillera-t-il, utilisera-t-il, communiquera-t-il ou conservera-t-il des renseignements personnels pour votre compte, par exemple un fournisseur infonuagique ou de logiciels?"}}],"sections":[{"id":"factors","title":{"en":"The four factors","fr":"Les quatre éléments"},"items":[{"id":"sensitivity","ref":{"en":"s. 17, para. 1 (1)","fr":"art. 17, al. 1, par. 1"},"q":{"en":"Has the sensitivity of the information been assessed for each destination?","fr":"La sensibilité des renseignements a-t-elle été évaluée pour chaque destination?"},"help":{"en":"Record each destination on the Transfers page.","fr":"Inscrivez chaque destination à la page Communications."},"risk":{"en":"Highly sensitive information may be sent without matching protection.","fr":"Des renseignements très sensibles pourraient être communiqués sans protection correspondante."}},{"id":"purposes","ref":{"en":"s. 17, para. 1 (2)","fr":"art. 17, al. 1, par. 2"},"q":{"en":"Are the purposes for which the recipient will use the information identified and limited?","fr":"Les fins auxquelles le destinataire utilisera les renseignements sont-elles déterminées et limitées?"},"risk":{"en":"The recipient may use the information for other purposes.","fr":"Le destinataire pourrait utiliser les renseignements à d'autres fins."}},{"id":"measures","ref":{"en":"s. 17, para. 1 (3)","fr":"art. 17, al. 1, par. 3"},"q":{"en":"Have the protection measures that would apply, including contractual ones, been identified and judged sufficient?","fr":"Les mesures de protection dont bénéficieraient les renseignements, y compris contractuelles, ont-elles été déterminées et jugées suffisantes?"},"risk":{"en":"Protection at the destination may depend on measures that are not in place.","fr":"La protection à destination pourrait reposer sur des mesures qui ne sont pas en place."}},{"id":"framework","ref":{"en":"s. 17, para. 1 (4)","fr":"art. 17, al. 1, par. 4"},"q":{"en":"Has the legal framework that applies at the destination, including its personal information protection principles, been considered?","fr":"Le régime juridique applicable à destination, notamment ses principes de protection des renseignements personnels, a-t-il été examiné?"},"help":{"en":"Consider, for example, whether local laws let authorities obtain the information and what recourse people would have.","fr":"Tenez compte, par exemple, de la possibilité pour les autorités locales d'obtenir les renseignements et des recours dont disposeraient les personnes."},"risk":{"en":"Local laws may allow uses or access the people concerned would not expect.","fr":"Les lois locales pourraient permettre des utilisations ou des accès auxquels les personnes ne s'attendent pas."}}]},{"id":"agreement","title":{"en":"Conclusion and agreement","fr":"Conclusion et entente"},"items":[{"id":"adequate","ref":{"en":"s. 17, para. 2","fr":"art. 17, al. 2"},"q":{"en":"Does the assessment establish that the information would receive adequate protection, in light of generally recognized privacy principles?","fr":"L'évaluation démontre-t-elle que les renseignements bénéficieraient d'une protection adéquate, au regard des principes de protection généralement reconnus?"},"risk":{"en":"The information may be sent although adequate protection has not been shown.","fr":"Les renseignements pourraient être communiqués sans que leur protection adéquate ait été démontrée."}},{"id":"written","ref":{"en":"s. 17, para. 2","fr":"art. 17, al. 2"},"q":{"en":"Is the communication covered by a written agreement that reflects the results of this assessment and any terms agreed to reduce the risks it found?","fr":"La communication fait-elle l'objet d'une entente écrite qui tient compte des résultats de l'évaluation et des modalités convenues pour atténuer les risques relevés?"},"risk":{"en":"No written agreement binds the recipient to the protections the assessment relies on.","fr":"Aucune entente écrite n'oblige le destinataire à respecter les protections sur lesquelles repose l'évaluation."}},{"id":"provider","ref":{"en":"s. 17 and 18.3","fr":"art. 17 et 18.3"},"q":{"en":"If the recipient is a service provider, does the contract also include the terms required of service providers: confidentiality measures, use limited to the contract, no keeping afterwards, notice of breaches and verification?","fr":"Si le destinataire est un fournisseur de services, le contrat prévoit-il aussi les conditions exigées des fournisseurs : mesures de confidentialité, utilisation limitée au contrat, aucune conservation par la suite, avis des violations et vérification?"},"help":{"en":"Mark N.A. if no recipient acts as a service provider.","fr":"Indiquez S. O. si aucun destinataire n'agit comme fournisseur de services."},"risk":{"en":"The provider contract may lack the terms the Act requires.","fr":"Le contrat du fournisseur pourrait ne pas contenir les conditions exigées par la loi."}},{"id":"notice","ref":{"en":"s. 8","fr":"art. 8"},"q":{"en":"Are people told, when their information is collected, that it may be communicated outside Quebec?","fr":"Informe-t-on les personnes, lors de la collecte, que leurs renseignements pourraient être communiqués à l'extérieur du Québec?"},"risk":{"en":"People may not know their information leaves Quebec.","fr":"Les personnes pourraient ignorer que leurs renseignements quittent le Québec."}}]}],"disclaimer":{"en":"The questions paraphrase the Act in plain words and cite the sections. They are not legal advice. Check the current text of the Act and your obligations with counsel.","fr":"Les questions résument la loi dans nos propres mots et citent les articles. Elles ne constituent pas un avis juridique. Vérifiez le texte en vigueur de la loi et vos obligations auprès d'un conseiller juridique."}},{"schema":"piano.framework/1","id":"phipa","version":"1.0.0","title":{"en":"Ontario PHIPA: personal health information","fr":"LPRPS de l'Ontario : renseignements personnels sur la santé"},"law":{"en":"Personal Health Information Protection Act, 2004 (SO 2004, c 3, Sched A) and O. Reg. 329/04","fr":"Loi de 2004 sur la protection des renseignements personnels sur la santé (LO 2004, chap. 3, annexe A) et Règl. de l'Ont. 329/04"},"obligation":"recommended","rule":"any","summary":{"en":"PHIPA governs how health information custodians in Ontario, their agents and their electronic service providers handle personal health information. It does not require a privacy impact assessment for every project, but the Information and Privacy Commissioner of Ontario has published guidance on doing one, and a health information network provider must give custodians a written assessment of the threats, vulnerabilities and privacy effects of its services (O. Reg. 329/04, s. 6(3)).","fr":"La LPRPS encadre la façon dont les dépositaires de renseignements sur la santé de l'Ontario, leurs mandataires et leurs fournisseurs de services électroniques traitent les renseignements personnels sur la santé. Elle n'exige pas une évaluation des facteurs relatifs à la vie privée pour chaque projet, mais le Commissaire à l'information et à la protection de la vie privée de l'Ontario a publié des lignes directrices à ce sujet, et un fournisseur de réseau d'information sur la santé doit remettre aux dépositaires une évaluation écrite des menaces, des vulnérabilités et des effets de ses services sur la vie privée (Règl. de l'Ont. 329/04, par. 6(3))."},"screening":[{"id":"custodian","q":{"en":"Is your organization a health information custodian in Ontario, or an agent of one, and will the project handle personal health information?","fr":"Votre organisation est-elle un dépositaire de renseignements sur la santé en Ontario, ou le mandataire d'un dépositaire, et le projet traitera-t-il des renseignements personnels sur la santé?"}},{"id":"provider","q":{"en":"Will you supply electronic services that let custodians collect, use, disclose, keep or dispose of personal health information, including as a health information network provider?","fr":"Fournirez-vous des services électroniques permettant à des dépositaires de recueillir, d'utiliser, de divulguer, de conserver ou d'éliminer des renseignements personnels sur la santé, y compris à titre de fournisseur de réseau d'information sur la santé?"}}],"sections":[{"id":"practices","title":{"en":"Information practices and consent","fr":"Pratiques relatives aux renseignements et consentement"},"items":[{"id":"practices","ref":{"en":"s. 10","fr":"art. 10"},"q":{"en":"Are information practices that comply with the Act in place for this project, and will they be followed?","fr":"Des pratiques relatives aux renseignements conformes à la loi sont-elles en place pour ce projet, et seront-elles respectées?"},"risk":{"en":"The project may run outside the custodian's information practices.","fr":"Le projet pourrait déroger aux pratiques relatives aux renseignements du dépositaire."}},{"id":"authority","ref":{"en":"s. 18 and 29","fr":"art. 18 et 29"},"q":{"en":"Is each collection, use and disclosure based on the individual's knowledgeable consent, or permitted or required by the Act?","fr":"Chaque collecte, utilisation et divulgation repose-t-elle sur le consentement éclairé de la personne, ou est-elle permise ou exigée par la loi?"},"risk":{"en":"Health information may be collected, used or disclosed without authority.","fr":"Des renseignements sur la santé pourraient être recueillis, utilisés ou divulgués sans autorisation."}},{"id":"minimum","ref":{"en":"s. 30","fr":"art. 30"},"q":{"en":"Is no more personal health information collected, used or disclosed than is reasonably necessary, and is other information used where it would serve the purpose?","fr":"Recueille-t-on, utilise-t-on ou divulgue-t-on seulement les renseignements personnels sur la santé raisonnablement nécessaires, et utilise-t-on d'autres renseignements lorsqu'ils suffisent?"},"risk":{"en":"More health information than necessary may be handled.","fr":"Plus de renseignements sur la santé que nécessaire pourraient être traités."}},{"id":"agents","ref":{"en":"s. 17","fr":"art. 17"},"q":{"en":"Do agents handle personal health information only as the custodian permits and their duties require, under the conditions the custodian sets?","fr":"Les mandataires ne traitent-ils les renseignements personnels sur la santé que dans la mesure permise par le dépositaire et nécessaire à leurs fonctions, selon les conditions qu'il fixe?"},"risk":{"en":"Agents may access or use information beyond their role.","fr":"Des mandataires pourraient consulter ou utiliser des renseignements au-delà de leur rôle."}},{"id":"statement","ref":{"en":"s. 16","fr":"art. 16"},"q":{"en":"Does the custodian's public written statement describe these practices, how to reach the contact person, how to access or correct records and how to complain?","fr":"La déclaration écrite publique du dépositaire décrit-elle ces pratiques, la façon de joindre la personne-ressource, la façon d'accéder aux dossiers ou d'en demander la rectification et la façon de porter plainte?"},"risk":{"en":"The public statement may not reflect this project.","fr":"La déclaration publique pourrait ne pas refléter ce projet."}}]},{"id":"security","title":{"en":"Security and breaches","fr":"Sécurité et atteintes"},"items":[{"id":"safeguards","ref":{"en":"s. 12(1)","fr":"par. 12(1)"},"q":{"en":"Are reasonable steps taken to protect the information against theft, loss and unauthorized use or disclosure, and the records against unauthorized copying, modification or disposal?","fr":"Prend-on des mesures raisonnables pour protéger les renseignements contre le vol, la perte et l'utilisation ou la divulgation non autorisées, et les dossiers contre la reproduction, la modification ou l'élimination non autorisées?"},"risk":{"en":"Health information may be stolen, lost or misused.","fr":"Des renseignements sur la santé pourraient être volés, perdus ou mal utilisés."}},{"id":"notify","ref":{"en":"s. 12(2) and 12(3)","fr":"par. 12(2) et 12(3)"},"q":{"en":"Is there a process to notify individuals at the first reasonable opportunity of a theft, loss or unauthorized use or disclosure, telling them they may complain to the Commissioner, and to notify the Commissioner when the regulations require it?","fr":"Existe-t-il un processus pour aviser les personnes à la première occasion raisonnable d'un vol, d'une perte ou d'une utilisation ou divulgation non autorisée, en leur indiquant qu'elles peuvent porter plainte au commissaire, et pour aviser le commissaire lorsque les règlements l'exigent?"},"risk":{"en":"Individuals or the Commissioner may not be notified when required.","fr":"Les personnes ou le commissaire pourraient ne pas être avisés lorsque c'est requis."}},{"id":"retention","ref":{"en":"s. 13","fr":"art. 13"},"q":{"en":"Are records kept, transferred and disposed of securely?","fr":"Les dossiers sont-ils conservés, transférés et éliminés de façon sécuritaire?"},"risk":{"en":"Records may be kept or disposed of insecurely.","fr":"Des dossiers pourraient être conservés ou éliminés de façon non sécuritaire."}},{"id":"access","ref":{"en":"Part V","fr":"partie V"},"q":{"en":"Can individuals obtain access to their records and request corrections as the Act provides?","fr":"Les personnes peuvent-elles accéder à leurs dossiers et en demander la rectification comme le prévoit la loi?"},"risk":{"en":"Access or correction requests may not be met.","fr":"Des demandes d'accès ou de rectification pourraient ne pas être satisfaites."}}]},{"id":"providers","title":{"en":"Electronic service providers","fr":"Fournisseurs de services électroniques"},"items":[{"id":"esp","ref":{"en":"O. Reg. 329/04, s. 6(1)","fr":"Règl. de l'Ont. 329/04, par. 6(1)"},"q":{"en":"If a provider that is not an agent supplies electronic services, does it use the information only as needed for those services, never disclose it, and bind its staff to the same limits?","fr":"Si un fournisseur de services électroniques qui n'est pas un mandataire intervient, utilise-t-il les renseignements seulement dans la mesure nécessaire à ces services, s'abstient-il de les divulguer et impose-t-il les mêmes limites à son personnel?"},"help":{"en":"Mark N.A. if no outside provider supplies electronic services.","fr":"Indiquez S. O. si aucun fournisseur externe ne fournit de services électroniques."},"risk":{"en":"A service provider may use or disclose health information beyond the services.","fr":"Un fournisseur pourrait utiliser ou divulguer des renseignements sur la santé au-delà des services."}},{"id":"hinp","ref":{"en":"O. Reg. 329/04, s. 6(3)","fr":"Règl. de l'Ont. 329/04, par. 6(3)"},"q":{"en":"If a health information network provider is involved, has it given each custodian a written assessment of the threats, vulnerabilities and risks to the information and of the privacy effects of its services, a plain language description of its services and safeguards, access and transfer logs on request, and a written agreement?","fr":"Si un fournisseur de réseau d'information sur la santé intervient, a-t-il remis à chaque dépositaire une évaluation écrite des menaces, des vulnérabilités et des risques pour les renseignements et des effets de ses services sur la vie privée, une description en langage clair de ses services et de ses mesures de protection, les registres d'accès et de transfert sur demande, et une entente écrite?"},"help":{"en":"Mark N.A. if no health information network provider is involved.","fr":"Indiquez S. O. si aucun fournisseur de réseau d'information sur la santé n'intervient."},"risk":{"en":"The network provider's assessment, logs or agreement may be missing.","fr":"L'évaluation, les registres ou l'entente du fournisseur de réseau pourraient manquer."}}]}],"disclaimer":{"en":"The questions paraphrase the Act and its regulation in plain words and cite the sections. They are not legal advice. Check the current text and your obligations with counsel.","fr":"Les questions résument la loi et son règlement dans nos propres mots et citent les dispositions. Elles ne constituent pas un avis juridique. Vérifiez le texte en vigueur et vos obligations auprès d'un conseiller juridique."}},{"schema":"piano.framework/1","id":"pipeda","version":"1.0.0","title":{"en":"PIPEDA: federal private sector","fr":"LPRPDE : secteur privé fédéral"},"law":{"en":"Personal Information Protection and Electronic Documents Act (SC 2000, c 5)","fr":"Loi sur la protection des renseignements personnels et les documents électroniques (LC 2000, ch. 5)"},"obligation":"recommended","rule":"any","summary":{"en":"PIPEDA does not require private organizations to conduct a privacy impact assessment, but an assessment is the usual way to show that a new use of personal information meets the ten fair information principles of Schedule 1, and that its purposes are ones a reasonable person would consider appropriate (s. 5(3)).","fr":"La LPRPDE n'oblige pas les organisations privées à faire une évaluation des facteurs relatifs à la vie privée, mais une telle évaluation est le moyen habituel de démontrer qu'une nouvelle utilisation de renseignements personnels respecte les dix principes de l'annexe 1 et que ses fins sont celles qu'une personne raisonnable estimerait acceptables (par. 5(3))."},"screening":[{"id":"commercial","q":{"en":"Does the project collect, use or disclose personal information in the course of commercial activity, either in a province without its own substantially similar private sector law or across provincial or national borders?","fr":"Le projet comporte-t-il la collecte, l'utilisation ou la communication de renseignements personnels dans le cadre d'activités commerciales, soit dans une province qui n'a pas sa propre loi essentiellement similaire pour le secteur privé, soit au-delà des frontières provinciales ou nationales?"},"help":{"en":"Quebec, British Columbia and Alberta have their own private sector laws for activity within the province. PIPEDA still applies to information that crosses borders.","fr":"Le Québec, la Colombie-Britannique et l'Alberta ont leur propre loi sur le secteur privé pour les activités dans la province. La LPRPDE s'applique toujours aux renseignements qui franchissent les frontières."}},{"id":"federal","q":{"en":"Is your organization a federal work, undertaking or business, such as a bank, an airline or a telecommunications company?","fr":"Votre organisation est-elle une entreprise fédérale, comme une banque, une compagnie aérienne ou une entreprise de télécommunications?"}}],"sections":[{"id":"purposes","title":{"en":"Appropriate purposes","fr":"Fins acceptables"},"items":[{"id":"reasonable","ref":{"en":"s. 5(3)","fr":"par. 5(3)"},"q":{"en":"Would a reasonable person consider the purposes appropriate in the circumstances?","fr":"Une personne raisonnable estimerait-elle les fins acceptables dans les circonstances?"},"help":{"en":"Weigh the sensitivity of the information, whether there is a legitimate need, whether the collection is likely to be effective, whether a less invasive way would do, and whether the loss of privacy is proportionate to the benefits.","fr":"Évaluez la sensibilité des renseignements, l'existence d'un besoin légitime, l'efficacité probable de la collecte, l'existence d'un moyen moins envahissant et la proportionnalité entre l'atteinte à la vie privée et les avantages."},"risk":{"en":"The purpose itself may be inappropriate, whatever consent is obtained.","fr":"La fin elle-même pourrait être inacceptable, quel que soit le consentement obtenu."}}]},{"id":"principles","title":{"en":"The ten principles","fr":"Les dix principes"},"items":[{"id":"accountability","ref":{"en":"Sch. 1, 4.1","fr":"ann. 1, 4.1"},"q":{"en":"Is someone accountable for compliance, and do contracts provide comparable protection when a third party processes the information?","fr":"Une personne répond-elle de la conformité, et les contrats assurent-ils une protection comparable lorsqu'un tiers traite les renseignements?"},"risk":{"en":"Accountability may be unclear, or a processor may protect the information less well.","fr":"La responsabilité pourrait être floue, ou un sous-traitant pourrait offrir une protection moindre."}},{"id":"identifying","ref":{"en":"Sch. 1, 4.2","fr":"ann. 1, 4.2"},"q":{"en":"Are the purposes identified and documented at or before the time of collection?","fr":"Les fins sont-elles déterminées et documentées au moment de la collecte ou avant?"},"risk":{"en":"Information may be collected without a defined purpose.","fr":"Des renseignements pourraient être recueillis sans fin déterminée."}},{"id":"consent","ref":{"en":"Sch. 1, 4.3; s. 6.1","fr":"ann. 1, 4.3; art. 6.1"},"q":{"en":"Is meaningful consent obtained, express where the information is sensitive, and can people withdraw it?","fr":"Obtient-on un consentement valable, exprès lorsque les renseignements sont sensibles, et les personnes peuvent-elles le retirer?"},"help":{"en":"Consent is valid only if people would understand the nature, purpose and consequences of what they agree to.","fr":"Le consentement n'est valable que si la personne peut comprendre la nature, les fins et les conséquences de ce à quoi elle consent."},"risk":{"en":"Consent may not be meaningful.","fr":"Le consentement pourrait ne pas être valable."}},{"id":"collection","ref":{"en":"Sch. 1, 4.4","fr":"ann. 1, 4.4"},"q":{"en":"Is collection limited to what is necessary for the identified purposes, by fair and lawful means?","fr":"La collecte est-elle limitée à ce qui est nécessaire aux fins déterminées, et faite par des moyens honnêtes et licites?"},"risk":{"en":"More information than necessary may be collected.","fr":"Plus de renseignements que nécessaire pourraient être recueillis."}},{"id":"use","ref":{"en":"Sch. 1, 4.5","fr":"ann. 1, 4.5"},"q":{"en":"Is information used and disclosed only for the identified purposes, kept only as long as needed, then destroyed or made anonymous?","fr":"Les renseignements sont-ils utilisés et communiqués uniquement aux fins déterminées, conservés seulement le temps nécessaire, puis détruits ou rendus anonymes?"},"risk":{"en":"Information may be reused, disclosed or kept beyond its purposes.","fr":"Des renseignements pourraient être réutilisés, communiqués ou conservés au-delà de leurs fins."}},{"id":"accuracy","ref":{"en":"Sch. 1, 4.6","fr":"ann. 1, 4.6"},"q":{"en":"Is the information as accurate, complete and up to date as its purposes require?","fr":"Les renseignements sont-ils aussi exacts, complets et à jour que l'exigent les fins?"},"risk":{"en":"Decisions may rest on inaccurate information.","fr":"Des décisions pourraient reposer sur des renseignements inexacts."}},{"id":"safeguards","ref":{"en":"Sch. 1, 4.7","fr":"ann. 1, 4.7"},"q":{"en":"Are physical, organizational and technical safeguards appropriate to the sensitivity of the information?","fr":"Les mesures de sécurité matérielles, administratives et techniques sont-elles adaptées à la sensibilité des renseignements?"},"risk":{"en":"Safeguards may not match the sensitivity of the information.","fr":"Les mesures de sécurité pourraient ne pas correspondre à la sensibilité des renseignements."}},{"id":"openness","ref":{"en":"Sch. 1, 4.8","fr":"ann. 1, 4.8"},"q":{"en":"Are the policies and practices for this information available to people in a form they can understand?","fr":"Les politiques et pratiques relatives à ces renseignements sont-elles accessibles aux personnes sous une forme compréhensible?"},"risk":{"en":"People may not be able to find out how their information is handled.","fr":"Les personnes pourraient ne pas pouvoir savoir comment leurs renseignements sont traités."}},{"id":"access","ref":{"en":"Sch. 1, 4.9","fr":"ann. 1, 4.9"},"q":{"en":"Can people access their information and have inaccuracies corrected?","fr":"Les personnes peuvent-elles avoir accès à leurs renseignements et en faire corriger les inexactitudes?"},"risk":{"en":"Access and correction requests may not be handled.","fr":"Les demandes d'accès et de correction pourraient ne pas être traitées."}},{"id":"challenging","ref":{"en":"Sch. 1, 4.10","fr":"ann. 1, 4.10"},"q":{"en":"Can people challenge the organization's compliance, and are complaints investigated?","fr":"Les personnes peuvent-elles porter plainte au sujet du non-respect des principes, et les plaintes font-elles l'objet d'une enquête?"},"risk":{"en":"Complaints may go unanswered.","fr":"Des plaintes pourraient rester sans suite."}}]},{"id":"breaches","title":{"en":"Breaches of security safeguards","fr":"Atteintes aux mesures de sécurité"},"items":[{"id":"breach","ref":{"en":"s. 10.1 and 10.3","fr":"art. 10.1 et 10.3"},"q":{"en":"Is there a process to assess a breach of security safeguards for a real risk of significant harm, report it to the Privacy Commissioner and notify individuals as soon as feasible, and keep a record of every breach?","fr":"Existe-t-il un processus pour évaluer si une atteinte aux mesures de sécurité présente un risque réel de préjudice grave, la déclarer au Commissaire à la protection de la vie privée et en aviser les personnes dès que possible, et consigner chaque atteinte?"},"risk":{"en":"A breach may not be reported or recorded as required.","fr":"Une atteinte pourrait ne pas être déclarée ou consignée comme l'exige la loi."}}]}],"disclaimer":{"en":"The questions paraphrase the Act in plain words and cite the sections. They are not legal advice. Check the current text of the Act and your obligations with counsel.","fr":"Les questions résument la loi dans nos propres mots et citent les articles. Elles ne constituent pas un avis juridique. Vérifiez le texte en vigueur de la loi et vos obligations auprès d'un conseiller juridique."}}]</script>
+<script id="builtin-library" type="application/json">{"elements":[{"id":"full-name","category":"identity","sensitive":false,"name":{"en":"Full name","fr":"Nom complet"}},{"id":"birth-date","category":"identity","sensitive":false,"name":{"en":"Date of birth","fr":"Date de naissance"}},{"id":"gender","category":"identity","sensitive":false,"name":{"en":"Gender","fr":"Genre"}},{"id":"photo","category":"identity","sensitive":false,"name":{"en":"Photograph","fr":"Photo"}},{"id":"signature","category":"identity","sensitive":false,"name":{"en":"Handwritten signature","fr":"Signature manuscrite"}},{"id":"language","category":"identity","sensitive":false,"name":{"en":"Preferred language","fr":"Langue de préférence"}},{"id":"email","category":"contact","sensitive":false,"name":{"en":"Email address","fr":"Adresse courriel"}},{"id":"phone","category":"contact","sensitive":false,"name":{"en":"Phone number","fr":"Numéro de téléphone"}},{"id":"home-address","category":"contact","sensitive":false,"name":{"en":"Home address","fr":"Adresse du domicile"}},{"id":"emergency-contact","category":"contact","sensitive":false,"name":{"en":"Emergency contact","fr":"Personne à joindre en cas d'urgence"}},{"id":"social-insurance","category":"government-id","sensitive":true,"name":{"en":"Social insurance number","fr":"Numéro d'assurance sociale"}},{"id":"health-card","category":"government-id","sensitive":true,"name":{"en":"Health card number","fr":"Numéro de carte d'assurance maladie"}},{"id":"driving-licence","category":"government-id","sensitive":true,"name":{"en":"Driver's licence number","fr":"Numéro de permis de conduire"}},{"id":"passport","category":"government-id","sensitive":true,"name":{"en":"Passport number","fr":"Numéro de passeport"}},{"id":"bank-account","category":"financial","sensitive":true,"name":{"en":"Bank account details","fr":"Coordonnées bancaires"}},{"id":"payment-card","category":"financial","sensitive":true,"name":{"en":"Payment card details","fr":"Renseignements de carte de paiement"}},{"id":"income","category":"financial","sensitive":true,"name":{"en":"Income","fr":"Revenu"}},{"id":"credit-history","category":"financial","sensitive":true,"name":{"en":"Credit history","fr":"Antécédents de crédit"}},{"id":"purchases","category":"financial","sensitive":false,"name":{"en":"Purchase history","fr":"Historique des achats"}},{"id":"medical-history","category":"health","sensitive":true,"name":{"en":"Medical history","fr":"Antécédents médicaux"}},{"id":"diagnosis","category":"health","sensitive":true,"name":{"en":"Diagnosis and treatment","fr":"Diagnostic et traitement"}},{"id":"test-results","category":"health","sensitive":true,"name":{"en":"Test results","fr":"Résultats d'examens"}},{"id":"disability","category":"health","sensitive":true,"name":{"en":"Disability or accommodation needs","fr":"Handicap ou besoins d'adaptation"}},{"id":"insurance-claims","category":"health","sensitive":true,"name":{"en":"Insurance claims","fr":"Demandes de règlement d'assurance"}},{"id":"fingerprint","category":"biometric","sensitive":true,"name":{"en":"Fingerprint","fr":"Empreinte digitale"}},{"id":"face-template","category":"biometric","sensitive":true,"name":{"en":"Face template","fr":"Gabarit facial"}},{"id":"voiceprint","category":"biometric","sensitive":true,"name":{"en":"Voiceprint","fr":"Empreinte vocale"}},{"id":"precise-location","category":"location","sensitive":true,"name":{"en":"Precise location","fr":"Position précise"}},{"id":"travel-history","category":"location","sensitive":true,"name":{"en":"Travel history","fr":"Historique des déplacements"}},{"id":"ip-address","category":"online","sensitive":false,"name":{"en":"IP address","fr":"Adresse IP"}},{"id":"device-id","category":"online","sensitive":false,"name":{"en":"Device identifier","fr":"Identifiant d'appareil"}},{"id":"browsing","category":"online","sensitive":false,"name":{"en":"Cookies and browsing activity","fr":"Témoins et activités de navigation"}},{"id":"credentials","category":"online","sensitive":true,"name":{"en":"Username and password","fr":"Nom d'utilisateur et mot de passe"}},{"id":"job-title","category":"employment","sensitive":false,"name":{"en":"Job title and department","fr":"Titre du poste et service"}},{"id":"resume","category":"employment","sensitive":false,"name":{"en":"Resume","fr":"Curriculum vitae"}},{"id":"performance","category":"employment","sensitive":true,"name":{"en":"Performance reviews","fr":"Évaluations du rendement"}},{"id":"payroll","category":"employment","sensitive":true,"name":{"en":"Payroll information","fr":"Renseignements sur la paie"}},{"id":"background-check","category":"employment","sensitive":true,"name":{"en":"Background check results","fr":"Résultats de la vérification des antécédents"}},{"id":"attendance","category":"employment","sensitive":false,"name":{"en":"Attendance and leave","fr":"Présences et congés"}},{"id":"student-number","category":"education","sensitive":false,"name":{"en":"Student number","fr":"Numéro d'étudiant"}},{"id":"grades","category":"education","sensitive":false,"name":{"en":"Grades and transcripts","fr":"Notes et relevés de notes"}},{"id":"child-identity","category":"children","sensitive":true,"name":{"en":"Child's name and age","fr":"Nom et âge de l'enfant"}},{"id":"guardian-contact","category":"children","sensitive":false,"name":{"en":"Parent or guardian's contact details","fr":"Coordonnées du parent ou du tuteur"}},{"id":"ethnic-origin","category":"other","sensitive":true,"name":{"en":"Ethnic origin","fr":"Origine ethnique"}},{"id":"beliefs","category":"other","sensitive":true,"name":{"en":"Beliefs or affiliations","fr":"Croyances ou affiliations"}},{"id":"video","category":"other","sensitive":false,"name":{"en":"Video surveillance footage","fr":"Images de vidéosurveillance"}},{"id":"call-recordings","category":"other","sensitive":false,"name":{"en":"Call recordings","fr":"Enregistrements d'appels"}},{"id":"support-messages","category":"other","sensitive":false,"name":{"en":"Support messages","fr":"Échanges avec le service à la clientèle"}},{"id":"survey-answers","category":"other","sensitive":false,"name":{"en":"Survey answers","fr":"Réponses à un sondage"}}],"risks":[{"id":"access","name":{"en":"Access","fr":"Accès"},"items":[{"id":"stolen-password","risk":{"en":"An account is taken over with a stolen password.","fr":"Un compte est compromis au moyen d'un mot de passe volé."},"measures":{"en":"- Multi-factor authentication for staff and administrators\n- Alerts on unusual sign-ins\n- Accounts locked after repeated failures","fr":"- Authentification multifacteur pour le personnel et les administrateurs\n- Alertes en cas de connexion inhabituelle\n- Verrouillage du compte après plusieurs échecs"}},{"id":"snooping","risk":{"en":"Staff look up people they have no reason to see.","fr":"Des membres du personnel consultent des dossiers sans raison valable."},"measures":{"en":"- Access by role\n- Access logs reviewed every month\n- Consequences set out in the policy","fr":"- Accès selon le rôle\n- Examen mensuel des journaux d'accès\n- Conséquences prévues dans la politique"}},{"id":"leavers","risk":{"en":"A former employee or contractor keeps access.","fr":"Un ancien employé ou sous-traitant conserve ses accès."},"measures":{"en":"- Access removed on the last day\n- Accounts reviewed every quarter","fr":"- Retrait des accès dès le dernier jour\n- Révision des comptes chaque trimestre"}}]},{"id":"security","name":{"en":"Security","fr":"Sécurité"},"items":[{"id":"lost-device","risk":{"en":"A laptop, phone or drive holding the information is lost or stolen.","fr":"Un ordinateur portable, un téléphone ou un support contenant les renseignements est perdu ou volé."},"measures":{"en":"- Full-disk encryption\n- Remote wipe\n- No local copies of sensitive information","fr":"- Chiffrement complet du disque\n- Effacement à distance\n- Aucune copie locale de renseignements sensibles"}},{"id":"ransomware","risk":{"en":"Ransomware makes the information unavailable.","fr":"Un rançongiciel rend les renseignements inaccessibles."},"measures":{"en":"- Offline backups, with a restore test every quarter\n- Patches applied within a set time\n- Endpoint protection on every device","fr":"- Copies de sauvegarde hors ligne et essai de restauration chaque trimestre\n- Correctifs appliqués dans un délai fixé\n- Logiciel de protection sur chaque appareil"}},{"id":"test-copies","risk":{"en":"Test or training copies hold real information.","fr":"Des copies servant aux essais ou à la formation contiennent de vrais renseignements."},"measures":{"en":"- Fictitious or masked data outside production\n- Production copies only with approval and an end date","fr":"- Données fictives ou masquées hors production\n- Copies de production seulement avec autorisation et date de fin"}}]},{"id":"sharing","name":{"en":"Sharing and providers","fr":"Communication et fournisseurs"},"items":[{"id":"wrong-recipient","risk":{"en":"Information is sent to the wrong person.","fr":"Des renseignements sont envoyés à la mauvaise personne."},"measures":{"en":"- Recipients confirmed before sending\n- Secure portal in place of attachments\n- Address completion turned off for outside contacts","fr":"- Confirmation du destinataire avant l'envoi\n- Portail sécurisé plutôt que des pièces jointes\n- Saisie automatique des adresses désactivée pour les contacts externes"}},{"id":"provider-breach","risk":{"en":"A provider has a breach and the organization learns of it late.","fr":"Un fournisseur subit un incident et l'organisation l'apprend tardivement."},"measures":{"en":"- Contract terms on security and prompt notice\n- The provider's security report reviewed every year\n- A named contact for incidents","fr":"- Clauses sur la sécurité et l'avis sans délai\n- Examen annuel du rapport de sécurité du fournisseur\n- Personne-ressource désignée pour les incidents"}},{"id":"provider-exit","risk":{"en":"A provider closes or the contract ends, and the information is not returned or deleted.","fr":"Un fournisseur cesse ses activités ou le contrat prend fin, et les renseignements ne sont ni remis ni détruits."},"measures":{"en":"- Return and deletion terms in the contract\n- Written confirmation of deletion\n- A regular export kept by the organization","fr":"- Clauses de remise et de destruction dans le contrat\n- Confirmation écrite de la destruction\n- Exportation périodique conservée par l'organisation"}},{"id":"foreign-access","risk":{"en":"A foreign authority obtains the information under local law.","fr":"Une autorité étrangère obtient les renseignements en vertu des lois locales."},"measures":{"en":"- Encryption with keys held in Canada\n- Only the information needed is sent\n- Contract terms requiring notice of any request","fr":"- Chiffrement avec des clés conservées au Canada\n- Communication des seuls renseignements nécessaires\n- Clauses exigeant un avis de toute demande"}}]},{"id":"use","name":{"en":"Collection and use","fr":"Collecte et utilisation"},"items":[{"id":"new-purpose","risk":{"en":"Information collected for one purpose is reused for another.","fr":"Des renseignements recueillis à une fin sont réutilisés à une autre fin."},"measures":{"en":"- Purposes listed in the data inventory\n- New uses approved by the privacy officer first\n- New consent where the law requires it","fr":"- Finalités inscrites à l'inventaire\n- Nouvelles utilisations approuvées d'abord par le responsable de la protection des renseignements personnels\n- Nouveau consentement lorsque la loi l'exige"}},{"id":"unclear-consent","risk":{"en":"People do not understand what they agree to.","fr":"Les personnes ne comprennent pas ce à quoi elles consentent."},"measures":{"en":"- Short notice in plain language at the point of collection\n- One request for each purpose\n- Wording tested with a few users","fr":"- Avis court en langage clair au moment de la collecte\n- Une demande distincte pour chaque fin\n- Formulation mise à l'essai auprès de quelques utilisateurs"}},{"id":"too-much","risk":{"en":"Free-text fields and attachments collect more than is needed.","fr":"Les champs libres et les pièces jointes recueillent plus que nécessaire."},"measures":{"en":"- Lists in place of free text\n- A notice beside the field\n- A yearly review of a sample","fr":"- Listes de choix plutôt que champs libres\n- Avis à côté du champ\n- Examen annuel d'un échantillon"}}]},{"id":"retention","name":{"en":"Retention and rights","fr":"Conservation et droits"},"items":[{"id":"kept-too-long","risk":{"en":"Information is kept after it is no longer needed.","fr":"Des renseignements sont conservés alors qu'ils ne sont plus nécessaires."},"measures":{"en":"- Automatic deletion on the retention schedule\n- Backups covered by the same schedule\n- A yearly check","fr":"- Suppression automatique selon le calendrier de conservation\n- Copies de sauvegarde visées par le même calendrier\n- Vérification annuelle"}},{"id":"late-requests","risk":{"en":"Access or correction requests are answered late.","fr":"Des demandes d'accès ou de rectification reçoivent une réponse tardive."},"measures":{"en":"- One address for requests, with a log\n- A deadline and an owner for each request\n- An export tested before launch","fr":"- Une seule adresse pour les demandes, avec un registre\n- Un délai et un responsable pour chaque demande\n- Exportation mise à l'essai avant le lancement"}},{"id":"reidentified","risk":{"en":"People are re-identified from de-identified or aggregate data.","fr":"Des personnes sont réidentifiées à partir de données dépersonnalisées ou agrégées."},"measures":{"en":"- Small groups suppressed in reports\n- Keys kept apart from the data\n- A re-identification test before sharing","fr":"- Suppression des petits groupes dans les rapports\n- Clés conservées séparément des données\n- Test de réidentification avant toute communication"}}]},{"id":"automated","name":{"en":"AI and automated decisions","fr":"IA et décisions automatisées"},"items":[{"id":"ai-inputs","risk":{"en":"Information entered in an AI tool is kept or used to train it.","fr":"Des renseignements saisis dans un outil d'IA sont conservés ou servent à l'entraîner."},"measures":{"en":"- Approved tools only\n- Training on the organization's data excluded by contract\n- No sensitive information in prompts","fr":"- Outils approuvés seulement\n- Entraînement sur les données de l'organisation exclu par contrat\n- Aucun renseignement sensible dans les requêtes"}},{"id":"ai-errors","risk":{"en":"An automated decision is wrong or unfair.","fr":"Une décision automatisée est erronée ou injuste."},"measures":{"en":"- Review by a person on request\n- Tests for errors and bias before launch and every year\n- A record of the main factors used","fr":"- Révision par une personne sur demande\n- Tests d'erreurs et de biais avant le lancement et chaque année\n- Consignation des principaux facteurs utilisés"}}]}],"sample":{"project":{"name":{"en":"Loyalty app (sample)","fr":"Application de fidélité (exemple)"},"org":"Harbourline Outfitters","owner":"Avery Chen","privacyOfficer":"Nadia Roy","launchDays":75,"people":{"en":"120,000","fr":"120 000"},"medium":"electronic","storage":{"en":"Hosted database in Montreal, with nightly backups in Virginia. The loyalty team, store managers and the support centre have access.","fr":"Base de données hébergée à Montréal, avec copies de sauvegarde chaque nuit en Virginie. L'équipe de la fidélisation, les gérants de magasin et le centre de soutien y ont accès."},"description":{"en":"A mobile app that replaces the plastic loyalty card in our 34 stores in Quebec and eastern Ontario. Members collect points, see their purchases and receive offers.\n\nIt replaces:\n- the plastic card and the paper sign-up form\n- the phone line for point balances","fr":"Une application mobile qui remplace la carte de fidélité en plastique dans nos 34 magasins du Québec et de l'est de l'Ontario. Les membres accumulent des points, consultent leurs achats et reçoivent des offres.\n\nElle remplace :\n- la carte en plastique et le formulaire d'inscription papier\n- la ligne téléphonique pour connaître son solde"},"purpose":{"en":"1. Running the points program and letting members see their balance\n2. Sending offers to members who ask for them\n3. Answering questions about an account","fr":"1. Gérer le programme de points et permettre aux membres de consulter leur solde\n2. Envoyer des offres aux membres qui en font la demande\n3. Répondre aux questions sur un compte"}},"screening":{"law25-systems":{"quebec":"yes","system":"yes","personal":"yes"},"law25-transfers":{"send":"yes","entrust":"yes"},"phipa":{"custodian":"no","provider":"no"},"pipeda":{"commercial":"yes","federal":"no"}},"answers":{"law25-systems":{"consult":{"status":"yes","note":{"en":"Kickoff meeting, then two design reviews","fr":"Réunion de démarrage, puis deux revues de conception"}},"policies":{"status":"partly","note":{"en":"The retention schedule does not mention app accounts yet","fr":"Le calendrier de conservation ne mentionne pas encore les comptes de l'application"}},"necessity":{"status":"yes","note":{"en":"Date of birth replaced by birth month","fr":"Date de naissance remplacée par le mois de naissance"}},"profiling":{"status":"partly"},"default":{"status":"yes","note":{"en":"Offers and location are off until the member turns them on","fr":"Les offres et la position sont désactivées jusqu'à ce que le membre les active"}},"consent":{"status":"yes","note":{"en":"One request for each purpose","fr":"Une demande distincte pour chaque fin"}},"minors":{"status":"yes","note":{"en":"Accounts are for people 14 and over","fr":"Les comptes sont réservés aux personnes de 14 ans et plus"}},"automated":{"status":"na"},"deidentified":{"status":"yes","note":{"en":"Reports hide groups of fewer than 10 members","fr":"Les rapports masquent les groupes de moins de 10 membres"}},"access":{"status":"no"},"incidents":{"status":"yes","note":{"en":"Process tested in October","fr":"Processus mis à l'essai en octobre"}},"destroy":{"status":"yes","note":{"en":"Accounts deleted after 24 months without activity","fr":"Comptes supprimés après 24 mois d'inactivité"}},"portability":{"status":"partly","note":{"en":"Export planned for the second release","fr":"Exportation prévue dans la deuxième version"}}},"law25-transfers":{"written":{"status":"partly"}},"pipeda":{"openness":{"status":"partly","note":{"en":"The help page on privacy is still being written","fr":"La page d'aide sur la vie privée est en cours de rédaction"}}}},"data":[{"element":{"en":"Full name","fr":"Nom complet"},"category":"identity","sensitive":false,"purpose":{"en":"Identify the member","fr":"Identifier le membre"},"source":{"en":"Sign-up form","fr":"Formulaire d'inscription"},"retention":{"en":"24 months after the last activity","fr":"24 mois après la dernière activité"},"location":{"en":"Loyalty database","fr":"Base de données de fidélité"},"access":{"en":"Support centre","fr":"Centre de soutien"},"recipients":{"en":"Cedarline Cloud","fr":"Cedarline Cloud"}},{"element":{"en":"Email address","fr":"Adresse courriel"},"category":"contact","sensitive":false,"purpose":{"en":"Sign-in and offers","fr":"Connexion et offres"},"source":{"en":"Sign-up form","fr":"Formulaire d'inscription"},"retention":{"en":"24 months after the last activity","fr":"24 mois après la dernière activité"},"location":{"en":"Loyalty database","fr":"Base de données de fidélité"},"access":{"en":"Support centre","fr":"Centre de soutien"},"recipients":{"en":"Cedarline Cloud, Atlas Mailing","fr":"Cedarline Cloud, Atlas Mailing"}},{"element":{"en":"Purchase history","fr":"Historique des achats"},"category":"financial","sensitive":false,"purpose":{"en":"Calculate points","fr":"Calculer les points"},"source":{"en":"Store registers","fr":"Caisses des magasins"},"retention":{"en":"24 months","fr":"24 mois"},"location":{"en":"Loyalty database","fr":"Base de données de fidélité"},"access":{"en":"Loyalty team, store managers","fr":"Équipe de la fidélisation, gérants"},"recipients":{"en":"Cedarline Cloud","fr":"Cedarline Cloud"}},{"element":{"en":"Birth month","fr":"Mois de naissance"},"category":"identity","sensitive":false,"purpose":{"en":"Send a birthday offer","fr":"Envoyer une offre d'anniversaire"},"source":{"en":"Sign-up form","fr":"Formulaire d'inscription"},"retention":{"en":"24 months after the last activity","fr":"24 mois après la dernière activité"},"location":{"en":"Loyalty database","fr":"Base de données de fidélité"},"access":{"en":"Loyalty team","fr":"Équipe de la fidélisation"},"recipients":{"en":"Cedarline Cloud","fr":"Cedarline Cloud"}},{"element":{"en":"Precise location","fr":"Position précise"},"category":"location","sensitive":true,"purpose":{"en":"Show offers from the nearest store","fr":"Afficher les offres du magasin le plus proche"},"source":{"en":"Phone, when turned on","fr":"Téléphone, si activée"},"retention":{"en":"Not kept","fr":"Non conservée"},"location":{"en":"Member's phone only","fr":"Téléphone du membre seulement"},"access":{"en":"","fr":""},"recipients":{"en":"","fr":""}}],"transfers":[{"recipient":{"en":"Cedarline Cloud","fr":"Cedarline Cloud"},"country":{"en":"United States","fr":"États-Unis"},"purpose":{"en":"Nightly backups","fr":"Copies de sauvegarde chaque nuit"},"data":{"en":"The whole loyalty database, encrypted","fr":"Toute la base de données de fidélité, chiffrée"},"sensitivity":"medium","measures":{"en":"- Encryption before the copy leaves Montreal, with keys held in Quebec\n- Contract limits use to storage\n- Deletion when the contract ends\n- Breach notice within 24 hours","fr":"- Chiffrement avant que la copie quitte Montréal, avec des clés conservées au Québec\n- Utilisation limitée au stockage par contrat\n- Destruction à la fin du contrat\n- Avis d'incident dans les 24 heures"},"legal":{"en":"United States law can compel a provider to hand over data it holds. Without the keys, the copies cannot be read.","fr":"Les lois américaines peuvent obliger un fournisseur à remettre les données qu'il détient. Sans les clés, les copies sont illisibles."},"agreement":true,"adequate":"yes"},{"recipient":{"en":"Atlas Mailing","fr":"Atlas Mailing"},"country":{"en":"Ontario","fr":"Ontario"},"purpose":{"en":"Sending offers by email","fr":"Envoi des offres par courriel"},"data":{"en":"First name and email address of members who asked for offers","fr":"Prénom et adresse courriel des membres qui ont demandé des offres"},"sensitivity":"low","measures":{"en":"- Access limited to two named people\n- No use for other clients\n- Lists deleted 30 days after each mailing","fr":"- Accès limité à deux personnes désignées\n- Aucune utilisation pour d'autres clients\n- Listes détruites 30 jours après chaque envoi"},"legal":{"en":"PIPEDA applies to the recipient.","fr":"La LPRPDE s'applique au destinataire."},"agreement":true,"adequate":"yes"}],"risks":[{"source":"law25-systems:access","title":{"en":"Store managers can open the purchase history of any member.","fr":"Les gérants de magasin peuvent consulter l'historique des achats de n'importe quel membre."},"likelihood":2,"impact":2,"residualLikelihood":1,"residualImpact":2,"owner":"Avery Chen","dueDays":30,"measures":{"en":"- Show managers totals for their own store only\n- Let support staff open one account at a time, with a reason\n- Review access logs every month","fr":"- Ne montrer aux gérants que les totaux de leur magasin\n- Permettre au centre de soutien d'ouvrir un compte à la fois, en indiquant le motif\n- Examiner les journaux d'accès chaque mois"}},{"source":"law25-systems:profiling","title":{"en":"Members may not understand how location offers work.","fr":"Les membres pourraient ne pas comprendre le fonctionnement des offres selon la position."},"likelihood":2,"impact":3,"residualLikelihood":1,"residualImpact":2,"owner":"Nadia Roy","dueDays":45,"measures":{"en":"- A short notice before the location request\n- Location used on the phone only and never stored\n- A switch on the home screen to turn it off","fr":"- Un avis court avant la demande d'accès à la position\n- Position utilisée sur le téléphone seulement et jamais conservée\n- Un bouton à l'écran d'accueil pour la désactiver"}},{"source":"law25-transfers:written","title":{"en":"The Atlas Mailing agreement has no deadline for breach notices.","fr":"L'entente avec Atlas Mailing ne fixe aucun délai pour aviser d'un incident."},"likelihood":2,"impact":2,"residualLikelihood":1,"residualImpact":1,"owner":"Nadia Roy","dueDays":30,"measures":{"en":"Sign the amendment that sets notice within 24 hours.","fr":"Signer l'avenant qui prévoit un avis dans les 24 heures."}},{"source":"","title":{"en":"A member account is taken over with a stolen password.","fr":"Un compte de membre est compromis au moyen d'un mot de passe volé."},"likelihood":3,"impact":2,"residualLikelihood":1,"residualImpact":2,"owner":"Avery Chen","dueDays":60,"measures":{"en":"- Two-step sign-in for every account\n- Alerts on sign-ins from a new device\n- Accounts locked after repeated failures","fr":"- Connexion en deux étapes pour chaque compte\n- Alertes lors d'une connexion à partir d'un nouvel appareil\n- Verrouillage du compte après plusieurs échecs"}}],"conclusion":{"decision":"conditions","reviewDays":365,"summary":{"en":"The app can go ahead once the conditions below are met. It collects less than the paper form it replaces, and offers and location stay off until a member turns them on.\n\nThe main risks are **location offers that members do not understand** and **stolen passwords**. Both fall to an acceptable level with the measures listed.","fr":"L'application peut aller de l'avant une fois les conditions ci-dessous remplies. Elle recueille moins de renseignements que le formulaire papier qu'elle remplace, et les offres et la position restent désactivées jusqu'à ce que le membre les active.\n\nLes principaux risques sont **des offres selon la position que les membres comprennent mal** et **les mots de passe volés**. Les mesures prévues ramènent les deux à un niveau acceptable."},"conditions":{"en":"1. Limit store managers to totals for their own store before launch\n2. Sign the Atlas Mailing amendment\n3. Turn on two-step sign-in for every account","fr":"1. Limiter les gérants aux totaux de leur magasin avant le lancement\n2. Signer l'avenant avec Atlas Mailing\n3. Activer la connexion en deux étapes pour chaque compte"}},"document":{"marking":{"en":"Sample","fr":"Exemple"},"sections":[{"kind":"consulted","after":"project","title":{"en":"People consulted","fr":"Personnes consultées"},"text":{"en":"- Two store managers, in Laval and Cornwall\n- Six members of the current program\n- The support centre lead\n\nMembers asked for a way to turn offers off without closing the account. It is in the first release.","fr":"- Deux gérants de magasin, à Laval et à Cornwall\n- Six membres du programme actuel\n- La personne responsable du centre de soutien\n\nLes membres ont demandé de pouvoir désactiver les offres sans fermer leur compte. Cette possibilité figure dans la première version."}}]}}}</script>
 <script>
 (function (root, factory) {
   const api = factory();
@@ -239,7 +241,9 @@ h2.badh .i{color:var(--bad)}
   const VERSION = '0.5.1';
   const FRAMEWORK_SCHEMA = 'piano.framework/1';
   const ASSESSMENT_SCHEMA = 'piano.assessment/1';
+  const ASSESSMENT_SCHEMA_2 = 'piano.assessment/2';
   const RECORD_SCHEMA = 'piano.record/1';
+  const BACKUP_SCHEMA = 'piano.backup/1';
   const LANGS = ['en', 'fr'];
   const ANSWERS = ['yes', 'partly', 'no', 'na'];
   const SCREEN = ['yes', 'no', 'unsure'];
@@ -248,7 +252,12 @@ h2.badh .i{color:var(--bad)}
   const SENSITIVITY = ['low', 'medium', 'high'];
   const RISK_STATUS = ['open', 'treated', 'accepted'];
   const MEDIUM = ['electronic', 'paper', 'both'];
-  const LIMITS = { short: 200, text: 4000, note: 2000, long: 20000, list: 200, frameworks: 12 };
+  const LIMITS = { short: 200, text: 4000, note: 2000, long: 20000, list: 200, frameworks: 12, sections: 40, logo: 400000 };
+  const DOC_SECTIONS = ['summary', 'project', 'proportionality', 'frameworks', 'data', 'requirements', 'transfers', 'risks', 'matrix', 'actions', 'decision', 'approvals', 'history', 'integrity', 'notes'];
+  const SHORT_SECTIONS = ['summary', 'project', 'actions', 'decision', 'approvals'];
+  const SECTION_KINDS = ['blank', 'consulted', 'flow', 'alternatives', 'security', 'appendix'];
+  const PAGE_SIZES = ['letter', 'a4'];
+  const ANSWER_DETAIL = ['all', 'gaps', 'totals'];
 
   const LABELS = {
     answer: { yes: ['Yes', 'Oui'], partly: ['Partly', 'En partie'], no: ['No', 'Non'], na: ['N.A.', 'S. O.'], '': ['Not answered', 'Sans réponse'] },
@@ -351,9 +360,33 @@ h2.badh .i{color:var(--bad)}
     notAnswered: ['Not answered', 'Sans réponse'],
     noApplicable: ['No framework applies yet. Complete the screening.', "Aucun cadre ne s'applique encore. Remplissez le tri préliminaire."],
     yes: ['Yes', 'Oui'],
-    no: ['No', 'Non']
+    no: ['No', 'Non'],
+    contents: ['Contents', 'Table des matières'],
+    project: ['Project', 'Projet'],
+    glance: ['At a glance', 'En bref'],
+    lastChanged: ['Last changed', 'Dernière modification'],
+    laws: ['Frameworks that apply', "Cadres qui s'appliquent"],
+    listed: ['Information listed', 'Renseignements inscrits'],
+    listedCount: ['{n}, including {s} sensitive', '{n} (sensibles : {s})'],
+    answers: ['Answers', 'Réponses'],
+    answersCount: ['{yes} Yes, {partly} Partly, {no} No, {na} N.A., {open} not answered', '{yes} Oui, {partly} En partie, {no} Non, {na} S. O., {open} sans réponse'],
+    risksCount: ['{n}, with {b} high before measures and {a} high after', '{n} (élevés avant les mesures : {b}; après les mesures : {a})'],
+    destinations: ['Destinations outside Quebec', "Destinations à l'extérieur du Québec"],
+    destinationsCount: ['{n}, with {y} adequate, {x} not adequate and {u} not concluded', '{n} (adéquates : {y}; non adéquates : {x}; non conclues : {u})'],
+    dataSent: ['Information sent', 'Renseignements communiqués'],
+    actions: ['Action plan', "Plan d'action"],
+    signature: ['Signature', 'Signature'],
+    page: ['Page', 'Page'],
+    pageOf: ['of', 'sur'],
+    untitledSection: ['Untitled section', 'Section sans titre'],
+    noneRecorded: ['None recorded.', 'Aucun élément inscrit.'],
+    riskOwner: ['Owner', 'Responsable'],
+    gapsOnly: ['Only the requirements answered Partly or No, or not answered, are listed.', 'Seules les exigences dont la réponse est En partie ou Non, ou qui sont sans réponse, sont présentées.'],
+    leftOut: ['Left out of this document: {list}.', 'Sections omises de ce document : {list}.'],
+    hashScope: ['The hashes cover the assessment kept in PIAno. This document can be edited after it is exported, so it is not proof on its own.', "Les empreintes portent sur l'évaluation conservée dans PIAno. Ce document peut être modifié après son exportation; il ne constitue donc pas une preuve à lui seul."]
   };
 
+  const isAssessmentSchema = (v) => v === ASSESSMENT_SCHEMA || v === ASSESSMENT_SCHEMA_2;
   const isObj = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
   const has = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
   const iso = (ms) => new Date(ms).toISOString();
@@ -544,6 +577,8 @@ h2.badh .i{color:var(--bad)}
     return { name: '', org: '', description: '', purpose: '', owner: '', privacyOfficer: '', launch: '', people: '', storage: '', medium: '' };
   }
 
+  const blankApprovals = () => [{ role: 'owner', name: '', date: '' }, { role: 'privacy', name: '', date: '' }];
+
   function attachFramework(a, fw, custom) {
     if (a.frameworks.some((f) => f.id === fw.id)) throw new Error('That framework is already in this assessment');
     if (a.frameworks.length >= LIMITS.frameworks) throw new Error('Too many frameworks');
@@ -572,13 +607,40 @@ h2.badh .i{color:var(--bad)}
       transfers: [],
       risks: [],
       conclusion: { summary: '', decision: '', conditions: '', reviewDate: '' },
-      approvals: [{ role: 'owner', name: '', date: '' }, { role: 'privacy', name: '', date: '' }],
+      approvals: blankApprovals(),
       revisions: []
     };
     const custom = new Set(o.custom || []);
     for (const fw of o.frameworks || []) attachFramework(a, fw, custom.has(fw.id));
     if (o.name) a.project.name = cleanText(o.name, LIMITS.short);
+    const start = cleanDefaults(o.defaults);
+    a.project.org = start.org;
+    a.project.privacyOfficer = start.privacyOfficer;
+    if (start.layout) a.layout = start.layout;
     return a;
+  }
+
+  function cleanDefaults(input) {
+    const q = isObj(input) ? input : {};
+    return { org: cleanText(q.org || '', LIMITS.short), privacyOfficer: cleanText(q.privacyOfficer || '', LIMITS.short), layout: isObj(q.layout) ? cleanLayout(q.layout, []) : null };
+  }
+
+  const defaultsFrom = (a) => cleanDefaults({ org: a.project.org, privacyOfficer: a.project.privacyOfficer, layout: layoutOf(a) });
+
+  function duplicateAssessment(a, o) {
+    const copy = JSON.parse(JSON.stringify(a));
+    const at = iso(o.now == null ? Date.now() : o.now);
+    copy.id = o.id || randomId();
+    copy.tool = 'piano ' + VERSION;
+    copy.createdAt = at;
+    copy.updatedAt = at;
+    copy.project.name = cleanText(o.name, LIMITS.short);
+    copy.project.launch = '';
+    copy.conclusion.decision = '';
+    copy.conclusion.reviewDate = '';
+    copy.approvals = blankApprovals();
+    copy.revisions = [];
+    return copy;
   }
 
   function addFramework(a, fw, custom) { attachFramework(a, fw, custom); }
@@ -699,13 +761,137 @@ h2.badh .i{color:var(--bad)}
     return it ? L(f.data.title, lang) + ', ' + L(it.ref, lang) : '';
   }
 
+  const ITEM_PREFIX = { data: 'd', transfers: 't', risks: 'r' };
+
   function removeItem(a, listName, id) {
-    if (!['data', 'transfers', 'risks'].includes(listName)) throw new Error('Unknown list');
-    const i = a[listName].findIndex((x) => x.id === id);
-    if (i >= 0) a[listName].splice(i, 1);
+    if (!has(ITEM_PREFIX, listName)) throw new Error('Unknown list');
+    const at = a[listName].findIndex((x) => x.id === id);
+    return at < 0 ? null : { listName, at, item: a[listName].splice(at, 1)[0] };
   }
 
-  const contentHash = (a) => sha256Hex(canonical(Object.assign({}, a, { revisions: [], updatedAt: '', lang: '' })));
+  function restoreItem(a, removed) {
+    const list = a[removed.listName];
+    const item = Object.assign({}, removed.item);
+    if (list.some((x) => x.id === item.id)) item.id = nextId(list, ITEM_PREFIX[removed.listName]);
+    list.splice(Math.min(removed.at, list.length), 0, item);
+    return item;
+  }
+
+  const blankDocument = () => ({ title: '', subtitle: '', marking: '', headings: {}, notes: {}, sections: [] });
+  const documentOf = (a) => a.document || blankDocument();
+  const ownIds = (a) => documentOf(a).sections.map((x) => x.id);
+
+  // Typed document text is hashed, so it needs schema 2. Without any, the file stays schema 1 and older versions can read it.
+  function editDocument(a, change) {
+    const d = JSON.parse(JSON.stringify(documentOf(a)));
+    const result = change(d);
+    for (const texts of [d.headings, d.notes]) for (const id of Object.keys(texts)) if (!texts[id].trim()) delete texts[id];
+    const isBlank = !d.title.trim() && !d.subtitle.trim() && !d.marking.trim() && !Object.keys(d.headings).length && !Object.keys(d.notes).length && !d.sections.length;
+    if (isBlank) { delete a.document; a.schema = ASSESSMENT_SCHEMA; } else { a.document = d; a.schema = ASSESSMENT_SCHEMA_2; }
+    return result;
+  }
+
+  function setDocumentText(a, key, value) {
+    const [part, id] = String(key).split(':');
+    editDocument(a, (d) => {
+      const own = d.sections.find((x) => x.id === id);
+      if (part === 'title' || part === 'subtitle' || part === 'marking') d[part] = cleanText(value, LIMITS.short);
+      else if (part === 'heading' && own) own.title = cleanText(value, LIMITS.short);
+      else if (part === 'heading' && DOC_SECTIONS.includes(id)) d.headings[id] = cleanText(value, LIMITS.short);
+      else if (part === 'note' && DOC_SECTIONS.includes(id)) d.notes[id] = cleanText(value, LIMITS.text);
+      else if (part === 'section' && own) own.text = cleanText(value, LIMITS.long);
+      else throw new Error('Unknown document text');
+    });
+  }
+
+  const PNG_RE = /^data:image\/png;base64,iVBORw0KGgo[A-Za-z0-9+/]+={0,2}$/;
+
+  function cleanLayout(input, own) {
+    const q = isObj(input) ? input : {};
+    const known = DOC_SECTIONS.concat(own || []);
+    const listed = (v) => Array.from(new Set(Array.isArray(v) ? v : [])).filter((id) => known.includes(id));
+    const order = listed(q.order);
+    DOC_SECTIONS.forEach((id, i) => {
+      if (order.includes(id)) return;
+      const before = DOC_SECTIONS.slice(0, i).reverse().find((x) => order.includes(x));
+      order.splice(before ? order.indexOf(before) + 1 : 0, 0, id);
+    });
+    for (const id of own || []) if (!order.includes(id)) order.splice(order.indexOf('decision'), 0, id);
+    return {
+      order, off: Array.isArray(q.off) ? listed(q.off) : ['actions'],
+      cover: q.cover !== false, contents: q.contents !== false, numbered: q.numbered !== false, signatures: q.signatures !== false, landscape: q.landscape === true,
+      page: pick(q.page, PAGE_SIZES, 'letter'), answers: pick(q.answers, ANSWER_DETAIL, 'all'),
+      accent: /^[0-9a-f]{6}$/.test(q.accent) ? q.accent : '',
+      logo: typeof q.logo === 'string' && q.logo.length <= LIMITS.logo && PNG_RE.test(q.logo) ? q.logo : ''
+    };
+  }
+
+  const layoutOf = (a) => cleanLayout(a.layout, ownIds(a));
+
+  function editLayout(a, change) {
+    const l = layoutOf(a);
+    change(l);
+    a.layout = cleanLayout(l, ownIds(a));
+  }
+
+  const PRESETS = { full: { off: ['actions'], contents: true }, short: { off: DOC_SECTIONS.filter((id) => !SHORT_SECTIONS.includes(id)), contents: false } };
+
+  function applyPreset(a, name) {
+    if (!has(PRESETS, name)) throw new Error('Unknown layout');
+    editLayout(a, (l) => { Object.assign(l, PRESETS[name]); });
+  }
+
+  function presetOf(a) {
+    const off = layoutOf(a).off.slice().sort().join();
+    return Object.keys(PRESETS).find((name) => PRESETS[name].off.slice().sort().join() === off) || '';
+  }
+
+  function moveSection(a, id, to) {
+    editLayout(a, (l) => {
+      const from = l.order.indexOf(id);
+      if (from < 0) return;
+      l.order.splice(from, 1);
+      l.order.splice(Math.max(0, Math.min(to, l.order.length)), 0, id);
+    });
+  }
+
+  function includeSection(a, id, isOn) {
+    editLayout(a, (l) => { l.off = l.off.filter((x) => x !== id).concat(isOn ? [] : [id]); });
+  }
+
+  function addSection(a, o) {
+    const own = documentOf(a).sections;
+    if (own.length >= LIMITS.sections) throw new Error('Too many entries');
+    const section = { id: nextId(own, 'x'), kind: pick(o.kind, SECTION_KINDS, 'blank'), title: cleanText(o.title || '', LIMITS.short).trim(), text: cleanText(o.text || '', LIMITS.long) };
+    editDocument(a, (d) => { d.sections.push(section); });
+    const { order } = layoutOf(a);
+    const after = order.indexOf(o.after);
+    if (after >= 0) moveSection(a, section.id, order.indexOf(section.id) < after ? after : after + 1);
+    else editLayout(a, () => {});
+    return section;
+  }
+
+  function removeSection(a, id) {
+    const section = documentOf(a).sections.find((x) => x.id === id);
+    if (!section) return null;
+    const { order, off } = layoutOf(a);
+    const removed = { section: Object.assign({}, section), at: order.indexOf(id), isOn: !off.includes(id) };
+    editDocument(a, (d) => { d.sections = d.sections.filter((x) => x.id !== id); });
+    editLayout(a, () => {});
+    return removed;
+  }
+
+  function restoreSection(a, removed) {
+    const section = Object.assign({}, removed.section);
+    const own = documentOf(a).sections;
+    if (own.some((x) => x.id === section.id)) section.id = nextId(own, 'x');
+    editDocument(a, (d) => { d.sections.push(section); });
+    moveSection(a, section.id, removed.at);
+    includeSection(a, section.id, removed.isOn);
+    return section;
+  }
+
+  const contentHash = (a) => sha256Hex(canonical(Object.assign({}, a, { revisions: [], updatedAt: '', lang: '', layout: undefined })));
   const genesis = (id) => sha256Hex('piano/1:' + id);
   const lastRevision = (a) => (a.revisions.length ? a.revisions[a.revisions.length - 1] : null);
 
@@ -778,7 +964,7 @@ h2.badh .i{color:var(--bad)}
   function verifyAssessment(a) {
     const checks = [];
     const add = (key, ok, detail) => checks.push({ key, ok: !!ok, detail: detail || '' });
-    add('schema', a.schema === ASSESSMENT_SCHEMA, a.schema);
+    add('schema', isAssessmentSchema(a.schema), a.schema);
     const changed = a.frameworks.filter((f) => { try { return frameworkHash(f.data) !== f.hash; } catch (e) { return true; } }).map((f) => f.id);
     add('frameworks', changed.length === 0, changed.length ? changed.join(', ') : a.frameworks.map((f) => f.id + ' ' + f.version).join(', '));
     const last = lastRevision(a);
@@ -843,186 +1029,15 @@ h2.badh .i{color:var(--bad)}
     return String(v == null ? '' : v).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   }
 
-  const block = (t) => String(t || '').split(/\n{2,}/).filter((x) => x.trim()).map((p) => '<p>' + esc(p).replace(/\n/g, '<br>') + '</p>').join('');
-
-  const REPORT_CSS = [
-    'body{margin:0;background:#fff;color:#121213;font:14px/1.55 ui-sans-serif,system-ui,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}',
-    'main{max-width:900px;margin:0 auto;padding:32px 28px 56px}',
-    '.kicker{margin:0;padding-top:10px;border-top:3px solid #121213;color:#5c584f;font-size:11px;letter-spacing:.1em;text-transform:uppercase}',
-    'h1,h2{font-family:"Iowan Old Style","Palatino Linotype","Book Antiqua",Palatino,Georgia,serif;font-weight:600}',
-    'h1{margin:6px 0 2px;font-size:30px;line-height:1.2}',
-    'h2{margin:32px 0 8px;padding-bottom:5px;border-bottom:1px solid #d9d5cc;font-size:20px}',
-    'h3{margin:18px 0 6px;font-size:14px}',
-    '.sub{margin:0 0 16px;color:#4e4a43}',
-    'table{width:100%;border-collapse:collapse;margin:8px 0;font-size:13px}',
-    'th,td{padding:6px 8px;border:1px solid #d9d5cc;text-align:left;vertical-align:top}',
-    'th{background:#f4f2ec;font-weight:600}',
-    'dl.glance{display:grid;grid-template-columns:220px 1fr;margin:8px 0;border:1px solid #d9d5cc}',
-    'dl.glance dt,dl.glance dd{margin:0;padding:6px 8px;border-bottom:1px solid #e7e4dd}',
-    'dl.glance dt{background:#f4f2ec;font-weight:600}',
-    'td.c{text-align:center}',
-    '.high{background:#f9dcd6}.medium{background:#f6e6c4}.low{background:#e1efe4}',
-    '.muted{color:#5c584f}',
-    'code{font:12px ui-monospace,Consolas,monospace;word-break:break-all}',
-    'tr{break-inside:avoid}',
-    '@media print{main{padding:0}h2{break-after:avoid}}'
-  ].join('\n');
-
-  function tableHtml(heads, rows) {
-    if (!rows.length) return '';
-    const cell = (c) => (c && c.cls !== undefined ? '<td class="' + esc(c.cls) + '">' + esc(c.text) + '</td>' : '<td>' + esc(c) + '</td>');
-    return '<table><thead><tr>' + heads.map((h) => '<th>' + esc(h) + '</th>').join('') + '</tr></thead><tbody>' +
-      rows.map((r) => '<tr>' + r.map(cell).join('') + '</tr>').join('') + '</tbody></table>';
-  }
-
-  function statusLine(a, lang) {
-    const st = status(a);
-    const last = lastRevision(a);
-    if (st === 'draft') return rt('draft', lang);
-    if (st === 'approved') return rt('approvedV', lang, { n: last.n, date: last.at.slice(0, 10) });
-    return rt('changedV', lang, { n: last.n });
-  }
-
-  const levelText = (l, i, lang) => {
-    const lv = riskLevel(riskScore(l, i));
-    return lv ? label('level', lv, lang) + ' (' + l + ' x ' + i + ')' : '';
-  };
-
-  function matrixHtml(a, lang, residual) {
-    const grid = [[0, 0, 0], [0, 0, 0], [0, 0, 0]];
-    for (const r of a.risks) {
-      const l = residual ? r.residualLikelihood || r.likelihood : r.likelihood;
-      const i = residual ? r.residualImpact || r.impact : r.impact;
-      if (l && i) grid[3 - l][i - 1]++;
-    }
-    const rows = grid.map((row, k) => {
-      const l = 3 - k;
-      return [label('likelihood', l, lang)].concat(row.map((n, j) => ({ cls: 'c ' + riskLevel(l * (j + 1)), text: n ? String(n) : '' })));
-    });
-    return tableHtml([rt('likelihood', lang) + ' / ' + rt('impact', lang), label('impact', 1, lang), label('impact', 2, lang), label('impact', 3, lang)], rows);
-  }
-
-  function renderReportHtml(a, lang, opts) {
-    const o = opts || {};
-    const g = (k, v) => rt(k, lang, v);
-    const out = [];
-    const sec = (title, body) => { if (body) out.push('<h2>' + esc(title) + '</h2>' + body); };
-    const prog = progress(a);
-    const last = lastRevision(a);
-    out.push('<!doctype html><html lang="' + (lang === 'fr' ? 'fr' : 'en') + '"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>' +
-      esc(a.project.name || 'PIA') + ' - ' + esc(g('kicker')) + '</title><style>' + REPORT_CSS + '</style></head><body><main>');
-    out.push('<p class="kicker">' + esc(g('kicker')) + '</p><h1>' + esc(a.project.name) + '</h1><p class="sub">' + esc([a.project.org, statusLine(a, lang)].filter(Boolean).join(' · ')) + '</p>');
-    const glance = [
-      [g('organization'), a.project.org], [g('owner'), a.project.owner], [g('privacyOfficer'), a.project.privacyOfficer], [g('launch'), a.project.launch],
-      [g('decision'), a.conclusion.decision ? label('decision', a.conclusion.decision, lang) : '']
-    ].filter((r) => r[1]);
-    out.push('<dl class="glance">' + glance.map((r) => '<dt>' + esc(r[0]) + '</dt><dd>' + esc(r[1]) + '</dd>').join('') + '</dl>');
-    sec(g('description'), block(a.project.description));
-    sec(g('purpose'), block(a.project.purpose));
-    const prop = [[g('people'), a.project.people], [g('storage'), a.project.storage], [g('medium'), label('medium', a.project.medium, lang)]].filter((r) => r[1]);
-    sec(g('proportionality'), prop.length ? '<dl class="glance">' + prop.map((r) => '<dt>' + esc(r[0]) + '</dt><dd>' + esc(r[1]) + '</dd>').join('') + '</dl>' : '');
-    sec(g('frameworks'), tableHtml([g('framework'), g('obligation'), g('applicability'), g('answered')],
-      a.frameworks.map((f) => [L(f.data.title, lang) + (f.custom ? ' *' : ''), label('obligation', f.data.obligation, lang), label('applies', prog[f.id].applies, lang), prog[f.id].answered + ' / ' + prog[f.id].total])));
-    sec(g('data'), tableHtml([g('element'), g('category'), g('sensitive'), g('purpose'), g('source'), g('retention'), g('location'), g('recipients')],
-      a.data.map((d) => [d.element, label('category', d.category, lang), d.sensitive ? g('yes') : g('no'), d.purpose, d.source, d.retention, d.location, d.recipients])));
-
-    const reqParts = [];
-    for (const f of a.frameworks) {
-      if (!inScope(a, f.id)) continue;
-      reqParts.push('<h3>' + esc(L(f.data.title, lang)) + '</h3><p class="muted">' + esc(L(f.data.law, lang)) + '</p>');
-      for (const s of f.data.sections) {
-        reqParts.push(tableHtml([L(s.title, lang), g('answer'), g('note')], s.items.map((it) => {
-          const ans = (a.answers[f.id] || {})[it.id] || {};
-          return [L(it.ref, lang) + ': ' + L(it.q, lang), label('answer', ans.status || '', lang), ans.note || ''];
-        })));
-      }
-    }
-    sec(g('requirements'), reqParts.length ? reqParts.join('') : '<p>' + esc(g('noApplicable')) + '</p>');
-
-    if (a.transfers.length) {
-      sec(g('transfers'), tableHtml([g('recipient'), g('country'), g('purpose'), g('sensitivity'), g('measures'), g('legal'), g('agreement'), g('adequate')],
-        a.transfers.map((t) => [t.recipient, t.country, t.purpose + (t.data ? ' (' + t.data + ')' : ''), label('sensitivity', t.sensitivity, lang), t.measures, t.legal, t.agreement ? g('yes') : g('no'), label('adequate', t.adequate, lang)])));
-    }
-    if (a.risks.length) {
-      sec(g('risks'), tableHtml([g('risk'), g('ref'), g('before'), g('mitigation'), g('owner'), g('due'), g('after'), g('status')],
-        a.risks.map((r) => [r.id + '. ' + r.title, sourceLabel(a, r.source, lang), { cls: riskLevel(riskScore(r.likelihood, r.impact)), text: levelText(r.likelihood, r.impact, lang) }, r.measures, r.owner, r.due,
-          r.residualLikelihood && r.residualImpact ? { cls: riskLevel(riskScore(r.residualLikelihood, r.residualImpact)), text: levelText(r.residualLikelihood, r.residualImpact, lang) } : '', label('riskStatus', r.status, lang)])));
-      sec(g('matrix'), '<h3>' + esc(g('before')) + '</h3>' + matrixHtml(a, lang, false) + '<h3>' + esc(g('after')) + '</h3>' + matrixHtml(a, lang, true));
-    }
-    const concl = block(a.conclusion.summary) +
-      (a.conclusion.decision ? '<p><strong>' + esc(g('decision')) + ':</strong> ' + esc(label('decision', a.conclusion.decision, lang)) + '</p>' : '') +
-      (a.conclusion.conditions ? '<h3>' + esc(g('conditions')) + '</h3>' + block(a.conclusion.conditions) : '') +
-      (a.conclusion.reviewDate ? '<p><strong>' + esc(g('review')) + ':</strong> ' + esc(a.conclusion.reviewDate) + '</p>' : '');
-    sec(g('conclusion'), concl);
-    sec(g('approvals'), tableHtml([g('role'), g('name'), g('date')], a.approvals.map((x) => [label('role', x.role, lang), x.name, x.date])));
-    if (a.revisions.length) {
-      sec(g('history'), tableHtml([g('version'), g('approvedAt'), g('decision'), g('name'), g('contentHash')],
-        a.revisions.map((r) => [String(r.n), r.at.slice(0, 16).replace('T', ' ') + ' UTC', label('decision', r.decision, lang), r.by, r.contentHash.slice(0, 16)])));
-    }
-    let integrity = '<p>' + esc(g('currentHash')) + ': <code>' + esc(contentHash(a)) + '</code>';
-    if (last) integrity += '<br>' + esc(g('lastHash')) + ' (' + last.n + '): <code>' + esc(last.hash) + '</code>';
-    integrity += '</p>';
-    if (o.verify) {
-      const v = verifyAssessment(a);
-      integrity += '<p>' + (v.ok ? esc(g('checksOk')) : esc(g('checksBad', { list: v.checks.filter((c) => !c.ok).map((c) => c.key).join(', ') }))) + '</p>';
-    }
-    integrity += '<p class="muted">' + esc(g('hashNote')) + '</p>';
-    sec(g('integrity'), integrity);
-    const notes = a.frameworks.map((f) => L(f.data.disclaimer, lang)).filter(Boolean);
-    sec(g('notes'), notes.length ? '<p class="muted">' + Array.from(new Set(notes)).map(esc).join('<br>') + '</p>' : '');
-    out.push('<p class="muted">' + esc(g('generated', { v: VERSION })) + '</p></main></body></html>');
-    return out.join('');
-  }
-
-  const mdc = (v) => String(v == null ? '' : v).replace(/[\\`*_{}\[\]<>|]/g, '\\$&').replace(/\r?\n/g, ' ');
-
-  function renderReportMarkdown(a, lang) {
-    const g = (k, v) => rt(k, lang, v);
-    const prog = progress(a);
-    const out = [];
-    const table = (heads, rows) => {
-      if (!rows.length) return;
-      out.push('| ' + heads.map(mdc).join(' | ') + ' |', '| ' + heads.map(() => '---').join(' | ') + ' |');
-      for (const r of rows) out.push('| ' + r.map(mdc).join(' | ') + ' |');
-      out.push('');
-    };
-    out.push('# ' + mdc(a.project.name), '', mdc(g('kicker')) + '. ' + mdc(statusLine(a, lang)), '');
-    table([g('organization'), g('owner'), g('privacyOfficer'), g('decision')], [[a.project.org, a.project.owner, a.project.privacyOfficer, a.conclusion.decision ? label('decision', a.conclusion.decision, lang) : '']]);
-    if (a.project.description) out.push('## ' + mdc(g('description')), '', mdc(a.project.description), '');
-    if (a.project.purpose) out.push('## ' + mdc(g('purpose')), '', mdc(a.project.purpose), '');
-    out.push('## ' + mdc(g('frameworks')), '');
-    table([g('framework'), g('obligation'), g('applicability'), g('answered')], a.frameworks.map((f) => [L(f.data.title, lang), label('obligation', f.data.obligation, lang), label('applies', prog[f.id].applies, lang), prog[f.id].answered + ' / ' + prog[f.id].total]));
-    if (a.data.length) { out.push('## ' + mdc(g('data')), ''); table([g('element'), g('category'), g('sensitive'), g('purpose'), g('retention')], a.data.map((d) => [d.element, label('category', d.category, lang), d.sensitive ? g('yes') : g('no'), d.purpose, d.retention])); }
-    for (const f of a.frameworks) {
-      if (!inScope(a, f.id)) continue;
-      out.push('## ' + mdc(L(f.data.title, lang)), '');
-      table([g('ref'), g('question'), g('answer'), g('note')], items(f.data).map((it) => {
-        const ans = (a.answers[f.id] || {})[it.id] || {};
-        return [L(it.ref, lang), L(it.q, lang), label('answer', ans.status || '', lang), ans.note || ''];
-      }));
-    }
-    if (a.transfers.length) { out.push('## ' + mdc(g('transfers')), ''); table([g('recipient'), g('country'), g('sensitivity'), g('agreement'), g('adequate')], a.transfers.map((t) => [t.recipient, t.country, label('sensitivity', t.sensitivity, lang), t.agreement ? g('yes') : g('no'), label('adequate', t.adequate, lang)])); }
-    if (a.risks.length) {
-      out.push('## ' + mdc(g('risks')), '');
-      table([g('risk'), g('before'), g('mitigation'), g('owner'), g('after')], a.risks.map((r) => [r.id + '. ' + r.title, levelText(r.likelihood, r.impact, lang), r.measures, r.owner, r.residualLikelihood && r.residualImpact ? levelText(r.residualLikelihood, r.residualImpact, lang) : '']));
-    }
-    out.push('## ' + mdc(g('conclusion')), '');
-    if (a.conclusion.summary) out.push(mdc(a.conclusion.summary), '');
-    if (a.conclusion.decision) out.push('**' + mdc(g('decision')) + ':** ' + mdc(label('decision', a.conclusion.decision, lang)), '');
-    if (a.conclusion.conditions) out.push('**' + mdc(g('conditions')) + ':** ' + mdc(a.conclusion.conditions), '');
-    out.push('## ' + mdc(g('integrity')), '', mdc(g('currentHash')) + ': `' + contentHash(a) + '`', '');
-    const last = lastRevision(a);
-    if (last) out.push(mdc(g('lastHash')) + ' (' + last.n + '): `' + last.hash + '`', '');
-    return out.join('\n');
-  }
-
   function csvCell(v) {
     let t = v == null ? '' : String(v);
     if (/^[=+\-@\t\r]/.test(t)) t = "'" + t;
     return /[",\r\n]/.test(t) ? '"' + t.replace(/"/g, '""') + '"' : t;
   }
 
-  const csv = (rows) => rows.map((r) => r.map(csvCell).join(',')).join('\r\n') + '\r\n';
+  // Excel reads a UTF-8 file as the system code page unless it starts with a byte order mark
+  const BOM = String.fromCharCode(0xfeff);
+  const csv = (rows) => BOM + rows.map((r) => r.map(csvCell).join(',')).join('\r\n') + '\r\n';
 
   function risksCsv(a, lang) {
     const rows = [['id', 'risk', 'requirement', 'likelihood', 'impact', 'level_before', 'measures', 'owner', 'due', 'residual_likelihood', 'residual_impact', 'level_after', 'status', 'assessment', 'assessment_id']];
@@ -1101,23 +1116,11 @@ h2.badh .i{color:var(--bad)}
 
   const COMBINING = new RegExp('[' + String.fromCharCode(0x300) + '-' + String.fromCharCode(0x36f) + ']', 'g');
 
-  function slug(name) {
-    const t = String(name || '').toLowerCase().normalize('NFD').replace(COMBINING, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 40).replace(/-+$/g, '');
-    return t || 'assessment';
-  }
+  const fold = (text) => String(text || '').toLowerCase().normalize('NFD').replace(COMBINING, '');
 
-  function buildBundle(a, lang, now) {
-    const base = slug(a.project.name) + '-pia';
-    const files = [
-      { name: base + '/report.html', data: utf8(renderReportHtml(a, lang, { verify: true })) },
-      { name: base + '/report.md', data: utf8(renderReportMarkdown(a, lang)) },
-      { name: base + '/risks.csv', data: utf8(risksCsv(a, lang)) },
-      { name: base + '/data-inventory.csv', data: utf8(dataCsv(a)) }
-    ];
-    if (status(a) === 'approved') files.push({ name: base + '/record.json', data: utf8(recordFile(a)) });
-    files.push({ name: base + '/assessment.json', data: utf8(JSON.stringify(a, null, 2) + '\n') });
-    files.push({ name: base + '/VERIFY.txt', data: utf8('Open assessment.json on the Verify page of piano.html, or run: node verify.mjs assessment.json\n') });
-    return zip(files, now);
+  function slug(name) {
+    const t = fold(name).replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 40).replace(/-+$/g, '');
+    return t || 'assessment';
   }
 
   function poisoned(v, depth) {
@@ -1137,7 +1140,7 @@ h2.badh .i{color:var(--bad)}
     const fail = (m) => errors.push(m);
     if (!isObj(input)) return { ok: false, errors: ['The file is not an assessment'], assessment: null };
     if (poisoned(input, 0)) return { ok: false, errors: ['The file contains keys that are not allowed or is nested too deeply'], assessment: null };
-    if (input.schema !== ASSESSMENT_SCHEMA) return { ok: false, errors: ['Not a PIAno assessment file (schema is ' + String(input.schema).slice(0, 40) + ')'], assessment: null };
+    if (!isAssessmentSchema(input.schema)) return { ok: false, errors: ['Not a PIAno assessment file (schema is ' + String(input.schema).slice(0, 40) + ')'], assessment: null };
     const s = (v, max) => {
       if (v === undefined || v === null) return '';
       if (typeof v !== 'string') { fail('A text field has the wrong type'); return ''; }
@@ -1151,7 +1154,7 @@ h2.badh .i{color:var(--bad)}
       return v;
     };
     const obj = (v, what) => { if (!isObj(v)) { fail(what + ' is missing'); return {}; } return v; };
-    const out = { schema: ASSESSMENT_SCHEMA };
+    const out = { schema: input.schema };
     out.id = /^[a-z0-9-]{4,64}$/.test(input.id) ? input.id : (fail('The assessment id is not valid'), randomId());
     out.tool = s(input.tool, 40);
     out.createdAt = s(input.createdAt, 40);
@@ -1215,17 +1218,947 @@ h2.badh .i{color:var(--bad)}
       }
       return e;
     });
+    if (out.schema === ASSESSMENT_SCHEMA_2) {
+      const d = obj(input.document, 'document');
+      const texts = (v, max) => {
+        const kept = {};
+        if (isObj(v)) for (const id of DOC_SECTIONS) if (has(v, id)) kept[id] = s(v[id], max);
+        return kept;
+      };
+      const seen = new Set();
+      out.document = {
+        title: s(d.title, LIMITS.short), subtitle: s(d.subtitle, LIMITS.short), marking: s(d.marking, LIMITS.short),
+        headings: texts(d.headings, LIMITS.short), notes: texts(d.notes, LIMITS.text),
+        sections: arr(d.sections, LIMITS.sections, 'sections').map((x) => {
+          const q = isObj(x) ? x : {};
+          if (!/^x\d{1,6}$/.test(q.id) || seen.has(q.id)) fail('A document section has an id that is not valid');
+          seen.add(q.id);
+          return { id: s(q.id, 20), kind: pick(q.kind, SECTION_KINDS, 'blank'), title: s(q.title, LIMITS.short), text: s(q.text, LIMITS.long) };
+        })
+      };
+    }
+    if (input.layout !== undefined) out.layout = cleanLayout(input.layout, ownIds(out));
     return { ok: errors.length === 0, errors, assessment: out };
   }
 
+  const DAY = 86400000;
+
+  function sampleAssessment(sample, frameworks, lang, now) {
+    const text = (v) => (isObj(v) ? L(v, lang) : v || '');
+    const all = (o) => Object.fromEntries(Object.entries(o).map(([k, v]) => [k, isObj(v) ? L(v, lang) : v]));
+    const dayAfter = (days) => iso(now + days * DAY).slice(0, 10);
+    const a = newAssessment({ frameworks, lang, now });
+    const p = sample.project;
+    Object.assign(a.project, { name: text(p.name), org: p.org, owner: p.owner, privacyOfficer: p.privacyOfficer, launch: dayAfter(p.launchDays), people: text(p.people), medium: p.medium, storage: text(p.storage), description: text(p.description), purpose: text(p.purpose) });
+    for (const f of a.frameworks) {
+      Object.assign(a.screening[f.id], sample.screening[f.id]);
+      if (!inScope(a, f.id)) continue;
+      const given = (sample.answers || {})[f.id] || {};
+      for (const it of items(f.data)) a.answers[f.id][it.id] = given[it.id] ? { status: given[it.id].status, note: text(given[it.id].note) } : { status: 'yes', note: '' };
+    }
+    sample.data.forEach((x) => addData(a, all(x)));
+    sample.transfers.forEach((x) => addTransfer(a, all(x)));
+    sample.risks.forEach((x) => addRisk(a, Object.assign(all(x), { due: dayAfter(x.dueDays) })));
+    const c = sample.conclusion;
+    a.conclusion = { summary: text(c.summary), decision: c.decision, conditions: text(c.conditions), reviewDate: dayAfter(c.reviewDays) };
+    a.approvals = [{ role: 'owner', name: p.owner, date: dayAfter(0) }, { role: 'privacy', name: p.privacyOfficer, date: dayAfter(0) }];
+    setDocumentText(a, 'marking', text(sample.document.marking));
+    sample.document.sections.forEach((x) => addSection(a, Object.assign(all(x), { after: x.after })));
+    approve(a, now);
+    return a;
+  }
+
+  function buildBackup(assessments, packs, defaults, now) {
+    return JSON.stringify({ schema: BACKUP_SCHEMA, tool: 'piano ' + VERSION, at: iso(now), assessments, packs, defaults: defaults || null }) + '\n';
+  }
+
+  function readBackup(input) {
+    if (!isObj(input) || input.schema !== BACKUP_SCHEMA) return { ok: false, errors: ['Not a PIAno backup file'], assessments: [], packs: [], defaults: null };
+    const errors = [];
+    const assessments = [];
+    const packs = [];
+    for (const x of Array.isArray(input.assessments) ? input.assessments.slice(0, 2000) : []) {
+      const r = sanitizeAssessment(x);
+      if (r.ok) assessments.push(r.assessment);
+      else errors.push((isObj(x) && isObj(x.project) ? String(x.project.name).slice(0, 60) : '?') + ': ' + r.errors[0]);
+    }
+    for (const x of Array.isArray(input.packs) ? input.packs.slice(0, 200) : []) {
+      const r = validateFramework(x);
+      if (r.ok) packs.push(r.framework);
+      else errors.push((isObj(x) ? String(x.id).slice(0, 60) : '?') + ': ' + r.errors[0]);
+    }
+    return { ok: assessments.length + packs.length > 0, errors, assessments, packs, defaults: isObj(input.defaults) ? cleanDefaults(input.defaults) : null };
+  }
+
   return {
-    VERSION, FRAMEWORK_SCHEMA, ASSESSMENT_SCHEMA, RECORD_SCHEMA, LANGS, ANSWERS, SCREEN, DECISIONS, CATEGORIES, SENSITIVITY, RISK_STATUS, MEDIUM, LIMITS,
-    label, rt, L, cleanText, sha256Hex, sha256Bytes, canonical, randomId, esc, utf8, slug, crc32, zip,
+    VERSION, FRAMEWORK_SCHEMA, ASSESSMENT_SCHEMA, ASSESSMENT_SCHEMA_2, RECORD_SCHEMA, BACKUP_SCHEMA, isAssessmentSchema,
+    LANGS, ANSWERS, SCREEN, DECISIONS, CATEGORIES, SENSITIVITY, RISK_STATUS, MEDIUM, LIMITS, DOC_SECTIONS, SECTION_KINDS, PAGE_SIZES, ANSWER_DETAIL,
+    label, rt, L, fold, cleanText, sha256Hex, sha256Bytes, canonical, randomId, esc, utf8, slug, crc32, zip,
     validateFramework, frameworkHash, items, newAssessment, addFramework, removeFramework, findFramework, applicability, inScope, progress,
-    riskScore, riskLevel, addData, addTransfer, addRisk, riskFromItem, sourceLabel, removeItem,
+    riskScore, riskLevel, addData, addTransfer, addRisk, riskFromItem, sourceLabel, removeItem, restoreItem,
+    documentOf, setDocumentText, addSection, removeSection, restoreSection, moveSection, includeSection, layoutOf, editLayout, applyPreset, presetOf,
+    defaultsFrom, cleanDefaults, duplicateAssessment, sampleAssessment, buildBackup, readBackup,
     contentHash, status, lastRevision, readiness, approve, verifyChain, verifyAssessment, matchesRecorded, counts, buildRecord, recordFile,
-    renderReportHtml, renderReportMarkdown, csvCell, risksCsv, dataCsv, buildBundle, sanitizeAssessment
+    csvCell, risksCsv, dataCsv, sanitizeAssessment
   };
+});
+</script>
+<script>
+(function (root, factory) {
+  if (typeof module === 'object' && module.exports) module.exports = factory(require('./core.js'));
+  else Object.assign(root.PIAno, factory(root.PIAno));
+})(typeof self !== 'undefined' ? self : this, function (P) {
+  'use strict';
+
+  const { esc, label, L } = P;
+  const INK = '121213';
+  const WIDE_SECTIONS = ['data', 'risks'];
+  const REPEATING_SECTIONS = ['matrix', 'actions'];
+  const GAPS = ['partly', 'no', ''];
+
+  const isSpace = (c) => c === undefined || /\s/.test(c);
+  const isWord = (c) => c !== undefined && /[\p{L}\p{N}]/u.test(c);
+
+  // Markup: a blank line ends a paragraph, "- " and "1. " start list items, "### " a subheading, **bold** and _italic_ mark text.
+  function parseInline(text) {
+    const parts = [];
+    const open = { b: -1, i: -1 };
+    let plain = '';
+    const flush = () => {
+      if (plain) parts.push({ text: plain, b: false, i: false });
+      plain = '';
+    };
+    for (let at = 0; at < text.length;) {
+      const key = text.startsWith('**', at) ? 'b' : text[at] === '_' ? 'i' : '';
+      const size = key === 'b' ? 2 : 1;
+      const before = text[at - 1];
+      const after = text[at + size];
+      const from = key ? open[key] : -1;
+      if (from >= 0 && !isSpace(before) && (key === 'b' || !isWord(after)) && (plain || parts.length > from + 1)) {
+        flush();
+        parts.splice(from, 1);
+        for (let n = from; n < parts.length; n++) parts[n][key] = true;
+        const other = key === 'b' ? 'i' : 'b';
+        if (open[other] > from) open[other]--;
+        open[key] = -1;
+      } else if (key && from < 0 && !isSpace(after) && (key === 'b' || !isWord(before))) {
+        flush();
+        open[key] = parts.length;
+        parts.push({ text: text.slice(at, at + size), b: false, i: false });
+      } else {
+        plain += text.slice(at, at + size);
+      }
+      at += size;
+    }
+    flush();
+    const runs = [];
+    for (const part of parts) {
+      const last = runs[runs.length - 1];
+      if (last && last.b === part.b && last.i === part.i) last.text += part.text;
+      else runs.push(part);
+    }
+    return runs;
+  }
+
+  function parseMarkup(markup) {
+    const blocks = [];
+    let paragraph = null;
+    let list = null;
+    const endParagraph = () => { paragraph = null; };
+    const addItem = (type, text) => {
+      endParagraph();
+      if (!list || list.type !== type) { list = { type, items: [] }; blocks.push(list); }
+      list.items.push(parseInline(text));
+    };
+    for (const line of String(markup || '').replace(/\r\n?/g, '\n').split('\n')) {
+      const bullet = /^\s*[-*] +(\S.*)$/.exec(line);
+      const numbered = /^\s*\d{1,3}[.)] +(\S.*)$/.exec(line);
+      const subheading = /^#{1,3} +(\S.*)$/.exec(line);
+      if (bullet) { addItem('ul', bullet[1]); continue; }
+      if (numbered) { addItem('ol', numbered[1]); continue; }
+      list = null;
+      if (!line.trim()) { endParagraph(); continue; }
+      if (subheading) {
+        endParagraph();
+        blocks.push({ type: 'h', runs: parseInline(subheading[1]) });
+      } else if (paragraph) {
+        paragraph.runs.push({ br: true }, ...parseInline(line));
+      } else {
+        paragraph = { type: 'p', runs: parseInline(line) };
+        blocks.push(paragraph);
+      }
+    }
+    return blocks;
+  }
+
+  const runsText = (runs) => runs.map((r) => (r.br ? '\n' : r.text)).join('');
+
+  function plainText(markup) {
+    return parseMarkup(markup).map((b) => {
+      if (b.type === 'ul') return b.items.map((x) => '- ' + runsText(x)).join('\n');
+      if (b.type === 'ol') return b.items.map((x, i) => (i + 1) + '. ' + runsText(x)).join('\n');
+      return runsText(b.runs);
+    }).join('\n');
+  }
+
+  const PREFIX = { ul: /^- /, ol: /^\d{1,3}\. /, h: /^### / };
+
+  function unitsOf(markup) {
+    return markup.split('\n\n').filter(Boolean).flatMap((block) => {
+      const kind = Object.keys(PREFIX).find((k) => PREFIX[k].test(block)) || 'p';
+      return kind === 'p' ? [{ kind, text: block }] : block.split('\n').map((line) => ({ kind, text: line.replace(PREFIX[kind], '') }));
+    });
+  }
+
+  function markupFrom(units) {
+    let number = 0;
+    return units.map((u, i) => {
+      const isNext = i > 0 && units[i - 1].kind === u.kind && (u.kind === 'ul' || u.kind === 'ol');
+      number = isNext ? number + 1 : 1;
+      return (i === 0 ? '' : isNext ? '\n' : '\n\n') + { ul: '- ', ol: number + '. ', h: '### ', p: '' }[u.kind] + u.text;
+    }).join('');
+  }
+
+  // Makes the marked paragraphs a list or a subheading, or plain again when they all are one already
+  function toggleBlocks(markup, kind, mark) {
+    const units = unitsOf(markup);
+    let from = units.findIndex((u) => u.text.includes(mark));
+    let to = units.length - 1 - units.slice().reverse().findIndex((u) => u.text.includes(mark));
+    if (from < 0) return markup;
+    if (to > from && units[to].text.startsWith(mark)) {
+      units[to].text = units[to].text.slice(mark.length);
+      units[to - 1].text += mark;
+      if (!units[to].text) units.splice(to, 1);
+      to--;
+    }
+    if (to > from && units[from].text === mark) {
+      units.splice(from, 1);
+      units[from].text = mark + units[from].text;
+      to--;
+    }
+    const chosen = units.slice(from, to + 1);
+    const wanted = chosen.every((u) => u.kind === kind) ? 'p' : kind;
+    const changed = chosen.flatMap((u) => (wanted === 'p' ? [u.text] : u.text.split('\n')).map((text) => ({ kind: wanted, text })));
+    return markupFrom(units.slice(0, from).concat(changed, units.slice(to + 1)));
+  }
+
+  const isBlank = (cell) => {
+    if (cell === null || cell === undefined) return true;
+    if (typeof cell === 'string') return !cell.trim();
+    return !String(cell.markup !== undefined ? cell.markup : cell.text || '').trim() && !cell.note;
+  };
+
+  const hasContent = (b) => {
+    if (b.type === 'text') return !!b.markup.trim();
+    if (b.type === 'plain') return !!b.text;
+    return b.type !== 'heading' && b.rows.length > 0;
+  };
+
+  const add = (n, x) => n + x;
+  const cellText = (c) => (c === null || typeof c !== 'object' ? String(c == null ? '' : c) : [c.lead, c.markup !== undefined ? plainText(c.markup) : c.text, c.note].filter(Boolean).join(' '));
+  const longestWord = (text) => text.split(/\s+|-(?!\d\d)/).reduce((n, word) => Math.max(n, word.length), 0);
+
+  // Widths in percent: the asked share, but never narrower than the longest word when the page has room for it
+  function fitWidths(shares, heads, rows, pageChars) {
+    const asked = shares.map((w) => (w / shares.reduce(add, 0)) * pageChars);
+    const least = shares.map((_, i) => Math.min(18, Math.max(longestWord(heads[i]) * 1.2, ...rows.map((r) => longestWord(cellText(r[i]))))) + 2.4);
+    let widths = asked.map((w, i) => Math.max(w, least[i]));
+    const spare = widths.map((w, i) => w - least[i]);
+    const excess = widths.reduce(add, 0) - pageChars;
+    if (excess > 0 && spare.reduce(add, 0) > 0) widths = widths.map((w, i) => w - spare[i] * Math.min(1, excess / spare.reduce(add, 0)));
+    return widths.map((w) => Math.round((w / widths.reduce(add, 0)) * 1000) / 10);
+  }
+
+  // A column nobody filled in is left out, so the others get its width
+  function tableOf(items, columns, pageChars) {
+    const shown = columns.filter((c) => c.isKept || items.some((x) => !isBlank(c.cell(x))));
+    const heads = shown.map((c) => c.head);
+    const rows = items.map((x) => shown.map((c) => c.cell(x)));
+    const shares = shown.map((c) => c.width);
+    return { type: 'table', heads, rows, widths: pageChars ? fitWidths(shares, heads, rows, pageChars) : shares };
+  }
+
+  function statusLine(a, lang) {
+    const last = P.lastRevision(a);
+    const status = P.status(a);
+    if (status === 'draft') return P.rt('draft', lang);
+    if (status === 'approved') return P.rt('approvedV', lang, { n: last.n, date: last.at.slice(0, 10) });
+    return P.rt('changedV', lang, { n: last.n });
+  }
+
+  // A layout choice made after approval moves updatedAt without changing anything that was approved
+  const lastChanged = (a) => (P.status(a) === 'approved' ? '' : a.updatedAt.slice(0, 10));
+
+  function buildDocument(a, lang, o) {
+    const opts = o || {};
+    const g = (key, vars) => P.rt(key, lang, vars);
+    const layout = P.layoutOf(a);
+    const typedDocument = P.documentOf(a);
+    const progress = P.progress(a);
+    const counts = P.counts(a);
+    const last = P.lastRevision(a);
+    const pageChars = layout.landscape ? 138 : 100;
+
+    const heading = (text) => ({ type: 'heading', text });
+    const plain = (text, isQuiet, isKept) => ({ type: 'plain', text, isQuiet: !!isQuiet, isKept: !!isKept });
+    const typed = (markup, key, title) => ({ type: 'text', markup: markup || '', key, title: title || '' });
+    const facts = (rows) => ({ type: 'facts', rows: rows.filter((r) => !isBlank(r[1])) });
+    const yesNo = (v) => g(v ? 'yes' : 'no');
+    const labelled = (key, value) => (value ? g(key) + (lang === 'fr' ? ' : ' : ': ') + value : '');
+    const answersText = (c) => g('answersCount', { yes: c.yes, partly: c.partly, no: c.no, na: c.na, open: c.unanswered });
+    const levelCell = (likelihood, impact) => {
+      const level = P.riskLevel(P.riskScore(likelihood, impact));
+      return level ? { text: label('level', level, lang), note: likelihood + ' x ' + impact, level } : '';
+    };
+
+    function matrixOf(title, likelihoodOf, impactOf) {
+      const rows = [3, 2, 1].map((likelihood) => [label('likelihood', likelihood, lang)].concat([1, 2, 3].map((impact) => ({
+        text: a.risks.filter((r) => likelihoodOf(r) === likelihood && impactOf(r) === impact).map((r) => r.id).join(', '),
+        level: P.riskLevel(P.riskScore(likelihood, impact)), isCentred: true
+      }))));
+      return [heading(title), { type: 'table', isMatrix: true, heads: [g('likelihood') + ' / ' + g('impact')].concat([1, 2, 3].map((i) => label('impact', i, lang))), widths: [34, 22, 22, 22], rows }];
+    }
+
+    const make = {
+      summary: () => [
+        typed(a.conclusion.summary, 'summary'),
+        heading(g('glance')),
+        facts([
+          [g('decision'), label('decision', a.conclusion.decision, lang)],
+          [g('review'), a.conclusion.reviewDate],
+          [g('laws'), a.frameworks.filter((f) => progress[f.id].applies === 'applies').map((f) => L(f.data.title, lang)).join('\n')],
+          [g('listed'), g('listedCount', { n: counts.dataElements, s: counts.sensitive })],
+          [g('answers'), answersText(counts.answers)],
+          [g('risks'), g('risksCount', { n: counts.risks.total, b: counts.risks.inherentHigh, a: counts.risks.residualHigh })],
+          [g('destinations'), counts.transfers.total ? g('destinationsCount', { n: counts.transfers.total, y: counts.transfers.adequate, x: counts.transfers.notAdequate, u: counts.transfers.undecided }) : '']
+        ])
+      ],
+      project: () => [
+        facts([[g('organization'), a.project.org], [g('owner'), a.project.owner], [g('privacyOfficer'), a.project.privacyOfficer], [g('launch'), a.project.launch]]),
+        typed(a.project.description, 'description', g('description')),
+        typed(a.project.purpose, 'purpose', g('purpose'))
+      ],
+      proportionality: () => [facts([[g('people'), a.project.people], [g('medium'), label('medium', a.project.medium, lang)], [g('storage'), { markup: a.project.storage }]])],
+      frameworks: () => [tableOf(a.frameworks, [
+        { head: g('framework'), width: 40, isKept: true, cell: (f) => ({ text: L(f.data.title, lang) + (f.custom ? ' *' : ''), note: L(f.data.law, lang) }) },
+        { head: g('obligation'), width: 22, isKept: true, cell: (f) => label('obligation', f.data.obligation, lang) },
+        { head: g('applicability'), width: 22, isKept: true, cell: (f) => label('applies', progress[f.id].applies, lang) },
+        { head: g('answered'), width: 16, isKept: true, cell: (f) => progress[f.id].answered + ' / ' + progress[f.id].total }
+      ])],
+      data: () => (a.data.length ? [tableOf(a.data, [
+        { head: g('element'), width: 21, isKept: true, cell: (x) => ({ text: x.element, note: labelled('source', x.source) }) },
+        { head: g('category'), width: 14, isKept: true, cell: (x) => label('category', x.category, lang) },
+        { head: g('sensitive'), width: 9, isKept: true, cell: (x) => yesNo(x.sensitive) },
+        { head: g('purpose'), width: 18, cell: (x) => x.purpose },
+        { head: g('retention'), width: 15, cell: (x) => x.retention },
+        { head: g('location'), width: 17, cell: (x) => ({ text: x.location, note: labelled('access', x.access) }) },
+        { head: g('recipients'), width: 13, cell: (x) => x.recipients }
+      ], pageChars)] : [plain(g('noneRecorded'))]),
+      requirements() {
+        const scoped = a.frameworks.filter((f) => P.inScope(a, f.id));
+        if (!scoped.length) return [plain(g('noApplicable'))];
+        const blocks = layout.answers === 'gaps' ? [plain(g('gapsOnly'))] : [];
+        for (const f of scoped) {
+          const c = progress[f.id];
+          const answerOf = (it) => (a.answers[f.id] || {})[it.id] || {};
+          const shown = (s) => s.items.filter((it) => layout.answers === 'all' || GAPS.includes(answerOf(it).status || ''));
+          const hasNotes = f.data.sections.some((s) => shown(s).some((it) => (answerOf(it).note || '').trim()));
+          blocks.push(heading(L(f.data.title, lang)), plain(L(f.data.law, lang), true, true), plain(answersText(Object.assign({ unanswered: c.total - c.answered }, c)), false, layout.answers !== 'totals'));
+          if (layout.answers === 'totals') continue;
+          for (const s of f.data.sections) {
+            if (!shown(s).length) continue;
+            blocks.push(tableOf(shown(s), [
+              { head: g('ref'), width: 14, isKept: true, cell: (it) => L(it.ref, lang) },
+              { head: L(s.title, lang), width: 50, isKept: true, cell: (it) => L(it.q, lang) },
+              { head: g('answer'), width: 13, isKept: true, cell: (it) => label('answer', answerOf(it).status || '', lang) },
+              { head: g('note'), width: 23, isKept: hasNotes, cell: (it) => answerOf(it).note || '' }
+            ]));
+          }
+        }
+        return blocks;
+      },
+      transfers() {
+        if (!a.transfers.length) return a.frameworks.some((f) => f.id === 'law25-transfers' && P.inScope(a, f.id)) ? [plain(g('noneRecorded'))] : [];
+        return a.transfers.flatMap((x) => [heading([x.recipient, x.country].filter(Boolean).join(', ')), facts([
+          [g('purpose'), x.purpose], [g('dataSent'), x.data], [g('sensitivity'), label('sensitivity', x.sensitivity, lang)], [g('measures'), { markup: x.measures }],
+          [g('legal'), { markup: x.legal }], [g('agreement'), yesNo(x.agreement)], [g('adequate'), label('adequate', x.adequate, lang)]
+        ])]);
+      },
+      risks: () => (a.risks.length ? [tableOf(a.risks, [
+        { head: g('risk'), width: 25, isKept: true, cell: (r) => ({ lead: r.id, text: r.title, note: P.sourceLabel(a, r.source, lang) }) },
+        { head: g('before'), width: 12, isKept: true, cell: (r) => levelCell(r.likelihood, r.impact) },
+        { head: g('mitigation'), width: 26, cell: (r) => ({ markup: r.measures }) },
+        { head: g('riskOwner'), width: 15, cell: (r) => ({ text: r.owner, note: labelled('due', r.due) }) },
+        { head: g('after'), width: 12, isKept: true, cell: (r) => (r.residualLikelihood && r.residualImpact ? levelCell(r.residualLikelihood, r.residualImpact) : '') },
+        { head: g('status'), width: 10, isKept: true, cell: (r) => label('riskStatus', r.status, lang) }
+      ], pageChars)] : [plain(g('noneRecorded'))]),
+      matrix: () => (a.risks.length ? matrixOf(g('before'), (r) => r.likelihood, (r) => r.impact)
+        .concat(matrixOf(g('after'), (r) => r.residualLikelihood || r.likelihood, (r) => r.residualImpact || r.impact)) : []),
+      actions() {
+        const planned = a.risks.filter((r) => r.measures || r.owner || r.due).sort((x, y) => (x.due || '9').localeCompare(y.due || '9'));
+        return planned.length ? [tableOf(planned, [
+          { head: g('mitigation'), width: 34, isKept: true, cell: (r) => ({ markup: r.measures }) },
+          { head: g('risk'), width: 28, isKept: true, cell: (r) => ({ lead: r.id, text: r.title }) },
+          { head: g('riskOwner'), width: 15, isKept: true, cell: (r) => r.owner },
+          { head: g('due'), width: 12, isKept: true, cell: (r) => r.due },
+          { head: g('status'), width: 11, isKept: true, cell: (r) => label('riskStatus', r.status, lang) }
+        ], 100)] : [];
+      },
+      decision: () => [
+        facts([[g('decision'), label('decision', a.conclusion.decision, lang)], [g('review'), a.conclusion.reviewDate]]),
+        typed(a.conclusion.conditions, 'conditions', g('conditions'))
+      ],
+      approvals: () => [Object.assign(tableOf(a.approvals, [
+        { head: g('role'), width: 30, isKept: true, cell: (x) => label('role', x.role, lang) },
+        { head: g('name'), width: 24, isKept: true, cell: (x) => x.name },
+        { head: g('date'), width: 16, isKept: true, cell: (x) => x.date },
+        { head: g('signature'), width: 30, isKept: layout.signatures, cell: () => '' }
+      ]), { isTall: layout.signatures })],
+      history: () => (a.revisions.length ? [tableOf(a.revisions, [
+        { head: g('version'), width: 11, isKept: true, cell: (r) => String(r.n) },
+        { head: g('approvedAt'), width: 24, isKept: true, cell: (r) => r.at.slice(0, 16).replace('T', ' ') + ' UTC' },
+        { head: g('decision'), width: 23, isKept: true, cell: (r) => label('decision', r.decision, lang) },
+        { head: g('name'), width: 19, isKept: true, cell: (r) => r.by },
+        { head: g('contentHash'), width: 23, isKept: true, cell: (r) => ({ text: r.contentHash.slice(0, 16), isCode: true }) }
+      ])] : []),
+      integrity() {
+        const blocks = [facts([
+          [g('currentHash'), { text: P.contentHash(a), isCode: true }],
+          last ? [g('lastHash') + ' (' + last.n + ')', { text: last.hash, isCode: true }] : ['', '']
+        ])];
+        if (last) {
+          const v = P.verifyAssessment(a);
+          blocks.push(plain(v.ok ? g('checksOk') : g('checksBad', { list: v.checks.filter((c) => !c.ok).map((c) => c.key).join(', ') })));
+        }
+        return blocks.concat(plain(g('hashScope'), true), plain(g('hashNote'), true));
+      },
+      notes: () => Array.from(new Set(a.frameworks.map((f) => L(f.data.disclaimer, lang)).filter(Boolean))).map((text) => plain(text, true))
+    };
+
+    const sections = [];
+    const leftOut = [];
+    let count = 0;
+    for (const id of layout.order) {
+      const own = typedDocument.sections.find((x) => x.id === id) || null;
+      const title = own ? own.title || g('untitledSection') : typedDocument.headings[id] || g(id);
+      const blocks = own ? [typed(own.text, 'section:' + id)] : [typed(typedDocument.notes[id], 'note:' + id)].concat(make[id]());
+      const isEmpty = own ? !own.title && !own.text.trim() : !blocks.some(hasContent);
+      const isOn = !layout.off.includes(id);
+      if (!isOn && !isEmpty && !REPEATING_SECTIONS.includes(id)) leftOut.push(title);
+      const isShown = isOn && !isEmpty;
+      if (!isShown && !opts.isEditing) continue;
+      sections.push({
+        id, title, isOwn: !!own, kind: own ? own.kind : '', defaultTitle: own ? '' : g(id), number: isShown ? ++count : 0, isOn, isEmpty,
+        isWide: layout.landscape && WIDE_SECTIONS.includes(id),
+        blocks: opts.isEditing ? blocks : blocks.filter((b) => b.type === 'heading' || hasContent(b))
+      });
+    }
+
+    return {
+      lang: lang === 'fr' ? 'fr' : 'en', layout, sections,
+      title: typedDocument.title || a.project.name || g('kicker'), subtitle: typedDocument.subtitle || g('kicker'), marking: typedDocument.marking,
+      org: a.project.org, status: statusLine(a, lang),
+      cover: [[g('organization'), a.project.org], [g('owner'), a.project.owner], [g('privacyOfficer'), a.project.privacyOfficer], [g('status'), statusLine(a, lang)], [g('lastChanged'), lastChanged(a)]].filter((r) => r[1]),
+      closing: [leftOut.length ? g('leftOut', { list: leftOut.join(', ') }) : '', g('generated', { v: P.VERSION })].filter(Boolean)
+    };
+  }
+
+  const sectionTitle = (m, s) => (m.layout.numbered && s.number ? s.number + '. ' : '') + s.title;
+
+  function accentOf(layout) {
+    if (!layout.accent) return { line: INK, text: INK };
+    const [r, g, b] = [0, 2, 4].map((i) => parseInt(layout.accent.slice(i, i + 2), 16) / 255).map((c) => (c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4)));
+    const contrastOnWhite = 1.05 / (0.2126 * r + 0.7152 * g + 0.0722 * b + 0.05);
+    return { line: layout.accent, text: contrastOnWhite >= 4.5 ? layout.accent : INK };
+  }
+
+  const inlineHtml = (runs) => runs.map((r) => {
+    if (r.br) return '<br>';
+    const text = r.i ? '<em>' + esc(r.text) + '</em>' : esc(r.text);
+    return r.b ? '<strong>' + text + '</strong>' : text;
+  }).join('');
+
+  const markupHtml = (markup) => parseMarkup(markup).map((b) => {
+    if (b.items) return '<' + b.type + '>' + b.items.map((x) => '<li>' + inlineHtml(x) + '</li>').join('') + '</' + b.type + '>';
+    return b.type === 'h' ? '<h4>' + inlineHtml(b.runs) + '</h4>' : '<p>' + inlineHtml(b.runs) + '</p>';
+  }).join('');
+
+  const linesHtml = (text) => esc(text).replace(/\r?\n/g, '<br>');
+
+  function cellHtml(cell) {
+    if (cell === null || typeof cell !== 'object') return linesHtml(cell);
+    const body = cell.markup !== undefined ? markupHtml(cell.markup) : cell.isCode ? '<code>' + esc(cell.text) + '</code>' : linesHtml(cell.text);
+    return (cell.lead ? '<b class="lead">' + esc(cell.lead) + '</b> ' : '') + body + (cell.note ? '<div class="note">' + esc(cell.note).replace(/\d{4}-\d\d-\d\d/g, '<span class="day">$&</span>') + '</div>' : '');
+  }
+
+  function tableHtml(b) {
+    const cols = b.widths.map((w) => '<col style="width:' + Number(w) + '%">').join('');
+    const cls = (c) => (c && (c.level || c.isCentred) ? ' class="' + esc([c.level, c.isCentred ? 'c' : ''].filter(Boolean).join(' ')) + '"' : '');
+    return '<table' + (b.isMatrix ? ' class="matrix"' : b.isTall ? ' class="tall"' : '') + '><colgroup>' + cols + '</colgroup><thead><tr>' + b.heads.map((x) => '<th scope="col">' + esc(x) + '</th>').join('') + '</tr></thead><tbody>' +
+      b.rows.map((r) => '<tr>' + r.map((c) => '<td' + cls(c) + '>' + cellHtml(c) + '</td>').join('') + '</tr>').join('') + '</tbody></table>';
+  }
+
+  const factsHtml = (rows) => (rows.length ? '<table class="facts"><tbody>' + rows.map((r) => '<tr><th scope="row">' + esc(r[0]) + '</th><td>' + cellHtml(r[1]) + '</td></tr>').join('') + '</tbody></table>' : '');
+
+  function blockHtml(b) {
+    if (b.type === 'heading') return '<h3>' + esc(b.text) + '</h3>';
+    if (b.type === 'plain') {
+      const cls = [b.isQuiet ? 'quiet' : '', b.isKept ? 'kept' : ''].filter(Boolean).join(' ');
+      return '<p' + (cls ? ' class="' + cls + '"' : '') + '>' + linesHtml(b.text) + '</p>';
+    }
+    if (b.type === 'text') return (b.title ? '<h3>' + esc(b.title) + '</h3>' : '') + markupHtml(b.markup);
+    return b.type === 'facts' ? factsHtml(b.rows) : tableHtml(b);
+  }
+
+  const reportCss = (layout) => {
+    const accent = accentOf(layout);
+    const page = layout.page === 'a4' ? 'A4' : 'letter';
+    return [
+      'body{margin:0;background:#fff;color:#121213;font:14px/1.55 ui-sans-serif,system-ui,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}',
+      'main{max-width:900px;margin:0 auto;padding:40px 28px 56px}',
+      'h1,h2,h3{font-family:"Iowan Old Style","Palatino Linotype","Book Antiqua",Palatino,Georgia,serif;font-weight:600;color:#' + accent.text + '}',
+      'h1{margin:4px 0;font-size:34px;line-height:1.2;overflow-wrap:anywhere}',
+      'h2{margin:36px 0 10px;padding-bottom:5px;border-bottom:1px solid #d9d5cc;font-size:21px}',
+      'h3{margin:22px 0 6px;font-size:16px}',
+      'h4{margin:14px 0 4px;font-size:14px}',
+      'p{margin:0 0 .7em}ul,ol{margin:0 0 .7em;padding-left:22px}td p:last-child,td ul:last-child,td ol:last-child{margin-bottom:0}',
+      '.cover{padding-bottom:22px;border-bottom:3px solid #' + accent.line + '}',
+      '.logo{display:block;max-width:240px;max-height:84px;margin-bottom:28px}',
+      '.marking{margin:0 0 10px;font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase}',
+      '.kicker{margin:0;color:#5c584f;font-size:12px;letter-spacing:.1em;text-transform:uppercase}',
+      '.org{margin:0 0 18px;font-size:17px;color:#4e4a43}',
+      '.toc{margin:28px 0}.toc ol{list-style:none;padding:0}.toc li{padding:4px 0;border-bottom:1px solid #eeebe4}.toc a{color:inherit;text-decoration:none}',
+      'table{width:100%;border-collapse:collapse;margin:8px 0 14px;font-size:13px;table-layout:fixed}',
+      'th,td{padding:6px 8px;border:1px solid #d9d5cc;text-align:left;vertical-align:top;overflow-wrap:anywhere}',
+      'th{background:#f4f2ec;font-weight:600}',
+      '.facts th{width:30%}.matrix{max-width:560px}.tall td{height:34px}td.c{text-align:center}',
+      '.high{background:#f9dcd6}.medium{background:#f6e6c4}.low{background:#e1efe4}',
+      '.day{white-space:nowrap}.quiet,.note{color:#5c584f}.note{margin-top:2px;font-size:12px}.lead{color:#5c584f;font-weight:600}',
+      'code{font:11px ui-monospace,Consolas,monospace;word-break:break-all}',
+      '.closing{margin-top:32px;padding-top:10px;border-top:1px solid #d9d5cc;color:#5c584f;font-size:12px}',
+      '@page{size:' + page + ';margin:18mm 16mm;@bottom-right{content:counter(page) " / " counter(pages);font-size:9px;color:#5c584f}}',
+      '@page wide{size:' + page + ' landscape}',
+      '@media print{*{-webkit-print-color-adjust:exact;print-color-adjust:exact}main{max-width:none;padding:0}h2,h3,h4,.kept{break-after:avoid}tr{break-inside:avoid}thead{display:table-header-group}.wide{page:wide}' + (layout.cover ? '.front{break-after:page}.cover{padding-top:26vh}.toc{break-before:page}' : '') + '}'
+    ].join('\n');
+  };
+
+  function renderReportHtml(a, lang) {
+    const m = buildDocument(a, lang);
+    const l = m.layout;
+    const front = '<header class="cover">' + (l.logo ? '<img class="logo" src="' + esc(l.logo) + '" alt="">' : '') + (m.marking ? '<p class="marking">' + esc(m.marking) + '</p>' : '') +
+      '<p class="kicker">' + esc(m.subtitle) + '</p><h1>' + esc(m.title) + '</h1>' + (l.cover ? '<p class="org">' + esc(m.org) + '</p>' + factsHtml(m.cover.slice(m.org ? 1 : 0)) : '<p class="org">' + esc([m.org, m.status].filter(Boolean).join(' \u00b7 ')) + '</p>') + '</header>';
+    const toc = l.contents ? '<nav class="toc"><h2>' + esc(P.rt('contents', lang)) + '</h2><ol>' + m.sections.map((s) => '<li><a href="#s-' + esc(s.id) + '">' + esc(sectionTitle(m, s)) + '</a></li>').join('') + '</ol></nav>' : '';
+    return '<!doctype html><html lang="' + m.lang + '"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">' +
+      '<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; style-src \'unsafe-inline\'; img-src data:">' +
+      '<title>' + esc(m.title) + ' - ' + esc(P.rt('kicker', lang)) + '</title><style>' + reportCss(l) + '</style></head><body><main><div class="front">' + front + toc + '</div>' +
+      m.sections.map((s) => '<section id="s-' + esc(s.id) + '"' + (s.isWide ? ' class="wide"' : '') + '><h2>' + esc(sectionTitle(m, s)) + '</h2>' + s.blocks.map(blockHtml).join('') + '</section>').join('') +
+      '<footer class="closing">' + m.closing.map((x) => '<p>' + esc(x) + '</p>').join('') + '</footer></main></body></html>';
+  }
+
+  const mdText = (v) => String(v == null ? '' : v).replace(/[\\`*_{}[\]<>|]/g, '\\$&');
+  const mdLine = (v) => mdText(v).replace(/\r?\n/g, ' ');
+
+  function inlineMarkdown(runs, br) {
+    return runs.map((r) => {
+      if (r.br) return br;
+      const mark = (r.b ? '**' : '') + (r.i ? '_' : '');
+      const [, lead, body, trail] = /^(\s*)([\s\S]*?)(\s*)$/.exec(r.text);
+      return body && mark ? lead + mark + mdLine(body) + mark.split('').reverse().join('') + trail : mdLine(r.text);
+    }).join('');
+  }
+
+  const markupMarkdown = (markup) => parseMarkup(markup).map((b) => {
+    if (b.items) return b.items.map((x, i) => (b.type === 'ol' ? (i + 1) + '. ' : '- ') + inlineMarkdown(x, ' ')).join('\n');
+    return b.type === 'h' ? '#### ' + inlineMarkdown(b.runs, ' ') : inlineMarkdown(b.runs, '  \n');
+  }).join('\n\n');
+
+  function cellMarkdown(cell) {
+    if (cell === null || typeof cell !== 'object') return mdLine(cell);
+    const body = cell.markup !== undefined ? mdLine(plainText(cell.markup)) : cell.isCode ? '`' + String(cell.text).replace(/`/g, '') + '`' : mdLine(cell.text);
+    return (cell.lead ? mdLine(cell.lead) + '. ' : '') + body + (cell.note ? ' (' + mdLine(cell.note) + ')' : '');
+  }
+
+  function blockMarkdown(b) {
+    if (b.type === 'heading') return '### ' + mdLine(b.text);
+    if (b.type === 'plain') return mdLine(b.text);
+    if (b.type === 'text') return (b.title ? '### ' + mdLine(b.title) + '\n\n' : '') + markupMarkdown(b.markup);
+    if (b.type === 'facts') return b.rows.map((r) => '- **' + mdLine(r[0]) + ':** ' + cellMarkdown(r[1])).join('\n');
+    return ['| ' + b.heads.map(mdLine).join(' | ') + ' |', '| ' + b.heads.map(() => '---').join(' | ') + ' |'].concat(b.rows.map((r) => '| ' + r.map(cellMarkdown).join(' | ') + ' |')).join('\n');
+  }
+
+  function renderReportMarkdown(a, lang) {
+    const m = buildDocument(a, lang);
+    const parts = ['# ' + mdLine(m.title), [m.marking, m.subtitle, m.org, m.status].filter(Boolean).map((x) => mdLine(x)).join('. ')];
+    for (const s of m.sections) parts.push('## ' + mdLine(sectionTitle(m, s)), ...s.blocks.map(blockMarkdown));
+    return parts.concat(m.closing.map(mdLine)).join('\n\n') + '\n';
+  }
+
+  return { parseMarkup, plainText, toggleBlocks, lastChanged, buildDocument, sectionTitle, accentOf, renderReportHtml, renderReportMarkdown };
+});
+</script>
+<script>
+(function (root, factory) {
+  if (typeof module === 'object' && module.exports) module.exports = factory(Object.assign({}, require('./core.js'), require('./document.js')));
+  else Object.assign(root.PIAno, factory(root.PIAno));
+})(typeof self !== 'undefined' ? self : this, function (P) {
+  'use strict';
+
+  const { L, label, rt, utf8 } = P;
+  const XML_HEAD = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n';
+  const OOXML = 'http://schemas.openxmlformats.org/';
+  const RELATIONSHIP = OOXML + 'officeDocument/2006/relationships';
+  const MAIN_TYPE = 'application/vnd.openxmlformats-officedocument.';
+  const INCH = 1440;
+  const EMU_PER_INCH = 914400;
+  const MARGIN = 1296;
+  const PAGES = { letter: [12240, 15840], a4: [11906, 16838] };
+  const FILL = { head: 'F4F2EC', high: 'F9DCD6', medium: 'F6E6C4', low: 'E1EFE4' };
+  const LINE = 'D9D5CC';
+  const QUIET = '5C584F';
+  const BODY_FONT = 'Calibri';
+  const HEADING_FONT = 'Cambria';
+  const CODE_FONT = 'Consolas';
+
+  const NOT_XML = new RegExp('[' + [[0, 8], [11, 12], [14, 31], [0xfffe, 0xffff]].map((r) => String.fromCharCode(r[0]) + '-' + String.fromCharCode(r[1])).join('') + ']', 'g');
+  const xml = (v) => String(v == null ? '' : v).replace(NOT_XML, '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+  const relationships = (list) => XML_HEAD + '<Relationships xmlns="' + OOXML + 'package/2006/relationships">' +
+    list.map((r) => '<Relationship Id="' + r[0] + '" Type="' + (r[1].includes('/') ? OOXML + r[1] : RELATIONSHIP + '/' + r[1]) + '" Target="' + r[2] + '"/>').join('') + '</Relationships>';
+
+  const contentTypes = (overrides) => XML_HEAD + '<Types xmlns="' + OOXML + 'package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>' +
+    '<Default Extension="xml" ContentType="application/xml"/><Default Extension="png" ContentType="image/png"/>' +
+    overrides.concat([['/docProps/core.xml', 'application/vnd.openxmlformats-package.core-properties+xml'], ['/docProps/app.xml', MAIN_TYPE + 'extended-properties+xml']])
+      .map((o) => '<Override PartName="' + o[0] + '" ContentType="' + (o[1].includes('/') ? o[1] : MAIN_TYPE + o[1]) + '"/>').join('') + '</Types>';
+
+  function properties(a, m, now) {
+    const at = new Date(now).toISOString().slice(0, 19) + 'Z';
+    const author = xml(a.project.owner || a.project.org || 'PIAno');
+    return [
+      ['docProps/core.xml', XML_HEAD + '<cp:coreProperties xmlns:cp="' + OOXML + 'package/2006/metadata/core-properties" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">' +
+        '<dc:title>' + xml(m.title) + '</dc:title><dc:subject>' + xml(rt('kicker', m.lang)) + '</dc:subject><dc:creator>' + author + '</dc:creator><cp:lastModifiedBy>' + author + '</cp:lastModifiedBy>' +
+        '<dcterms:created xsi:type="dcterms:W3CDTF">' + at + '</dcterms:created><dcterms:modified xsi:type="dcterms:W3CDTF">' + at + '</dcterms:modified><cp:contentStatus>' + xml(m.status) + '</cp:contentStatus><dc:language>' + m.lang + '-CA</dc:language></cp:coreProperties>'],
+      ['docProps/app.xml', XML_HEAD + '<Properties xmlns="' + OOXML + 'officeDocument/2006/extended-properties"><Application>PIAno</Application><Company>' + xml(a.project.org) + '</Company></Properties>']
+    ];
+  }
+
+  function pack(parts, now) {
+    return P.zip(parts.map((p) => ({ name: p[0], data: typeof p[1] === 'string' ? utf8(p[1]) : p[1] })), now);
+  }
+
+  const val = (name, value) => '<w:' + name + ' w:val="' + xml(value) + '"/>';
+  const fonts = (name) => '<w:rFonts w:ascii="' + name + '" w:hAnsi="' + name + '" w:eastAsia="' + name + '" w:cs="' + name + '"/>';
+
+  function run(text, props) {
+    const rPr = props ? '<w:rPr>' + props + '</w:rPr>' : '';
+    return String(text == null ? '' : text).replace(/\r\n?/g, '\n').replace(/\t/g, ' ').split('\n')
+      .map((line) => '<w:r>' + rPr + '<w:t xml:space="preserve">' + xml(line) + '</w:t></w:r>').join('<w:r><w:br/></w:r>');
+  }
+
+  const inlineRuns = (runs) => runs.map((r) => (r.br ? '<w:r><w:br/></w:r>' : run(r.text, (r.b ? '<w:b/>' : '') + (r.i ? '<w:i/>' : '')))).join('');
+
+  function para(style, content, o) {
+    const x = o || {};
+    return '<w:p><w:pPr>' + val('pStyle', style) + (x.isKept ? '<w:keepNext/>' : '') + (x.isNewPage ? '<w:pageBreakBefore/>' : '') +
+      (x.numId ? '<w:numPr><w:ilvl w:val="0"/><w:numId w:val="' + x.numId + '"/></w:numPr>' : '') + (x.numId && x.isInCell ? '<w:ind w:left="227" w:hanging="227"/>' : '') +
+      (x.isCentred ? val('jc', 'center') : '') + (x.section || '') + '</w:pPr>' + content + '</w:p>';
+  }
+
+  const field = (code, shown) => '<w:r><w:fldChar w:fldCharType="begin"/></w:r><w:r><w:instrText xml:space="preserve"> ' + code + ' </w:instrText></w:r><w:r><w:fldChar w:fldCharType="separate"/></w:r>' + run(shown) + '<w:r><w:fldChar w:fldCharType="end"/></w:r>';
+
+  function pngSize(dataUrl) {
+    const text = atob(dataUrl.slice(dataUrl.indexOf(',') + 1));
+    const bytes = Uint8Array.from(text, (c) => c.charCodeAt(0));
+    if (bytes.length < 24) return null;
+    const view = new DataView(bytes.buffer);
+    const [width, height] = [view.getUint32(16), view.getUint32(20)];
+    return width && height ? { bytes, width, height } : null;
+  }
+
+  function stylesXml(m) {
+    const accent = P.accentOf(m.layout);
+    const paragraph = (id, name, o) => '<w:style w:type="paragraph"' + (o.isDefault ? ' w:default="1"' : '') + (o.isOwn ? ' w:customStyle="1"' : '') + ' w:styleId="' + id + '">' + val('name', name) +
+      (o.isDefault ? '' : val('basedOn', o.base || 'Normal')) + (o.next ? val('next', o.next) : '') + (o.rank ? val('uiPriority', o.rank) : '') + (o.isHidden ? '' : '<w:qFormat/>') +
+      (o.p ? '<w:pPr>' + o.p + '</w:pPr>' : '') + (o.r ? '<w:rPr>' + o.r + '</w:rPr>' : '') + '</w:style>';
+    const spacing = (before, after, line) => '<w:spacing w:before="' + before + '" w:after="' + after + '"' + (line ? ' w:line="' + line + '" w:lineRule="auto"' : '') + '/>';
+    const size = (halfPoints) => val('sz', halfPoints) + val('szCs', halfPoints);
+    const headed = (level, before, after, points, isRuled) => paragraph('Heading' + level, 'heading ' + level, {
+      next: 'Normal', rank: 9,
+      p: '<w:keepNext/><w:keepLines/>' + (level === 1 && m.layout.numbered ? '<w:numPr><w:ilvl w:val="0"/><w:numId w:val="1"/></w:numPr>' : '') +
+        (isRuled ? '<w:pBdr><w:bottom w:val="single" w:sz="4" w:space="4" w:color="' + LINE + '"/></w:pBdr>' : '') + spacing(before, after) + val('outlineLvl', level - 1),
+      r: fonts(HEADING_FONT) + '<w:b/>' + val('color', accent.text.toUpperCase()) + size(points * 2)
+    });
+    const border = (side) => '<w:' + side + ' w:val="single" w:sz="4" w:space="0" w:color="' + LINE + '"/>';
+    const borders = ['top', 'left', 'bottom', 'right', 'insideH', 'insideV'].map(border).join('');
+    return XML_HEAD + '<w:styles xmlns:w="' + OOXML + 'wordprocessingml/2006/main"><w:docDefaults><w:rPrDefault><w:rPr>' + fonts(BODY_FONT) + size(22) + '<w:lang w:val="' + m.lang + '-CA" w:eastAsia="en-US" w:bidi="ar-SA"/></w:rPr></w:rPrDefault>' +
+      '<w:pPrDefault><w:pPr>' + spacing(0, 120, 264) + '</w:pPr></w:pPrDefault></w:docDefaults>' +
+      paragraph('Normal', 'Normal', { isDefault: true }) +
+      '<w:style w:type="character" w:default="1" w:styleId="DefaultParagraphFont">' + val('name', 'Default Paragraph Font') + val('uiPriority', 1) + '<w:semiHidden/><w:unhideWhenUsed/></w:style>' +
+      '<w:style w:type="table" w:default="1" w:styleId="TableNormal">' + val('name', 'Normal Table') + val('uiPriority', 99) + '<w:semiHidden/><w:unhideWhenUsed/><w:tblPr><w:tblInd w:w="0" w:type="dxa"/><w:tblCellMar><w:top w:w="0" w:type="dxa"/><w:left w:w="108" w:type="dxa"/><w:bottom w:w="0" w:type="dxa"/><w:right w:w="108" w:type="dxa"/></w:tblCellMar></w:tblPr></w:style>' +
+      '<w:style w:type="numbering" w:default="1" w:styleId="NoList">' + val('name', 'No List') + val('uiPriority', 99) + '<w:semiHidden/><w:unhideWhenUsed/></w:style>' +
+      paragraph('Title', 'Title', { next: 'Normal', rank: 10, p: '<w:keepNext/>' + spacing(60, 80, 240), r: fonts(HEADING_FONT) + '<w:b/>' + val('color', accent.text.toUpperCase()) + size(60) }) +
+      paragraph('Subtitle', 'Subtitle', { next: 'Normal', rank: 11, p: spacing(0, 0), r: '<w:caps/>' + val('color', QUIET) + val('spacing', 24) + size(20) }) +
+      headed(1, 360, 140, 16, true) + headed(2, 240, 80, 12.5) + headed(3, 160, 60, 11) +
+      paragraph('ListBullet', 'List Bullet', { rank: 36, p: '<w:numPr><w:ilvl w:val="0"/><w:numId w:val="2"/></w:numPr>' + spacing(0, 60) + '<w:contextualSpacing/>' }) +
+      paragraph('ListNumber', 'List Number', { rank: 36, p: spacing(0, 60) + '<w:contextualSpacing/>' }) +
+      paragraph('TOCHeading', 'TOC Heading', { next: 'Normal', rank: 39, p: '<w:keepNext/>' + spacing(240, 160), r: fonts(HEADING_FONT) + '<w:b/>' + val('color', accent.text.toUpperCase()) + size(32) }) +
+      paragraph('TOC1', 'toc 1', { next: 'Normal', rank: 39, isHidden: true, p: '<w:tabs><w:tab w:val="left" w:pos="440"/><w:tab w:val="right" w:leader="dot" w:pos="' + (PAGES[m.layout.page][0] - 2 * MARGIN) + '"/></w:tabs>' + spacing(60, 60) }) +
+      paragraph('TOC2', 'toc 2', { next: 'Normal', rank: 39, isHidden: true, p: '<w:tabs><w:tab w:val="right" w:leader="dot" w:pos="' + (PAGES[m.layout.page][0] - 2 * MARGIN) + '"/></w:tabs>' + spacing(0, 30) + '<w:ind w:left="440"/>', r: val('color', QUIET) + size(20) }) +
+      paragraph('Header', 'header', { rank: 99, isHidden: true, p: spacing(0, 0, 240), r: val('color', QUIET) + size(17) }) +
+      paragraph('Footer', 'footer', { rank: 99, isHidden: true, p: spacing(0, 0, 240), r: val('color', QUIET) + size(17) }) +
+      paragraph('Organization', 'Organization', { isOwn: true, p: spacing(0, 240), r: val('color', '4E4A43') + size(28) }) +
+      paragraph('Marking', 'Marking', { isOwn: true, p: spacing(0, 120), r: '<w:b/><w:caps/>' + val('spacing', 30) + size(20) }) +
+      paragraph('QuietText', 'Quiet Text', { isOwn: true, p: spacing(0, 80), r: val('color', QUIET) + size(19) }) +
+      paragraph('TableText', 'Table Text', { isOwn: true, p: spacing(0, 0, 250), r: size(18) }) +
+      paragraph('TableHeading', 'Table Heading', { isOwn: true, base: 'TableText', p: '<w:keepNext/>', r: '<w:b/>' }) +
+      paragraph('TableNote', 'Table Note', { isOwn: true, base: 'TableText', r: val('color', QUIET) + size(16) }) +
+      paragraph('CoverText', 'Cover Text', { isOwn: true, p: '<w:spacing w:before="40" w:after="40"/>', r: size(21) }) +
+      paragraph('TableGap', 'Table Gap', { isOwn: true, isHidden: true, p: '<w:spacing w:before="0" w:after="0" w:line="160" w:lineRule="exact"/>', r: size(8) }) +
+      '<w:style w:type="character" w:styleId="Hyperlink">' + val('name', 'Hyperlink') + val('uiPriority', 99) + '<w:unhideWhenUsed/><w:rPr>' + val('color', '0563C1') + val('u', 'single') + '</w:rPr></w:style>' +
+      '<w:style w:type="character" w:customStyle="1" w:styleId="Code">' + val('name', 'Code') + '<w:qFormat/><w:rPr>' + fonts(CODE_FONT) + size(16) + '</w:rPr></w:style>' +
+      '<w:style w:type="table" w:customStyle="1" w:styleId="PIAnoTable">' + val('name', 'PIAno Table') + val('basedOn', 'TableNormal') + val('uiPriority', 59) + '<w:qFormat/><w:tblPr><w:tblBorders>' + borders + '</w:tblBorders><w:tblCellMar><w:top w:w="55" w:type="dxa"/><w:left w:w="100" w:type="dxa"/><w:bottom w:w="55" w:type="dxa"/><w:right w:w="100" w:type="dxa"/></w:tblCellMar></w:tblPr>' +
+      ['firstRow', 'firstCol'].map((part) => '<w:tblStylePr w:type="' + part + '"><w:tcPr><w:shd w:val="clear" w:color="auto" w:fill="' + FILL.head + '"/></w:tcPr></w:tblStylePr>').join('') + '</w:style></w:styles>';
+  }
+
+  function numberingXml(orderedLists) {
+    const levels = (make) => [0, 1, 2].map((n) => '<w:lvl w:ilvl="' + n + '"><w:start w:val="1"/>' + make(n) + '</w:lvl>').join('');
+    const indent = (n, step) => '<w:pPr><w:ind w:left="' + step * (n + 1) + '" w:hanging="' + step + '"/></w:pPr>';
+    const abstract = (id, type, body) => '<w:abstractNum w:abstractNumId="' + id + '"><w:multiLevelType w:val="' + type + '"/>' + body + '</w:abstractNum>';
+    const bullets = ['&#8226;', '&#9702;', '&#9642;'];
+    return XML_HEAD + '<w:numbering xmlns:w="' + OOXML + 'wordprocessingml/2006/main">' +
+      abstract(0, 'multilevel', '<w:lvl w:ilvl="0"><w:start w:val="1"/><w:numFmt w:val="decimal"/><w:pStyle w:val="Heading1"/><w:lvlText w:val="%1."/><w:lvlJc w:val="left"/><w:pPr><w:ind w:left="640" w:hanging="640"/></w:pPr></w:lvl>') +
+      abstract(1, 'hybridMultilevel', levels((n) => '<w:numFmt w:val="bullet"/><w:lvlText w:val="' + bullets[n] + '"/><w:lvlJc w:val="left"/>' + indent(n, 340) + '<w:rPr>' + fonts(BODY_FONT) + '</w:rPr>')) +
+      abstract(2, 'hybridMultilevel', levels((n) => '<w:numFmt w:val="' + ['decimal', 'lowerLetter', 'lowerRoman'][n] + '"/><w:lvlText w:val="%' + (n + 1) + '."/><w:lvlJc w:val="left"/>' + indent(n, 380))) +
+      '<w:num w:numId="1"><w:abstractNumId w:val="0"/></w:num><w:num w:numId="2"><w:abstractNumId w:val="1"/></w:num>' +
+      orderedLists.map((id) => '<w:num w:numId="' + id + '"><w:abstractNumId w:val="2"/><w:lvlOverride w:ilvl="0"><w:startOverride w:val="1"/></w:lvlOverride></w:num>').join('') + '</w:numbering>';
+  }
+
+  const settingsXml = (lang) => XML_HEAD + '<w:settings xmlns:w="' + OOXML + 'wordprocessingml/2006/main"><w:zoom w:percent="100"/><w:defaultTabStop w:val="720"/><w:characterSpacingControl w:val="doNotCompress"/><w:compat>' +
+    [['compatibilityMode', 15], ['overrideTableStyleFontSizeAndJustification', 1], ['enableOpenTypeFeatures', 1], ['doNotFlipMirrorIndents', 1], ['differentiateMultirowTableHeaders', 1]]
+      .map((c) => '<w:compatSetting w:name="' + c[0] + '" w:uri="http://schemas.microsoft.com/office/word" w:val="' + c[1] + '"/>').join('') +
+    '</w:compat><w:themeFontLang w:val="' + lang + '-CA"/><w:decimalSymbol w:val="' + (lang === 'fr' ? ',' : '.') + '"/><w:listSeparator w:val="' + (lang === 'fr' ? ';' : ',') + '"/></w:settings>';
+
+  function renderDocx(a, lang, now) {
+    const at = now == null ? Date.now() : now;
+    const m = P.buildDocument(a, lang);
+    const layout = m.layout;
+    const [pageWidth, pageHeight] = PAGES[layout.page];
+    const widthOf = (isWide) => (isWide ? pageHeight : pageWidth) - 2 * MARGIN;
+    const orderedLists = [];
+    const contents = [];
+    const newOrderedList = () => {
+      orderedLists.push(3 + orderedLists.length);
+      return orderedLists[orderedLists.length - 1];
+    };
+
+    const markupParas = (markup, isInCell) => P.parseMarkup(markup).map((b) => {
+      const body = isInCell ? 'TableText' : 'Normal';
+      if (b.type === 'ul') return b.items.map((x) => para(isInCell ? body : 'ListBullet', inlineRuns(x), isInCell ? { numId: 2, isInCell } : null)).join('');
+      if (b.type === 'ol') {
+        const numId = newOrderedList();
+        return b.items.map((x) => para(isInCell ? body : 'ListNumber', inlineRuns(x), { numId, isInCell })).join('');
+      }
+      return para(b.type === 'h' && !isInCell ? 'Heading3' : body, inlineRuns(b.runs));
+    }).join('');
+
+    function cellParas(cell, isHead, ownStyle) {
+      const style = ownStyle || (isHead ? 'TableHeading' : 'TableText');
+      if (cell === null || typeof cell !== 'object') return para(style, run(cell));
+      const body = cell.markup !== undefined ? markupParas(cell.markup, true)
+        : para(style, (cell.lead ? run(cell.lead + '  ', '<w:b/>' + val('color', QUIET)) : '') + run(cell.text, cell.isCode ? val('rStyle', 'Code') : ''), { isCentred: cell.isCentred });
+      return (body || para(style, '')) + (cell.note ? para('TableNote', run(cell.note)) : '');
+    }
+
+    function tableXml(rows, widths, total, o) {
+      const x = o || {};
+      const sum = widths.reduce((n, w) => n + w, 0);
+      const cols = widths.map((w) => Math.floor((total * w) / sum));
+      cols[cols.length - 1] += total - cols.reduce((n, w) => n + w, 0);
+      const cell = (c, i, isHead) => {
+        const fill = isHead ? FILL.head : c && c.level ? FILL[c.level] : '';
+        return '<w:tc><w:tcPr><w:tcW w:w="' + cols[i] + '" w:type="dxa"/>' + (fill ? '<w:shd w:val="clear" w:color="auto" w:fill="' + fill + '"/>' : '') + '</w:tcPr>' + cellParas(c, isHead, x.style) + '</w:tc>';
+      };
+      return '<w:tbl><w:tblPr>' + val('tblStyle', 'PIAnoTable') + '<w:tblW w:w="' + total + '" w:type="dxa"/><w:tblLayout w:type="fixed"/>' +
+        '<w:tblLook w:val="' + (x.hasHeadColumn ? '0680' : '0620') + '" w:firstRow="' + (x.hasHeadColumn ? 0 : 1) + '" w:lastRow="0" w:firstColumn="' + (x.hasHeadColumn ? 1 : 0) + '" w:lastColumn="0" w:noHBand="1" w:noVBand="1"/></w:tblPr>' +
+        '<w:tblGrid>' + cols.map((w) => '<w:gridCol w:w="' + w + '"/>').join('') + '</w:tblGrid>' +
+        rows.map((r, n) => {
+          const isHeadRow = !x.hasHeadColumn && n === 0;
+          return '<w:tr><w:trPr><w:cantSplit/>' + (x.isTall && !isHeadRow ? '<w:trHeight w:val="620" w:hRule="atLeast"/>' : '') + (isHeadRow ? '<w:tblHeader/>' : '') + '</w:trPr>' + r.map((c, i) => cell(c, i, isHeadRow || (x.hasHeadColumn && i === 0))).join('') + '</w:tr>';
+        }).join('') + '</w:tbl>' + para('TableGap', '');
+    }
+
+    function headingPara(level, text, number, isNewPage) {
+      const id = contents.length + 1;
+      contents.push({ level, id, text, number });
+      return para('Heading' + level, '<w:bookmarkStart w:id="' + id + '" w:name="_Toc' + String(id).padStart(9, '0') + '"/>' + run(text) + '<w:bookmarkEnd w:id="' + id + '"/>', { isNewPage });
+    }
+
+    function blockXml(b, isWide) {
+      const total = widthOf(isWide);
+      if (b.type === 'heading') return headingPara(2, b.text);
+      if (b.type === 'plain') return para(b.isQuiet ? 'QuietText' : 'Normal', run(b.text), { isKept: b.isKept });
+      if (b.type === 'text') return (b.title ? headingPara(2, b.title) : '') + markupParas(b.markup);
+      if (b.type === 'facts') return tableXml(b.rows, [29, 71], total, { hasHeadColumn: true });
+      return tableXml([b.heads].concat(b.rows), b.widths, b.isMatrix ? Math.min(total, 5.2 * INCH) : total, { isTall: b.isTall });
+    }
+
+    const logo = layout.logo ? pngSize(layout.logo) : null;
+    const logoPara = () => {
+      const scale = Math.min(1, (2.6 * 96) / logo.width, (0.9 * 96) / logo.height) * (EMU_PER_INCH / 96);
+      const size = 'cx="' + Math.round(logo.width * scale) + '" cy="' + Math.round(logo.height * scale) + '"';
+      return para('Normal', '<w:r><w:drawing><wp:inline distT="0" distB="0" distL="0" distR="0"><wp:extent ' + size + '/><wp:docPr id="1" name="Logo" descr="' + xml(m.org || 'Logo') + '"/><wp:cNvGraphicFramePr><a:graphicFrameLocks noChangeAspect="1"/></wp:cNvGraphicFramePr>' +
+        '<a:graphic><a:graphicData uri="' + OOXML + 'drawingml/2006/picture"><pic:pic><pic:nvPicPr><pic:cNvPr id="1" name="logo.png"/><pic:cNvPicPr/></pic:nvPicPr><pic:blipFill><a:blip r:embed="rIdLogo"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill>' +
+        '<pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext ' + size + '/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr></pic:pic></a:graphicData></a:graphic></wp:inline></w:drawing></w:r>');
+    };
+
+    const accent = P.accentOf(layout);
+    const rule = '<w:p><w:pPr><w:pStyle w:val="TableGap"/><w:pBdr><w:bottom w:val="single" w:sz="18" w:space="1" w:color="' + accent.line.toUpperCase() + '"/></w:pBdr></w:pPr></w:p>';
+    const space = (twips) => '<w:p><w:pPr><w:pStyle w:val="TableGap"/><w:spacing w:before="0" w:after="' + twips + '" w:line="160" w:lineRule="exact"/></w:pPr></w:p>';
+    const front = (logo ? logoPara() : '') + (layout.cover ? space(logo ? 1900 : 2900) : '') + (m.marking ? para('Marking', run(m.marking)) : '') + para('Subtitle', run(m.subtitle)) + para('Title', run(m.title)) +
+      (layout.cover ? (m.org ? para('Organization', run(m.org)) : '') + rule + para('TableGap', '') + tableXml(m.cover.slice(m.org ? 1 : 0), [29, 71], widthOf(false), { hasHeadColumn: true, style: 'CoverText' })
+        : para('QuietText', run([m.org, m.status].filter(Boolean).join(', '))) + rule);
+
+    const chunks = [{ isWide: false, xml: '' }];
+    m.sections.forEach((s, n) => {
+      if (chunks[chunks.length - 1].isWide !== s.isWide) chunks.push({ isWide: s.isWide, xml: '' });
+      const chunk = chunks[chunks.length - 1];
+      const isNewPage = n === 0 && layout.cover && chunks.length === 1;
+      chunk.xml += headingPara(1, s.title, s.number, isNewPage) + s.blocks.map((b) => blockXml(b, s.isWide)).join('');
+    });
+    chunks[chunks.length - 1].xml += para('TableGap', '') + m.closing.map((x) => para('QuietText', run(x))).join('');
+
+    const tocText = (c) => (c.level === 1 && layout.numbered ? run(c.number + '.') + '<w:r><w:tab/></w:r>' : '') + run(c.text);
+    const toc = layout.contents ? '<w:sdt><w:sdtPr><w:docPartObj><w:docPartGallery w:val="Table of Contents"/><w:docPartUnique/></w:docPartObj></w:sdtPr><w:sdtContent>' +
+      para('TOCHeading', run(rt('contents', lang)), { isNewPage: layout.cover }) +
+      contents.map((c, n) => para('TOC' + c.level, (n === 0 ? '<w:r><w:fldChar w:fldCharType="begin"/></w:r><w:r><w:instrText xml:space="preserve"> TOC \\o "1-2" \\h \\z \\u </w:instrText></w:r><w:r><w:fldChar w:fldCharType="separate"/></w:r>' : '') +
+        '<w:hyperlink w:anchor="_Toc' + String(c.id).padStart(9, '0') + '" w:history="1">' + tocText(c) + '</w:hyperlink>' + (n === contents.length - 1 ? '<w:r><w:fldChar w:fldCharType="end"/></w:r>' : ''))).join('') +
+      '</w:sdtContent></w:sdt>' : '';
+    chunks[0].xml = front + toc + chunks[0].xml;
+
+    const hasWide = chunks.some((c) => c.isWide);
+    const section = (isWide, isFirst) => '<w:sectPr><w:headerReference w:type="default" r:id="rIdHeader' + (isWide ? 2 : 1) + '"/><w:footerReference w:type="default" r:id="rIdFooter' + (isWide ? 2 : 1) + '"/>' +
+      (isFirst ? '' : '<w:type w:val="nextPage"/>') + '<w:pgSz w:w="' + (isWide ? pageHeight : pageWidth) + '" w:h="' + (isWide ? pageWidth : pageHeight) + '"' + (isWide ? ' w:orient="landscape"' : '') + '/>' +
+      '<w:pgMar w:top="1440" w:right="' + MARGIN + '" w:bottom="' + MARGIN + '" w:left="' + MARGIN + '" w:header="708" w:footer="652" w:gutter="0"/><w:cols w:space="720"/>' + (isFirst && layout.cover ? '<w:titlePg/>' : '') + '</w:sectPr>';
+    const body = chunks.map((c, n) => c.xml + (n < chunks.length - 1 ? para('TableGap', '', { section: section(c.isWide, n === 0) }) : section(c.isWide, n === 0))).join('');
+
+    const namespaces = 'xmlns:w="' + OOXML + 'wordprocessingml/2006/main" xmlns:r="' + RELATIONSHIP + '"';
+    const edge = (tag, isWide, left, right) => XML_HEAD + '<w:' + tag + ' ' + namespaces + '><w:p><w:pPr>' + val('pStyle', tag === 'hdr' ? 'Header' : 'Footer') +
+      '<w:pBdr><w:' + (tag === 'hdr' ? 'bottom' : 'top') + ' w:val="single" w:sz="4" w:space="5" w:color="' + LINE + '"/></w:pBdr><w:tabs><w:tab w:val="right" w:pos="' + widthOf(isWide) + '"/></w:tabs></w:pPr>' + left + '<w:r><w:tab/></w:r>' + right + '</w:p></w:' + tag + '>';
+    const pageNumber = run(rt('page', lang) + ' ') + field('PAGE', '1') + run(' ' + rt('pageOf', lang) + ' ') + field('NUMPAGES', '1');
+
+    const parts = [];
+    const overrides = [['/word/document.xml', 'wordprocessingml.document.main+xml'], ['/word/styles.xml', 'wordprocessingml.styles+xml'], ['/word/numbering.xml', 'wordprocessingml.numbering+xml'], ['/word/settings.xml', 'wordprocessingml.settings+xml']];
+    const documentRels = [['rIdStyles', 'styles', 'styles.xml'], ['rIdNumbering', 'numbering', 'numbering.xml'], ['rIdSettings', 'settings', 'settings.xml']];
+    parts.push(['word/document.xml', XML_HEAD + '<w:document ' + namespaces + ' xmlns:wp="' + OOXML + 'drawingml/2006/wordprocessingDrawing" xmlns:a="' + OOXML + 'drawingml/2006/main" xmlns:pic="' + OOXML + 'drawingml/2006/picture"><w:body>' + body + '</w:body></w:document>']);
+    parts.push(['word/styles.xml', stylesXml(m)], ['word/numbering.xml', numberingXml(orderedLists)], ['word/settings.xml', settingsXml(m.lang)]);
+    for (const isWide of hasWide ? [false, true] : [false]) {
+      const n = isWide ? 2 : 1;
+      parts.push(['word/header' + n + '.xml', edge('hdr', isWide, run(m.title), run(m.marking))], ['word/footer' + n + '.xml', edge('ftr', isWide, run(m.status), pageNumber)]);
+      overrides.push(['/word/header' + n + '.xml', 'wordprocessingml.header+xml'], ['/word/footer' + n + '.xml', 'wordprocessingml.footer+xml']);
+      documentRels.push(['rIdHeader' + n, 'header', 'header' + n + '.xml'], ['rIdFooter' + n, 'footer', 'footer' + n + '.xml']);
+    }
+    if (logo) {
+      parts.push(['word/media/logo.png', logo.bytes]);
+      documentRels.push(['rIdLogo', 'image', 'media/logo.png']);
+    }
+    parts.push(['word/_rels/document.xml.rels', relationships(documentRels)]);
+    return assemble(a, m, at, 'word/document.xml', overrides, parts);
+  }
+
+  function assemble(a, m, now, main, overrides, parts) {
+    const root = relationships([['rId1', 'officeDocument', main], ['rId2', 'package/2006/relationships/metadata/core-properties', 'docProps/core.xml'], ['rId3', 'extended-properties', 'docProps/app.xml']]);
+    return pack([['[Content_Types].xml', contentTypes(overrides)], ['_rels/.rels', root]].concat(parts, properties(a, m, now)), now);
+  }
+
+  const SHEET_STYLE = { text: 0, head: 1, date: 2, high: 3, medium: 4, low: 5 };
+
+  function sheetXml(sheet, isFirst) {
+    const letter = (i) => String.fromCharCode(65 + i);
+    const cell = (v, r, c) => {
+      const ref = letter(c) + r;
+      const text = (shown, style) => '<c r="' + ref + '" s="' + style + '" t="inlineStr"><is><t>' + xml(String(shown).replace(/\r\n?/g, '\n').trim()) + '</t></is></c>';
+      if (r === 1) return text(v, SHEET_STYLE.head);
+      if (v === '' || v === null || v === undefined) return '<c r="' + ref + '" s="0"/>';
+      if (typeof v === 'number') return '<c r="' + ref + '" s="0"><v>' + v + '</v></c>';
+      if (v.date) return '<c r="' + ref + '" s="' + SHEET_STYLE.date + '"><v>' + v.date + '</v></c>';
+      return v.level ? text(v.text, SHEET_STYLE[v.level]) : text(v, SHEET_STYLE.text);
+    };
+    const rows = [sheet.columns.map((c) => c[0])].concat(sheet.rows);
+    const range = 'A1:' + letter(sheet.columns.length - 1) + rows.length;
+    return XML_HEAD + '<worksheet xmlns="' + OOXML + 'spreadsheetml/2006/main"><sheetPr><pageSetUpPr fitToPage="1"/></sheetPr><dimension ref="' + range + '"/><sheetViews><sheetView' + (isFirst ? ' tabSelected="1"' : '') + ' workbookViewId="0">' +
+      '<pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/><selection pane="bottomLeft" activeCell="A2" sqref="A2"/></sheetView></sheetViews><sheetFormatPr defaultRowHeight="15"/>' +
+      '<cols>' + sheet.columns.map((c, i) => '<col min="' + (i + 1) + '" max="' + (i + 1) + '" width="' + c[1] + '" customWidth="1"/>').join('') + '</cols>' +
+      '<sheetData>' + rows.map((r, n) => '<row r="' + (n + 1) + '">' + r.map((v, i) => cell(v, n + 1, i)).join('') + '</row>').join('') + '</sheetData>' +
+      (sheet.rows.length && !sheet.isPlain ? '<autoFilter ref="' + range + '"/>' : '') + '<pageMargins left="0.5" right="0.5" top="0.6" bottom="0.6" header="0.3" footer="0.3"/><pageSetup orientation="landscape" fitToWidth="1" fitToHeight="0"/></worksheet>';
+  }
+
+  function sheetsOf(a, m, lang) {
+    const g = (key) => rt(key, lang);
+    const name = (en, fr) => (lang === 'fr' ? fr : en);
+    const date = (v) => {
+      const ms = /^\d{4}-\d{2}-\d{2}$/.test(v || '') ? Date.parse(v + 'T00:00:00Z') : NaN;
+      return Number.isNaN(ms) ? '' : { date: ms / 86400000 + 25569 };
+    };
+    const level = (likelihood, impact) => {
+      const key = P.riskLevel(P.riskScore(likelihood, impact));
+      return key ? { text: label('level', key, lang), level: key } : '';
+    };
+    const yesNo = (v) => g(v ? 'yes' : 'no');
+    const scoped = a.frameworks.filter((f) => P.inScope(a, f.id));
+    return [
+      { name: name('Overview', 'Vue d\'ensemble'), isPlain: true, columns: [[g('kicker'), 38], [m.title, 70]], rows: [
+        [g('organization'), a.project.org], [g('owner'), a.project.owner], [g('privacyOfficer'), a.project.privacyOfficer], [g('status'), m.status], [g('lastChanged'), date(P.lastChanged(a))],
+        [g('decision'), label('decision', a.conclusion.decision, lang)], [g('conditions'), P.plainText(a.conclusion.conditions)], [g('review'), date(a.conclusion.reviewDate)], [g('currentHash'), P.contentHash(a)]
+      ] },
+      { name: name('Data inventory', 'Inventaire'), columns: [['ID', 7], [g('element'), 28], [g('category'), 22], [g('sensitive'), 11], [g('purpose'), 30], [g('source'), 22], [g('retention'), 26], [g('location'), 22], [g('access'), 22], [g('recipients'), 24]],
+        rows: a.data.map((x) => [x.id, x.element, label('category', x.category, lang), yesNo(x.sensitive), x.purpose, x.source, x.retention, x.location, x.access, x.recipients]) },
+      { name: name('Requirements', 'Exigences'), columns: [[g('framework'), 30], [g('ref'), 18], [g('question'), 70], [g('answer'), 14], [g('note'), 40]],
+        rows: scoped.flatMap((f) => P.items(f.data).map((it) => {
+          const answer = (a.answers[f.id] || {})[it.id] || {};
+          return [L(f.data.title, lang), L(it.ref, lang), L(it.q, lang), label('answer', answer.status || '', lang), answer.note || ''];
+        })) },
+      { name: name('Transfers', 'Communications'), columns: [['ID', 7], [g('recipient'), 26], [g('country'), 22], [g('purpose'), 28], [g('dataSent'), 28], [g('sensitivity'), 13], [g('measures'), 46], [g('legal'), 46], [g('agreement'), 16], [g('adequate'), 18]],
+        rows: a.transfers.map((x) => [x.id, x.recipient, x.country, x.purpose, x.data, label('sensitivity', x.sensitivity, lang), P.plainText(x.measures), P.plainText(x.legal), yesNo(x.agreement), label('adequate', x.adequate, lang)]) },
+      { name: name('Risks', 'Risques'), columns: [['ID', 7], [g('risk'), 46], [g('ref'), 34], [g('likelihood'), 12], [g('impact'), 10], [g('before'), 16], [g('mitigation'), 50], [g('riskOwner'), 20], [g('due'), 12],
+        [g('likelihood') + ' (2)', 14], [g('impact') + ' (2)', 12], [g('after'), 16], [g('status'), 12]],
+        rows: a.risks.map((r) => [r.id, r.title, P.sourceLabel(a, r.source, lang), r.likelihood, r.impact, level(r.likelihood, r.impact), P.plainText(r.measures), r.owner, date(r.due),
+          r.residualLikelihood || '', r.residualImpact || '', level(r.residualLikelihood, r.residualImpact), label('riskStatus', r.status, lang)]) }
+    ];
+  }
+
+  function renderXlsx(a, lang, now) {
+    const at = now == null ? Date.now() : now;
+    const m = P.buildDocument(a, lang);
+    const sheets = sheetsOf(a, m, lang);
+    const wrap = '<alignment vertical="top" wrapText="1"/>';
+    const xf = (o) => '<xf numFmtId="' + (o.format || 0) + '" fontId="' + (o.font || 0) + '" fillId="' + (o.fill || 0) + '" borderId="0" xfId="0"' + (o.format ? ' applyNumberFormat="1"' : '') + (o.font ? ' applyFont="1"' : '') + (o.fill ? ' applyFill="1"' : '') + ' applyAlignment="1">' + wrap + '</xf>';
+    const fill = (rgb) => '<fill><patternFill patternType="solid"><fgColor rgb="FF' + rgb + '"/><bgColor indexed="64"/></patternFill></fill>';
+    const styles = XML_HEAD + '<styleSheet xmlns="' + OOXML + 'spreadsheetml/2006/main"><numFmts count="1"><numFmt numFmtId="164" formatCode="yyyy\\-mm\\-dd"/></numFmts>' +
+      '<fonts count="2"><font><sz val="11"/><name val="Calibri"/><family val="2"/></font><font><b/><sz val="11"/><name val="Calibri"/><family val="2"/></font></fonts>' +
+      '<fills count="6"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill>' + [FILL.head, FILL.high, FILL.medium, FILL.low].map(fill).join('') + '</fills>' +
+      '<borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>' +
+      '<cellXfs count="6">' + [{}, { font: 1, fill: 2 }, { format: 164 }, { fill: 3 }, { fill: 4 }, { fill: 5 }].map(xf).join('') + '</cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>';
+    const workbook = XML_HEAD + '<workbook xmlns="' + OOXML + 'spreadsheetml/2006/main" xmlns:r="' + RELATIONSHIP + '"><bookViews><workbookView xWindow="0" yWindow="0" windowWidth="24000" windowHeight="12000"/></bookViews><sheets>' +
+      sheets.map((s, i) => '<sheet name="' + xml(s.name) + '" sheetId="' + (i + 1) + '" r:id="rId' + (i + 1) + '"/>').join('') + '</sheets></workbook>';
+    const parts = [['xl/workbook.xml', workbook], ['xl/styles.xml', styles]].concat(sheets.map((s, i) => ['xl/worksheets/sheet' + (i + 1) + '.xml', sheetXml(s, i === 0)]));
+    parts.push(['xl/_rels/workbook.xml.rels', relationships(sheets.map((s, i) => ['rId' + (i + 1), 'worksheet', 'worksheets/sheet' + (i + 1) + '.xml']).concat([['rIdStyles', 'styles', 'styles.xml']]))]);
+    const overrides = [['/xl/workbook.xml', 'spreadsheetml.sheet.main+xml'], ['/xl/styles.xml', 'spreadsheetml.styles+xml']].concat(sheets.map((s, i) => ['/xl/worksheets/sheet' + (i + 1) + '.xml', 'spreadsheetml.worksheet+xml']));
+    return assemble(a, m, at, 'xl/workbook.xml', overrides, parts);
+  }
+
+  function buildBundle(a, lang, now) {
+    const base = P.slug(a.project.name) + '-pia';
+    const file = (name, data) => ({ name: base + '/' + name, data: typeof data === 'string' ? utf8(data) : data });
+    const files = [
+      file('report.docx', renderDocx(a, lang, now)), file('registers.xlsx', renderXlsx(a, lang, now)), file('report.html', P.renderReportHtml(a, lang)), file('report.md', P.renderReportMarkdown(a, lang)),
+      file('risks.csv', P.risksCsv(a, lang)), file('data-inventory.csv', P.dataCsv(a))
+    ];
+    if (P.status(a) === 'approved') files.push(file('record.json', P.recordFile(a)));
+    files.push(file('assessment.json', JSON.stringify(a, null, 2) + '\n'));
+    files.push(file('VERIFY.txt', 'Open assessment.json on the Verify page of piano.html, or run: node verify.mjs assessment.json\n'));
+    return P.zip(files, now);
+  }
+
+  return { renderDocx, renderXlsx, buildBundle };
 });
 </script>
 <script>
@@ -2333,7 +3266,7 @@ async function verifyFile(file, out) {
   out.replaceChildren();
   try {
     const obj = JSON.parse(await readFile(file));
-    if (obj && obj.schema === P.ASSESSMENT_SCHEMA) {
+    if (obj && P.isAssessmentSchema(obj.schema)) {
       const r = P.sanitizeAssessment(obj);
       if (!r.ok) { out.append(checksCard(t('cantRead'), [{ name: t('c_file'), ok: false, detail: r.errors.slice(0, 6).join('; ') }])); return; }
       const a = r.assessment;

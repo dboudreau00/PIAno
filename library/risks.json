@@ -1,0 +1,182 @@
+[
+  {
+    "id": "access",
+    "name": { "en": "Access", "fr": "Accès" },
+    "items": [
+      {
+        "id": "stolen-password",
+        "risk": { "en": "An account is taken over with a stolen password.", "fr": "Un compte est compromis au moyen d'un mot de passe volé." },
+        "measures": {
+          "en": "- Multi-factor authentication for staff and administrators\n- Alerts on unusual sign-ins\n- Accounts locked after repeated failures",
+          "fr": "- Authentification multifacteur pour le personnel et les administrateurs\n- Alertes en cas de connexion inhabituelle\n- Verrouillage du compte après plusieurs échecs"
+        }
+      },
+      {
+        "id": "snooping",
+        "risk": { "en": "Staff look up people they have no reason to see.", "fr": "Des membres du personnel consultent des dossiers sans raison valable." },
+        "measures": {
+          "en": "- Access by role\n- Access logs reviewed every month\n- Consequences set out in the policy",
+          "fr": "- Accès selon le rôle\n- Examen mensuel des journaux d'accès\n- Conséquences prévues dans la politique"
+        }
+      },
+      {
+        "id": "leavers",
+        "risk": { "en": "A former employee or contractor keeps access.", "fr": "Un ancien employé ou sous-traitant conserve ses accès." },
+        "measures": {
+          "en": "- Access removed on the last day\n- Accounts reviewed every quarter",
+          "fr": "- Retrait des accès dès le dernier jour\n- Révision des comptes chaque trimestre"
+        }
+      }
+    ]
+  },
+  {
+    "id": "security",
+    "name": { "en": "Security", "fr": "Sécurité" },
+    "items": [
+      {
+        "id": "lost-device",
+        "risk": { "en": "A laptop, phone or drive holding the information is lost or stolen.", "fr": "Un ordinateur portable, un téléphone ou un support contenant les renseignements est perdu ou volé." },
+        "measures": {
+          "en": "- Full-disk encryption\n- Remote wipe\n- No local copies of sensitive information",
+          "fr": "- Chiffrement complet du disque\n- Effacement à distance\n- Aucune copie locale de renseignements sensibles"
+        }
+      },
+      {
+        "id": "ransomware",
+        "risk": { "en": "Ransomware makes the information unavailable.", "fr": "Un rançongiciel rend les renseignements inaccessibles." },
+        "measures": {
+          "en": "- Offline backups, with a restore test every quarter\n- Patches applied within a set time\n- Endpoint protection on every device",
+          "fr": "- Copies de sauvegarde hors ligne et essai de restauration chaque trimestre\n- Correctifs appliqués dans un délai fixé\n- Logiciel de protection sur chaque appareil"
+        }
+      },
+      {
+        "id": "test-copies",
+        "risk": { "en": "Test or training copies hold real information.", "fr": "Des copies servant aux essais ou à la formation contiennent de vrais renseignements." },
+        "measures": {
+          "en": "- Fictitious or masked data outside production\n- Production copies only with approval and an end date",
+          "fr": "- Données fictives ou masquées hors production\n- Copies de production seulement avec autorisation et date de fin"
+        }
+      }
+    ]
+  },
+  {
+    "id": "sharing",
+    "name": { "en": "Sharing and providers", "fr": "Communication et fournisseurs" },
+    "items": [
+      {
+        "id": "wrong-recipient",
+        "risk": { "en": "Information is sent to the wrong person.", "fr": "Des renseignements sont envoyés à la mauvaise personne." },
+        "measures": {
+          "en": "- Recipients confirmed before sending\n- Secure portal in place of attachments\n- Address completion turned off for outside contacts",
+          "fr": "- Confirmation du destinataire avant l'envoi\n- Portail sécurisé plutôt que des pièces jointes\n- Saisie automatique des adresses désactivée pour les contacts externes"
+        }
+      },
+      {
+        "id": "provider-breach",
+        "risk": { "en": "A provider has a breach and the organization learns of it late.", "fr": "Un fournisseur subit un incident et l'organisation l'apprend tardivement." },
+        "measures": {
+          "en": "- Contract terms on security and prompt notice\n- The provider's security report reviewed every year\n- A named contact for incidents",
+          "fr": "- Clauses sur la sécurité et l'avis sans délai\n- Examen annuel du rapport de sécurité du fournisseur\n- Personne-ressource désignée pour les incidents"
+        }
+      },
+      {
+        "id": "provider-exit",
+        "risk": { "en": "A provider closes or the contract ends, and the information is not returned or deleted.", "fr": "Un fournisseur cesse ses activités ou le contrat prend fin, et les renseignements ne sont ni remis ni détruits." },
+        "measures": {
+          "en": "- Return and deletion terms in the contract\n- Written confirmation of deletion\n- A regular export kept by the organization",
+          "fr": "- Clauses de remise et de destruction dans le contrat\n- Confirmation écrite de la destruction\n- Exportation périodique conservée par l'organisation"
+        }
+      },
+      {
+        "id": "foreign-access",
+        "risk": { "en": "A foreign authority obtains the information under local law.", "fr": "Une autorité étrangère obtient les renseignements en vertu des lois locales." },
+        "measures": {
+          "en": "- Encryption with keys held in Canada\n- Only the information needed is sent\n- Contract terms requiring notice of any request",
+          "fr": "- Chiffrement avec des clés conservées au Canada\n- Communication des seuls renseignements nécessaires\n- Clauses exigeant un avis de toute demande"
+        }
+      }
+    ]
+  },
+  {
+    "id": "use",
+    "name": { "en": "Collection and use", "fr": "Collecte et utilisation" },
+    "items": [
+      {
+        "id": "new-purpose",
+        "risk": { "en": "Information collected for one purpose is reused for another.", "fr": "Des renseignements recueillis à une fin sont réutilisés à une autre fin." },
+        "measures": {
+          "en": "- Purposes listed in the data inventory\n- New uses approved by the privacy officer first\n- New consent where the law requires it",
+          "fr": "- Finalités inscrites à l'inventaire\n- Nouvelles utilisations approuvées d'abord par le responsable de la protection des renseignements personnels\n- Nouveau consentement lorsque la loi l'exige"
+        }
+      },
+      {
+        "id": "unclear-consent",
+        "risk": { "en": "People do not understand what they agree to.", "fr": "Les personnes ne comprennent pas ce à quoi elles consentent." },
+        "measures": {
+          "en": "- Short notice in plain language at the point of collection\n- One request for each purpose\n- Wording tested with a few users",
+          "fr": "- Avis court en langage clair au moment de la collecte\n- Une demande distincte pour chaque fin\n- Formulation mise à l'essai auprès de quelques utilisateurs"
+        }
+      },
+      {
+        "id": "too-much",
+        "risk": { "en": "Free-text fields and attachments collect more than is needed.", "fr": "Les champs libres et les pièces jointes recueillent plus que nécessaire." },
+        "measures": {
+          "en": "- Lists in place of free text\n- A notice beside the field\n- A yearly review of a sample",
+          "fr": "- Listes de choix plutôt que champs libres\n- Avis à côté du champ\n- Examen annuel d'un échantillon"
+        }
+      }
+    ]
+  },
+  {
+    "id": "retention",
+    "name": { "en": "Retention and rights", "fr": "Conservation et droits" },
+    "items": [
+      {
+        "id": "kept-too-long",
+        "risk": { "en": "Information is kept after it is no longer needed.", "fr": "Des renseignements sont conservés alors qu'ils ne sont plus nécessaires." },
+        "measures": {
+          "en": "- Automatic deletion on the retention schedule\n- Backups covered by the same schedule\n- A yearly check",
+          "fr": "- Suppression automatique selon le calendrier de conservation\n- Copies de sauvegarde visées par le même calendrier\n- Vérification annuelle"
+        }
+      },
+      {
+        "id": "late-requests",
+        "risk": { "en": "Access or correction requests are answered late.", "fr": "Des demandes d'accès ou de rectification reçoivent une réponse tardive." },
+        "measures": {
+          "en": "- One address for requests, with a log\n- A deadline and an owner for each request\n- An export tested before launch",
+          "fr": "- Une seule adresse pour les demandes, avec un registre\n- Un délai et un responsable pour chaque demande\n- Exportation mise à l'essai avant le lancement"
+        }
+      },
+      {
+        "id": "reidentified",
+        "risk": { "en": "People are re-identified from de-identified or aggregate data.", "fr": "Des personnes sont réidentifiées à partir de données dépersonnalisées ou agrégées." },
+        "measures": {
+          "en": "- Small groups suppressed in reports\n- Keys kept apart from the data\n- A re-identification test before sharing",
+          "fr": "- Suppression des petits groupes dans les rapports\n- Clés conservées séparément des données\n- Test de réidentification avant toute communication"
+        }
+      }
+    ]
+  },
+  {
+    "id": "automated",
+    "name": { "en": "AI and automated decisions", "fr": "IA et décisions automatisées" },
+    "items": [
+      {
+        "id": "ai-inputs",
+        "risk": { "en": "Information entered in an AI tool is kept or used to train it.", "fr": "Des renseignements saisis dans un outil d'IA sont conservés ou servent à l'entraîner." },
+        "measures": {
+          "en": "- Approved tools only\n- Training on the organization's data excluded by contract\n- No sensitive information in prompts",
+          "fr": "- Outils approuvés seulement\n- Entraînement sur les données de l'organisation exclu par contrat\n- Aucun renseignement sensible dans les requêtes"
+        }
+      },
+      {
+        "id": "ai-errors",
+        "risk": { "en": "An automated decision is wrong or unfair.", "fr": "Une décision automatisée est erronée ou injuste." },
+        "measures": {
+          "en": "- Review by a person on request\n- Tests for errors and bias before launch and every year\n- A record of the main factors used",
+          "fr": "- Révision par une personne sur demande\n- Tests d'erreurs et de biais avant le lancement et chaque année\n- Consignation des principaux facteurs utilisés"
+        }
+      }
+    ]
+  }
+]

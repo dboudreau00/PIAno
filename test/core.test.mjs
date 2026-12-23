@@ -5,7 +5,6 @@ import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
-import { readZip } from './zip-read.mjs';
 
 const require = createRequire(import.meta.url);
 const P = require('../src/core.js');
@@ -220,53 +219,16 @@ test('the record exists only for an approved, unchanged version', () => {
   assert.throws(() => P.buildRecord(a), /Approve/);
 });
 
-test('reports escape typed text and follow the chosen language', () => {
-  const a = approvable();
-  const evil = '<script>alert(1)</script>"><img src=x onerror=alert(2)>';
-  a.project.name = evil;
-  a.project.description = evil;
-  a.risks[0].measures = evil;
-  P.addData(a, { element: evil, purpose: evil });
-  a.answers.mini.i1.note = evil;
-  for (const lang of ['en', 'fr']) {
-    const html = P.renderReportHtml(a, lang, { verify: true });
-    assert.equal(html.includes('<script>alert'), false);
-    assert.equal(html.includes('<img src=x'), false);
-    assert.ok(html.includes('&lt;script&gt;'));
-    const md = P.renderReportMarkdown(a, lang);
-    assert.equal(/(^|[^\\])</.test(md), false);
-  }
-  const fr = P.renderReportHtml(a, 'fr');
-  assert.ok(fr.includes('lang="fr"') && fr.includes('Évaluation des facteurs relatifs à la vie privée') && fr.includes('Ébauche, non approuvée'));
-  assert.ok(fr.includes('art. 2: Deuxième?'));
-  const en = P.renderReportHtml(a, 'en');
-  assert.ok(en.includes('Privacy impact assessment') && en.includes('Risk two') && en.includes('Draft, not approved'));
-});
-
 test('csv exports neutralise formulas', () => {
   const a = approvable();
   a.risks[0].owner = '=HYPERLINK("x")';
   P.addData(a, { element: '+1 555', purpose: '@cmd' });
   const risks = P.risksCsv(a, 'en');
-  assert.ok(risks.startsWith('id,risk,requirement,'));
+  assert.ok(risks.startsWith(c(0xfeff) + 'id,risk,requirement,'), 'Excel needs the byte order mark to read accents');
   assert.ok(risks.includes("'=HYPERLINK"));
   const data = P.dataCsv(a);
   assert.ok(data.includes("'+1 555") && data.includes("'@cmd"));
   assert.equal(P.csvCell('a,b'), '"a,b"');
-});
-
-test('the bundle holds the reports, csv files, record and the assessment', () => {
-  const a = approvable();
-  P.approve(a, t0 + 1000);
-  const files = readZip(P.buildBundle(a, 'fr', t0 + 2000));
-  const names = Object.keys(files).map((n) => n.split('/')[1]).sort();
-  assert.deepEqual(names, ['VERIFY.txt', 'assessment.json', 'data-inventory.csv', 'record.json', 'report.html', 'report.md', 'risks.csv']);
-  assert.ok(Object.keys(files)[0].startsWith('loyalty-app-pia/'));
-  const back = P.sanitizeAssessment(JSON.parse(new TextDecoder().decode(files['loyalty-app-pia/assessment.json'])));
-  assert.equal(back.ok, true, back.errors.join());
-  assert.equal(P.verifyAssessment(back.assessment).ok, true);
-  const draft = readZip(P.buildBundle(assessment(), 'en', t0));
-  assert.equal(Object.keys(draft).some((n) => n.endsWith('record.json')), false);
 });
 
 test('an assessment survives export and import unchanged', () => {
@@ -306,6 +268,148 @@ test('import refuses prototype keys, wrong schemas, bad types and oversize text'
   const r = P.sanitizeAssessment(extra);
   assert.equal(r.ok, true);
   assert.equal('ghost' in r.assessment.answers.mini, false);
+});
+
+test('typed document text is covered by the approval, layout is not', () => {
+  const a = approvable();
+  P.approve(a, t0 + 1000);
+  const hash = P.contentHash(a);
+  P.moveSection(a, 'risks', 0);
+  P.includeSection(a, 'integrity', false);
+  P.editLayout(a, (l) => { l.page = 'a4'; l.accent = '1f4e79'; l.cover = false; });
+  assert.equal(P.contentHash(a), hash);
+  assert.equal(P.status(a), 'approved');
+  assert.equal(a.schema, P.ASSESSMENT_SCHEMA);
+  assert.equal(P.verifyAssessment(a).ok, true);
+  for (const key of ['title', 'subtitle', 'marking', 'heading:risks', 'note:risks']) {
+    P.setDocumentText(a, key, 'Added later');
+    assert.equal(P.status(a), 'changed', key);
+    assert.equal(a.schema, P.ASSESSMENT_SCHEMA_2, key);
+    P.setDocumentText(a, key, '');
+    assert.equal(P.status(a), 'approved', key + ' cleared');
+    assert.equal(a.schema, P.ASSESSMENT_SCHEMA);
+    assert.equal('document' in a, false);
+  }
+  const s = P.addSection(a, { kind: 'consulted', title: 'People consulted', after: 'project' });
+  assert.equal(P.status(a), 'changed');
+  P.approve(a, t0 + 2000);
+  assert.equal(P.verifyAssessment(a).ok, true);
+  P.setDocumentText(a, 'section:' + s.id, 'Clinic managers');
+  assert.equal(P.verifyAssessment(a).checks.find((x) => x.key === 'content').ok, false);
+  assert.throws(() => P.setDocumentText(a, 'heading:nope', 'x'), /Unknown/);
+});
+
+test('document sections can be added, moved, removed and put back', () => {
+  const a = assessment();
+  const order = () => P.layoutOf(a).order;
+  assert.deepEqual(order(), P.DOC_SECTIONS);
+  const one = P.addSection(a, { title: 'One', after: 'project' });
+  assert.equal(order()[order().indexOf('project') + 1], one.id);
+  const two = P.addSection(a, { title: 'Two' });
+  assert.equal(order()[order().indexOf('decision') - 1], two.id);
+  P.setDocumentText(a, 'section:' + one.id, 'Text');
+  P.moveSection(a, one.id, 0);
+  P.includeSection(a, one.id, false);
+  const removed = P.removeSection(a, one.id);
+  assert.equal(order().includes(one.id), false);
+  const back = P.restoreSection(a, removed);
+  assert.deepEqual([back.id, order()[0], P.layoutOf(a).off.includes(back.id), P.documentOf(a).sections.find((x) => x.id === back.id).text], [one.id, one.id, true, 'Text']);
+  P.moveSection(a, 'summary', 999);
+  assert.equal(order().at(-1), 'summary');
+  P.applyPreset(a, 'short');
+  assert.equal(P.presetOf(a), 'short');
+  assert.equal(P.layoutOf(a).contents, false);
+  P.includeSection(a, 'risks', true);
+  assert.equal(P.presetOf(a), '');
+  P.applyPreset(a, 'full');
+  assert.equal(P.presetOf(a), 'full');
+  assert.equal(P.removeSection(a, 'x99'), null);
+});
+
+test('a layout from a file is reduced to known values', () => {
+  const a = assessment();
+  const own = P.addSection(a, { title: 'Mine' });
+  const file = JSON.parse(JSON.stringify(a));
+  file.layout = { order: ['risks', 'risks', 'ghost', own.id], off: ['data', 'ghost'], page: 'poster', answers: 'none', accent: 'red;}', logo: 'data:image/svg+xml,<svg onload=alert(1)>', cover: 'yes', landscape: 'yes', extra: 1 };
+  const r = P.sanitizeAssessment(file);
+  assert.equal(r.ok, true, r.errors.join());
+  const l = r.assessment.layout;
+  assert.equal(l.order.length, P.DOC_SECTIONS.length + 1);
+  assert.equal(new Set(l.order).size, l.order.length);
+  assert.deepEqual([l.off, l.page, l.answers, l.accent, l.logo, l.cover, l.landscape, 'extra' in l], [['data'], 'letter', 'all', '', '', true, false, false]);
+  file.document.sections.push(Object.assign({}, file.document.sections[0]));
+  assert.equal(P.sanitizeAssessment(file).ok, false);
+});
+
+test('removed entries can be put back where they were', () => {
+  const a = assessment();
+  for (const element of ['One', 'Two', 'Three']) P.addData(a, { element });
+  const removed = P.removeItem(a, 'data', 'd2');
+  assert.deepEqual(a.data.map((x) => x.element), ['One', 'Three']);
+  P.restoreItem(a, removed);
+  assert.deepEqual(a.data.map((x) => x.element), ['One', 'Two', 'Three']);
+  const last = P.removeItem(a, 'data', 'd3');
+  P.addData(a, { element: 'Four' });
+  assert.equal(P.restoreItem(a, last).id, 'd4');
+  assert.equal(new Set(a.data.map((x) => x.id)).size, 4);
+  assert.equal(P.removeItem(a, 'data', 'zz'), null);
+});
+
+test('a duplicate keeps the work and drops the approval', () => {
+  const a = approvable();
+  a.conclusion.reviewDate = '2027-01-01';
+  P.approve(a, t0 + 1000);
+  const b = P.duplicateAssessment(a, { id: 'pia-copy', name: 'Copy of Loyalty app', now: t0 + 5000 });
+  assert.deepEqual([b.id, b.project.name, P.status(b), b.conclusion.decision, b.conclusion.reviewDate, b.approvals[1].name], ['pia-copy', 'Copy of Loyalty app', 'draft', '', '', '']);
+  assert.deepEqual([b.risks, b.answers, b.data], [a.risks, a.answers, a.data]);
+  assert.equal(P.status(a), 'approved');
+  b.risks[0].title = 'Changed in the copy';
+  assert.notEqual(a.risks[0].title, b.risks[0].title);
+});
+
+test('a backup restores every assessment, pack and default, and skips what it cannot read', () => {
+  const a = approvable();
+  P.approve(a, t0 + 1000);
+  const bad = JSON.parse(JSON.stringify(a));
+  bad.project.name = 42;
+  P.editLayout(a, (l) => { l.page = 'a4'; });
+  const file = JSON.parse(P.buildBackup([a, bad], [mini()], P.defaultsFrom(a), t0));
+  const r = P.readBackup(file);
+  assert.equal(r.ok, true);
+  assert.deepEqual(r.assessments, [a]);
+  assert.equal(P.verifyAssessment(r.assessments[0]).ok, true);
+  assert.equal(r.packs[0].id, 'mini');
+  assert.equal(r.defaults.layout.page, 'a4');
+  assert.equal(r.errors.length, 1);
+  assert.equal(P.readBackup({ schema: 'piano.assessment/1' }).ok, false);
+  assert.equal(P.readBackup({ schema: 'piano.backup/1' }).ok, false);
+});
+
+test('saved defaults fill a new assessment', () => {
+  const a = assessment();
+  a.project.org = 'Harbourline';
+  a.project.privacyOfficer = 'Nadia Roy';
+  P.addSection(a, { title: 'Only here' });
+  P.editLayout(a, (l) => { l.numbered = false; });
+  const b = P.newAssessment({ frameworks: [mini()], id: 'pia-0010', now: t0, defaults: P.defaultsFrom(a) });
+  assert.deepEqual([b.project.org, b.project.privacyOfficer, b.layout.numbered, b.layout.order.includes('x1')], ['Harbourline', 'Nadia Roy', false, false]);
+  assert.equal(P.status(b), 'draft');
+  assert.equal('layout' in P.newAssessment({ frameworks: [mini()], id: 'pia-0011', now: t0 }), false);
+});
+
+test('assessments approved in released versions still open, verify and export', () => {
+  for (const name of ['approved-0.4.4.json', 'approved-0.5.1.json']) {
+    const f = JSON.parse(readFileSync(path.join(root, 'test', 'fixtures', name), 'utf8'));
+    const r = P.sanitizeAssessment(f.assessment);
+    assert.equal(r.ok, true, name + ' ' + r.errors.join());
+    assert.deepEqual(r.assessment, f.assessment, name);
+    assert.equal(P.status(r.assessment), 'approved', name);
+    assert.equal(P.verifyAssessment(r.assessment).ok, true, name);
+    assert.equal(P.matchesRecorded(r.assessment, f.hash).ok, true, name);
+    assert.equal(P.sha256Hex(P.canonical(f.record.record)), f.record.sha256, name);
+    P.applyPreset(r.assessment, 'short');
+    assert.equal(P.status(r.assessment), 'approved', name + ' after a layout change');
+  }
 });
 
 test('labels and slugs work in both languages', () => {

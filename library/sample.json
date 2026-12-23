@@ -1,0 +1,153 @@
+{
+  "project": {
+    "name": { "en": "Loyalty app (sample)", "fr": "Application de fidélité (exemple)" },
+    "org": "Harbourline Outfitters",
+    "owner": "Avery Chen",
+    "privacyOfficer": "Nadia Roy",
+    "launchDays": 75,
+    "people": { "en": "120,000", "fr": "120 000" },
+    "medium": "electronic",
+    "storage": {
+      "en": "Hosted database in Montreal, with nightly backups in Virginia. The loyalty team, store managers and the support centre have access.",
+      "fr": "Base de données hébergée à Montréal, avec copies de sauvegarde chaque nuit en Virginie. L'équipe de la fidélisation, les gérants de magasin et le centre de soutien y ont accès."
+    },
+    "description": {
+      "en": "A mobile app that replaces the plastic loyalty card in our 34 stores in Quebec and eastern Ontario. Members collect points, see their purchases and receive offers.\n\nIt replaces:\n- the plastic card and the paper sign-up form\n- the phone line for point balances",
+      "fr": "Une application mobile qui remplace la carte de fidélité en plastique dans nos 34 magasins du Québec et de l'est de l'Ontario. Les membres accumulent des points, consultent leurs achats et reçoivent des offres.\n\nElle remplace :\n- la carte en plastique et le formulaire d'inscription papier\n- la ligne téléphonique pour connaître son solde"
+    },
+    "purpose": {
+      "en": "1. Running the points program and letting members see their balance\n2. Sending offers to members who ask for them\n3. Answering questions about an account",
+      "fr": "1. Gérer le programme de points et permettre aux membres de consulter leur solde\n2. Envoyer des offres aux membres qui en font la demande\n3. Répondre aux questions sur un compte"
+    }
+  },
+  "screening": {
+    "law25-systems": { "quebec": "yes", "system": "yes", "personal": "yes" },
+    "law25-transfers": { "send": "yes", "entrust": "yes" },
+    "phipa": { "custodian": "no", "provider": "no" },
+    "pipeda": { "commercial": "yes", "federal": "no" }
+  },
+  "answers": {
+    "law25-systems": {
+      "consult": { "status": "yes", "note": { "en": "Kickoff meeting, then two design reviews", "fr": "Réunion de démarrage, puis deux revues de conception" } },
+      "policies": { "status": "partly", "note": { "en": "The retention schedule does not mention app accounts yet", "fr": "Le calendrier de conservation ne mentionne pas encore les comptes de l'application" } },
+      "necessity": { "status": "yes", "note": { "en": "Date of birth replaced by birth month", "fr": "Date de naissance remplacée par le mois de naissance" } },
+      "profiling": { "status": "partly" },
+      "default": { "status": "yes", "note": { "en": "Offers and location are off until the member turns them on", "fr": "Les offres et la position sont désactivées jusqu'à ce que le membre les active" } },
+      "consent": { "status": "yes", "note": { "en": "One request for each purpose", "fr": "Une demande distincte pour chaque fin" } },
+      "minors": { "status": "yes", "note": { "en": "Accounts are for people 14 and over", "fr": "Les comptes sont réservés aux personnes de 14 ans et plus" } },
+      "automated": { "status": "na" },
+      "deidentified": { "status": "yes", "note": { "en": "Reports hide groups of fewer than 10 members", "fr": "Les rapports masquent les groupes de moins de 10 membres" } },
+      "access": { "status": "no" },
+      "incidents": { "status": "yes", "note": { "en": "Process tested in October", "fr": "Processus mis à l'essai en octobre" } },
+      "destroy": { "status": "yes", "note": { "en": "Accounts deleted after 24 months without activity", "fr": "Comptes supprimés après 24 mois d'inactivité" } },
+      "portability": { "status": "partly", "note": { "en": "Export planned for the second release", "fr": "Exportation prévue dans la deuxième version" } }
+    },
+    "law25-transfers": {
+      "written": { "status": "partly" }
+    },
+    "pipeda": {
+      "openness": { "status": "partly", "note": { "en": "The help page on privacy is still being written", "fr": "La page d'aide sur la vie privée est en cours de rédaction" } }
+    }
+  },
+  "data": [
+    { "element": { "en": "Full name", "fr": "Nom complet" }, "category": "identity", "sensitive": false, "purpose": { "en": "Identify the member", "fr": "Identifier le membre" }, "source": { "en": "Sign-up form", "fr": "Formulaire d'inscription" }, "retention": { "en": "24 months after the last activity", "fr": "24 mois après la dernière activité" }, "location": { "en": "Loyalty database", "fr": "Base de données de fidélité" }, "access": { "en": "Support centre", "fr": "Centre de soutien" }, "recipients": { "en": "Cedarline Cloud", "fr": "Cedarline Cloud" } },
+    { "element": { "en": "Email address", "fr": "Adresse courriel" }, "category": "contact", "sensitive": false, "purpose": { "en": "Sign-in and offers", "fr": "Connexion et offres" }, "source": { "en": "Sign-up form", "fr": "Formulaire d'inscription" }, "retention": { "en": "24 months after the last activity", "fr": "24 mois après la dernière activité" }, "location": { "en": "Loyalty database", "fr": "Base de données de fidélité" }, "access": { "en": "Support centre", "fr": "Centre de soutien" }, "recipients": { "en": "Cedarline Cloud, Atlas Mailing", "fr": "Cedarline Cloud, Atlas Mailing" } },
+    { "element": { "en": "Purchase history", "fr": "Historique des achats" }, "category": "financial", "sensitive": false, "purpose": { "en": "Calculate points", "fr": "Calculer les points" }, "source": { "en": "Store registers", "fr": "Caisses des magasins" }, "retention": { "en": "24 months", "fr": "24 mois" }, "location": { "en": "Loyalty database", "fr": "Base de données de fidélité" }, "access": { "en": "Loyalty team, store managers", "fr": "Équipe de la fidélisation, gérants" }, "recipients": { "en": "Cedarline Cloud", "fr": "Cedarline Cloud" } },
+    { "element": { "en": "Birth month", "fr": "Mois de naissance" }, "category": "identity", "sensitive": false, "purpose": { "en": "Send a birthday offer", "fr": "Envoyer une offre d'anniversaire" }, "source": { "en": "Sign-up form", "fr": "Formulaire d'inscription" }, "retention": { "en": "24 months after the last activity", "fr": "24 mois après la dernière activité" }, "location": { "en": "Loyalty database", "fr": "Base de données de fidélité" }, "access": { "en": "Loyalty team", "fr": "Équipe de la fidélisation" }, "recipients": { "en": "Cedarline Cloud", "fr": "Cedarline Cloud" } },
+    { "element": { "en": "Precise location", "fr": "Position précise" }, "category": "location", "sensitive": true, "purpose": { "en": "Show offers from the nearest store", "fr": "Afficher les offres du magasin le plus proche" }, "source": { "en": "Phone, when turned on", "fr": "Téléphone, si activée" }, "retention": { "en": "Not kept", "fr": "Non conservée" }, "location": { "en": "Member's phone only", "fr": "Téléphone du membre seulement" }, "access": { "en": "", "fr": "" }, "recipients": { "en": "", "fr": "" } }
+  ],
+  "transfers": [
+    {
+      "recipient": { "en": "Cedarline Cloud", "fr": "Cedarline Cloud" },
+      "country": { "en": "United States", "fr": "États-Unis" },
+      "purpose": { "en": "Nightly backups", "fr": "Copies de sauvegarde chaque nuit" },
+      "data": { "en": "The whole loyalty database, encrypted", "fr": "Toute la base de données de fidélité, chiffrée" },
+      "sensitivity": "medium",
+      "measures": {
+        "en": "- Encryption before the copy leaves Montreal, with keys held in Quebec\n- Contract limits use to storage\n- Deletion when the contract ends\n- Breach notice within 24 hours",
+        "fr": "- Chiffrement avant que la copie quitte Montréal, avec des clés conservées au Québec\n- Utilisation limitée au stockage par contrat\n- Destruction à la fin du contrat\n- Avis d'incident dans les 24 heures"
+      },
+      "legal": {
+        "en": "United States law can compel a provider to hand over data it holds. Without the keys, the copies cannot be read.",
+        "fr": "Les lois américaines peuvent obliger un fournisseur à remettre les données qu'il détient. Sans les clés, les copies sont illisibles."
+      },
+      "agreement": true,
+      "adequate": "yes"
+    },
+    {
+      "recipient": { "en": "Atlas Mailing", "fr": "Atlas Mailing" },
+      "country": { "en": "Ontario", "fr": "Ontario" },
+      "purpose": { "en": "Sending offers by email", "fr": "Envoi des offres par courriel" },
+      "data": { "en": "First name and email address of members who asked for offers", "fr": "Prénom et adresse courriel des membres qui ont demandé des offres" },
+      "sensitivity": "low",
+      "measures": {
+        "en": "- Access limited to two named people\n- No use for other clients\n- Lists deleted 30 days after each mailing",
+        "fr": "- Accès limité à deux personnes désignées\n- Aucune utilisation pour d'autres clients\n- Listes détruites 30 jours après chaque envoi"
+      },
+      "legal": { "en": "PIPEDA applies to the recipient.", "fr": "La LPRPDE s'applique au destinataire." },
+      "agreement": true,
+      "adequate": "yes"
+    }
+  ],
+  "risks": [
+    {
+      "source": "law25-systems:access",
+      "title": { "en": "Store managers can open the purchase history of any member.", "fr": "Les gérants de magasin peuvent consulter l'historique des achats de n'importe quel membre." },
+      "likelihood": 2, "impact": 2, "residualLikelihood": 1, "residualImpact": 2, "owner": "Avery Chen", "dueDays": 30,
+      "measures": {
+        "en": "- Show managers totals for their own store only\n- Let support staff open one account at a time, with a reason\n- Review access logs every month",
+        "fr": "- Ne montrer aux gérants que les totaux de leur magasin\n- Permettre au centre de soutien d'ouvrir un compte à la fois, en indiquant le motif\n- Examiner les journaux d'accès chaque mois"
+      }
+    },
+    {
+      "source": "law25-systems:profiling",
+      "title": { "en": "Members may not understand how location offers work.", "fr": "Les membres pourraient ne pas comprendre le fonctionnement des offres selon la position." },
+      "likelihood": 2, "impact": 3, "residualLikelihood": 1, "residualImpact": 2, "owner": "Nadia Roy", "dueDays": 45,
+      "measures": {
+        "en": "- A short notice before the location request\n- Location used on the phone only and never stored\n- A switch on the home screen to turn it off",
+        "fr": "- Un avis court avant la demande d'accès à la position\n- Position utilisée sur le téléphone seulement et jamais conservée\n- Un bouton à l'écran d'accueil pour la désactiver"
+      }
+    },
+    {
+      "source": "law25-transfers:written",
+      "title": { "en": "The Atlas Mailing agreement has no deadline for breach notices.", "fr": "L'entente avec Atlas Mailing ne fixe aucun délai pour aviser d'un incident." },
+      "likelihood": 2, "impact": 2, "residualLikelihood": 1, "residualImpact": 1, "owner": "Nadia Roy", "dueDays": 30,
+      "measures": { "en": "Sign the amendment that sets notice within 24 hours.", "fr": "Signer l'avenant qui prévoit un avis dans les 24 heures." }
+    },
+    {
+      "source": "",
+      "title": { "en": "A member account is taken over with a stolen password.", "fr": "Un compte de membre est compromis au moyen d'un mot de passe volé." },
+      "likelihood": 3, "impact": 2, "residualLikelihood": 1, "residualImpact": 2, "owner": "Avery Chen", "dueDays": 60,
+      "measures": {
+        "en": "- Two-step sign-in for every account\n- Alerts on sign-ins from a new device\n- Accounts locked after repeated failures",
+        "fr": "- Connexion en deux étapes pour chaque compte\n- Alertes lors d'une connexion à partir d'un nouvel appareil\n- Verrouillage du compte après plusieurs échecs"
+      }
+    }
+  ],
+  "conclusion": {
+    "decision": "conditions",
+    "reviewDays": 365,
+    "summary": {
+      "en": "The app can go ahead once the conditions below are met. It collects less than the paper form it replaces, and offers and location stay off until a member turns them on.\n\nThe main risks are **location offers that members do not understand** and **stolen passwords**. Both fall to an acceptable level with the measures listed.",
+      "fr": "L'application peut aller de l'avant une fois les conditions ci-dessous remplies. Elle recueille moins de renseignements que le formulaire papier qu'elle remplace, et les offres et la position restent désactivées jusqu'à ce que le membre les active.\n\nLes principaux risques sont **des offres selon la position que les membres comprennent mal** et **les mots de passe volés**. Les mesures prévues ramènent les deux à un niveau acceptable."
+    },
+    "conditions": {
+      "en": "1. Limit store managers to totals for their own store before launch\n2. Sign the Atlas Mailing amendment\n3. Turn on two-step sign-in for every account",
+      "fr": "1. Limiter les gérants aux totaux de leur magasin avant le lancement\n2. Signer l'avenant avec Atlas Mailing\n3. Activer la connexion en deux étapes pour chaque compte"
+    }
+  },
+  "document": {
+    "marking": { "en": "Sample", "fr": "Exemple" },
+    "sections": [
+      {
+        "kind": "consulted",
+        "after": "project",
+        "title": { "en": "People consulted", "fr": "Personnes consultées" },
+        "text": {
+          "en": "- Two store managers, in Laval and Cornwall\n- Six members of the current program\n- The support centre lead\n\nMembers asked for a way to turn offers off without closing the account. It is in the first release.",
+          "fr": "- Deux gérants de magasin, à Laval et à Cornwall\n- Six membres du programme actuel\n- La personne responsable du centre de soutien\n\nLes membres ont demandé de pouvoir désactiver les offres sans fermer leur compte. Cette possibilité figure dans la première version."
+        }
+      }
+    ]
+  }
+}
